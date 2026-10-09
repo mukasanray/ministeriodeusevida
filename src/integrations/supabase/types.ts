@@ -14,16 +14,301 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          record_id: string
+          table_name: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          record_id: string
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          record_id?: string
+          table_name?: string
+        }
+        Relationships: []
+      }
+      content_items: {
+        Row: {
+          author: string
+          body: string
+          capacity: number | null
+          category: string
+          created_at: string
+          description: string
+          event_at: string | null
+          id: string
+          image_url: string
+          kind: string
+          publish_at: string | null
+          published: boolean
+          title: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          author?: string
+          body?: string
+          capacity?: number | null
+          category?: string
+          created_at?: string
+          description?: string
+          event_at?: string | null
+          id?: string
+          image_url?: string
+          kind: string
+          publish_at?: string | null
+          published?: boolean
+          title: string
+          updated_at?: string
+          url?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          capacity?: number | null
+          category?: string
+          created_at?: string
+          description?: string
+          event_at?: string | null
+          id?: string
+          image_url?: string
+          kind?: string
+          publish_at?: string | null
+          published?: boolean
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      event_registrations: {
+        Row: {
+          created_at: string
+          event_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          event_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_registrations_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "content_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      member_progress: {
+        Row: {
+          created_at: string
+          id: string
+          item_key: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          item_key: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_key?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      member_records: {
+        Row: {
+          birth_date: string | null
+          category: string
+          city: string
+          communication_consent: boolean
+          consent_at: string
+          created_at: string
+          id: string
+          membership_status: string
+          ministry_role: string
+          name: string
+          phone: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          birth_date?: string | null
+          category?: string
+          city?: string
+          communication_consent?: boolean
+          consent_at?: string
+          created_at?: string
+          id?: string
+          membership_status?: string
+          ministry_role?: string
+          name: string
+          phone?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          birth_date?: string | null
+          category?: string
+          city?: string
+          communication_consent?: boolean
+          consent_at?: string
+          created_at?: string
+          id?: string
+          membership_status?: string
+          ministry_role?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ministry_requests: {
+        Row: {
+          anonymous: boolean
+          category: string
+          consent: boolean
+          contact: string
+          created_at: string
+          id: string
+          internal_notes: string
+          kind: string
+          message: string
+          name: string
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          anonymous?: boolean
+          category?: string
+          consent: boolean
+          contact?: string
+          created_at?: string
+          id?: string
+          internal_notes?: string
+          kind: string
+          message: string
+          name?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          anonymous?: boolean
+          category?: string
+          consent?: boolean
+          contact?: string
+          created_at?: string
+          id?: string
+          internal_notes?: string
+          kind?: string
+          message?: string
+          name?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      submission_limits: {
+        Row: {
+          fingerprint: string
+          last_submitted_at: string
+        }
+        Insert: {
+          fingerprint: string
+          last_submitted_at?: string
+        }
+        Update: {
+          fingerprint?: string
+          last_submitted_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_pastor: { Args: never; Returns: boolean }
+      reserve_submission: { Args: { _fingerprint: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "member"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +435,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "member"],
+    },
   },
 } as const
