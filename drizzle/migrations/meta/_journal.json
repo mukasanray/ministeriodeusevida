@@ -15,6 +15,13 @@
       "when": 1791569244562,
       "tag": "0001_pastoral_metrics_action_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791569523734,
+      "tag": "0002_restrict_submission_reservation",
+      "breakpoints": true
     }
   ]
 }
