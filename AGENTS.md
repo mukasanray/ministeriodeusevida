@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep public pages on TanStack leaf routes with shared SiteShell and centralized CSS tokens; this preserves navigation consistency and page-specific metadata.
+- Use Lovable Cloud for all member data, requests and editable content, with owner-scoped RLS; browser storage is not a database.
+- Pastoral operations require the separately assigned admin role and an aal2 session at both server and database boundaries; public registration never grants authority.
+- Only configured public institutional values belong in site_settings; sensitive requests use a validated, rate-limited server function and are never publicly selectable.
+- Home-screen installability uses manifest-only support, without service-worker caching, so private data is never cached publicly.
