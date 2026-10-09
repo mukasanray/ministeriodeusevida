@@ -311,7 +311,8 @@
 .auth-tabs { display: flex; gap: 8px; margin-bottom: 23px; }
 .auth-divider { display: flex; align-items: center; gap: 12px; font-size: 10px; color: var(--muted-foreground); margin: 22px 0; }
 .auth-divider::before,.auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-.account-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 27px; padding-bottom: 8px; }
+.account-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 27px; padding-bottom: 8px; }
+.account-tabs > button { min-height: 44px; }
 .metric-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 35px; }
 .metric { border: 1px solid var(--border); border-radius: 4px; padding: 22px; }
 .metric span { font-size: 12px; color: var(--muted-foreground); }
