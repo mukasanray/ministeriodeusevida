@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      action_plans: {
+        Row: {
+          assumptions: Json
+          created_at: string
+          id: string
+          notes: string
+          status: string
+          strategy: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assumptions?: Json
+          created_at?: string
+          id?: string
+          notes?: string
+          status?: string
+          strategy?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assumptions?: Json
+          created_at?: string
+          id?: string
+          notes?: string
+          status?: string
+          strategy?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -124,6 +157,42 @@ export type Database = {
           },
         ]
       }
+      financial_records: {
+        Row: {
+          amount_cents: number
+          category: string
+          created_at: string
+          description: string
+          id: string
+          kind: string
+          occurred_at: string
+          reference: string
+          verified: boolean
+        }
+        Insert: {
+          amount_cents: number
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          kind: string
+          occurred_at?: string
+          reference?: string
+          verified?: boolean
+        }
+        Update: {
+          amount_cents?: number
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          kind?: string
+          occurred_at?: string
+          reference?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
       member_progress: {
         Row: {
           created_at: string
@@ -192,6 +261,41 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      membership_movements: {
+        Row: {
+          actor_id: string | null
+          id: string
+          kind: string
+          member_id: string
+          occurred_at: string
+          reason: string
+        }
+        Insert: {
+          actor_id?: string | null
+          id?: string
+          kind: string
+          member_id: string
+          occurred_at?: string
+          reason?: string
+        }
+        Update: {
+          actor_id?: string | null
+          id?: string
+          kind?: string
+          member_id?: string
+          occurred_at?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "membership_movements_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "member_records"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ministry_requests: {
         Row: {

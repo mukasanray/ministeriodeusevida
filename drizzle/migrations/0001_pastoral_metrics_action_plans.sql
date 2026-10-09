@@ -1,0 +1,18 @@
+CREATE TABLE public.membership_movements (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), member_id uuid NOT NULL REFERENCES public.member_records(id), kind text NOT NULL CHECK(kind IN ('ingresso','saida')), occurred_at timestamptz NOT NULL DEFAULT now(), actor_id uuid, reason text NOT NULL DEFAULT '');
+GRANT SELECT ON public.membership_movements TO authenticated; GRANT ALL ON public.membership_movements TO service_role;
+ALTER TABLE public.membership_movements ENABLE ROW LEVEL SECURITY;
+CREATE POLICY pastor_movements ON public.membership_movements FOR SELECT TO authenticated USING(public.is_pastor());
+CREATE FUNCTION public.track_membership() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF NEW.membership_status IS DISTINCT FROM OLD.membership_status AND NEW.membership_status IN ('ativo','desligado') THEN INSERT INTO public.membership_movements(member_id,kind,actor_id) VALUES(NEW.id,CASE WHEN NEW.membership_status='ativo' THEN 'ingresso' ELSE 'saida' END,auth.uid()); END IF; RETURN NEW; END $$;
+CREATE TRIGGER membership_movements AFTER UPDATE ON public.member_records FOR EACH ROW EXECUTE FUNCTION public.track_membership();
+CREATE TABLE public.financial_records (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), kind text NOT NULL CHECK(kind IN ('receita','despesa')), category text NOT NULL DEFAULT 'oferta', amount_cents bigint NOT NULL CHECK(amount_cents>0), description text NOT NULL DEFAULT '', occurred_at date NOT NULL DEFAULT current_date, verified boolean NOT NULL DEFAULT false, reference text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE ON public.financial_records TO authenticated; GRANT ALL ON public.financial_records TO service_role;
+ALTER TABLE public.financial_records ENABLE ROW LEVEL SECURITY;
+CREATE POLICY pastor_finance_read ON public.financial_records FOR SELECT TO authenticated USING(public.is_pastor());
+CREATE POLICY pastor_finance_insert ON public.financial_records FOR INSERT TO authenticated WITH CHECK(public.is_pastor());
+CREATE POLICY pastor_finance_update ON public.financial_records FOR UPDATE TO authenticated USING(public.is_pastor()) WITH CHECK(public.is_pastor());
+CREATE TRIGGER audit_finance AFTER INSERT OR UPDATE ON public.financial_records FOR EACH ROW EXECUTE FUNCTION public.audit_ministry_change();
+CREATE TABLE public.action_plans (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text NOT NULL, strategy text NOT NULL DEFAULT 'celulas', status text NOT NULL DEFAULT 'planejado' CHECK(status IN ('planejado','em_andamento','concluido')), notes text NOT NULL DEFAULT '', assumptions jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.action_plans TO authenticated; GRANT ALL ON public.action_plans TO service_role;
+ALTER TABLE public.action_plans ENABLE ROW LEVEL SECURITY;
+CREATE POLICY pastor_plans ON public.action_plans FOR ALL TO authenticated USING(public.is_pastor()) WITH CHECK(public.is_pastor());
+CREATE TRIGGER audit_plans AFTER INSERT OR UPDATE OR DELETE ON public.action_plans FOR EACH ROW EXECUTE FUNCTION public.audit_ministry_change();
