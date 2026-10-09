@@ -16,3 +16,4 @@
 - Home-screen installability uses manifest-only support, without service-worker caching, so private data is never cached publicly.
 - Read all metric-source pages under the pastoral user's RLS before calculating totals; API row caps must not silently distort membership or finance indicators.
 - Translate stored enum and audit values through a shared display-label module; presentation changes must not alter stored values or permissions.
+- Keep brand typography in a dedicated CSS font token with a locally served open-license fallback; the church wordmark must render consistently without redistributing proprietary fonts.
