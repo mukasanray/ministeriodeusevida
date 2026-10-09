@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
 import { ArrowUpRight, ChevronDown, Instagram, MapPin, Menu, MessageCircle, UserRound, X, Youtube } from 'lucide-react';
 import { Button } from './ui/button';
-import logo from '@/assets/logo-heart.png';
+import logo from '@/assets/logo-official-restored.jpg';
 import { navigation, official } from '@/lib/ministry';
 
 export function Brand() {

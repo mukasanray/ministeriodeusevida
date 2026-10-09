@@ -10,6 +10,7 @@ import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
 import messagePhoto from '@/assets/sermon-message.asset.json';
 import bible from '@/assets/bible-study.jpg';
+import type { getPublicMinistry } from '@/lib/ministry.functions';
 
 export function PageBanner({ title, description, eyebrow = 'MINISTÉRIO DEUS É VIDA' }: { title: string; description: string; eyebrow?: string }) { return <section className="page-banner"><div className="container-site"><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p className="mb-0">{description}</p></div></section>; }
 export function ServiceCards() {
@@ -72,7 +73,7 @@ export function PublicPage({ slug }: { slug: string }) {
   return <><PageBanner title={info.title} description={info.description} /><section className="section"><div className="container-site">{body}</div></section></>;
 }
 
-type PublicData = ReturnType<typeof publicMinistryOptions.queryFn>;
+type PublicData = ReturnType<typeof getPublicMinistry>;
 type Content = Awaited<PublicData>['content'];
 function ContentLibrary({ kind, items, search }: { kind: string; items: Content; search: string }) {
   const filtered = items.filter(x => x.kind === kind && `${x.title} ${x.category} ${x.description}`.toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR')));

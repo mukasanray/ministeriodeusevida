@@ -62,13 +62,16 @@ export const getPastorOverview = createServerFn({ method: 'GET' })
     setResponseHeader('Cache-Control', 'no-store');
     const { data: allowed, error } = await context.supabase.rpc('is_pastor');
     if (error || !allowed) throw new Error('Acesso exclusivo da liderança, com verificação em duas etapas.');
-    const [members, requests, content, audit, registrations] = await Promise.all([
+    const [members, requests, content, audit, registrations, movements, finances, plans] = await Promise.all([
       context.supabase.from('member_records').select('*').order('created_at', { ascending: false }).limit(500),
       context.supabase.from('ministry_requests').select('*').order('created_at', { ascending: false }).limit(500),
       context.supabase.from('content_items').select('*').order('created_at', { ascending: false }).limit(500),
       context.supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(100),
       context.supabase.from('event_registrations').select('*').limit(500),
+      context.supabase.from('membership_movements').select('*').order('occurred_at').limit(1000),
+      context.supabase.from('financial_records').select('*').order('occurred_at').limit(1000),
+      context.supabase.from('action_plans').select('*').order('created_at', { ascending: false }),
     ]);
-    if (members.error || requests.error || content.error || audit.error || registrations.error) throw new Error('Não foi possível carregar a gestão.');
-    return { members: members.data ?? [], requests: requests.data ?? [], content: content.data ?? [], audit: audit.data ?? [], registrations: registrations.data ?? [] };
+    if (members.error || requests.error || content.error || audit.error || registrations.error || movements.error || finances.error || plans.error) throw new Error('Não foi possível carregar a gestão.');
+    return { members: members.data ?? [], requests: requests.data ?? [], content: content.data ?? [], audit: audit.data ?? [], registrations: registrations.data ?? [], movements: movements.data ?? [], finances: finances.data ?? [], plans: plans.data ?? [] };
   });
