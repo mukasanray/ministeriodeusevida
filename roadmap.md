@@ -5,7 +5,7 @@
 - [x] Conectar formulários confidenciais e cadastros ao Lovable Cloud.
 - [x] Implementar área do membro e gestão pastoral com autorização.
 - [x] Verificar navegação, formulários, segurança e apresentação.
-- [ ] Revisar comandos em português, simplificar navegação e conferir a visualização real do site.
+- [x] Revisar comandos em português, simplificar navegação e conferir a visualização real do site.
 - [ ] Confirmar dados de contribuição e revisão institucional/legal; aguardando informações da igreja.
 - [ ] Atribuir acesso pastoral; aguardando identificação da conta autorizada pelo responsável.
 - [x] Preservar o logotipo enviado e melhorar nitidez e brilho.
