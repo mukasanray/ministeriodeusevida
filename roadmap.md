@@ -1,8 +1,12 @@
 # Ministério Deus é Vida
 
-- [ ] Verificar conteúdo e imagens dos canais oficiais.
-- [ ] Criar identidade e site público com todas as seções solicitadas.
-- [ ] Conectar formulários confidenciais e cadastros ao Lovable Cloud.
-- [ ] Implementar área do membro e gestão pastoral com autorização.
-- [ ] Verificar navegação, formulários, segurança e apresentação.
-- [ ] Confirmar dados institucionais e financeiros ausentes; atribuir acesso pastoral a uma conta confirmada.
+- [x] Verificar conteúdo e imagens dos canais oficiais.
+- [x] Criar identidade e site público com todas as seções solicitadas.
+- [x] Conectar formulários confidenciais e cadastros ao Lovable Cloud.
+- [x] Implementar área do membro e gestão pastoral com autorização.
+- [x] Verificar navegação, formulários, segurança e apresentação.
+- [ ] Confirmar dados de contribuição e revisão institucional/legal; aguardando informações da igreja.
+- [ ] Atribuir acesso pastoral; aguardando identificação da conta autorizada pelo responsável.
+- [x] Preservar o logotipo enviado e melhorar nitidez e brilho.
+- [x] Acrescentar gráficos reais de crescimento, diminuição de membros e ganhos.
+- [x] Criar plano de ação com sugestões e projeções de culto no lar através de células, separadas de dados reais.

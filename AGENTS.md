@@ -14,3 +14,4 @@
 - Pastoral operations require the separately assigned admin role and an aal2 session at both server and database boundaries; public registration never grants authority.
 - Only configured public institutional values belong in site_settings; sensitive requests use a validated, rate-limited server function and are never publicly selectable.
 - Home-screen installability uses manifest-only support, without service-worker caching, so private data is never cached publicly.
+- Read all metric-source pages under the pastoral user's RLS before calculating totals; API row caps must not silently distort membership or finance indicators.
