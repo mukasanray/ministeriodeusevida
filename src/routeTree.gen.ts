@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AcessibilidadeRouteImport } from './routes/acessibilidade'
 import { Route as ApoieNosRouteImport } from './routes/apoie-nos'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BatismosRouteImport } from './routes/batismos'
 import { Route as ConstrucaoRouteImport } from './routes/construcao'
 import { Route as ContatoRouteImport } from './routes/contato'
@@ -32,10 +34,16 @@ import { Route as RedesSociaisRouteImport } from './routes/redes-sociais'
 import { Route as RoshHashanaRouteImport } from './routes/rosh-hashana'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as YomKippurRouteImport } from './routes/yom-kippur'
+import { Route as AuthenticatedAdministracaoRouteImport } from './routes/_authenticated/administracao'
+import { Route as AuthenticatedMembroRouteImport } from './routes/_authenticated/membro'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AcessibilidadeRoute = AcessibilidadeRouteImport.update({
@@ -46,6 +54,11 @@ const AcessibilidadeRoute = AcessibilidadeRouteImport.update({
 const ApoieNosRoute = ApoieNosRouteImport.update({
   id: '/apoie-nos',
   path: '/apoie-nos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BatismosRoute = BatismosRouteImport.update({
@@ -148,11 +161,23 @@ const YomKippurRoute = YomKippurRouteImport.update({
   path: '/yom-kippur',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdministracaoRoute =
+  AuthenticatedAdministracaoRouteImport.update({
+    id: '/administracao',
+    path: '/administracao',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMembroRoute = AuthenticatedMembroRouteImport.update({
+  id: '/membro',
+  path: '/membro',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acessibilidade': typeof AcessibilidadeRoute
   '/apoie-nos': typeof ApoieNosRoute
+  '/auth': typeof AuthRoute
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
@@ -173,11 +198,14 @@ export interface FileRoutesByFullPath {
   '/rosh-hashana': typeof RoshHashanaRoute
   '/termos': typeof TermosRoute
   '/yom-kippur': typeof YomKippurRoute
+  '/administracao': typeof AuthenticatedAdministracaoRoute
+  '/membro': typeof AuthenticatedMembroRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acessibilidade': typeof AcessibilidadeRoute
   '/apoie-nos': typeof ApoieNosRoute
+  '/auth': typeof AuthRoute
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
@@ -198,12 +226,16 @@ export interface FileRoutesByTo {
   '/rosh-hashana': typeof RoshHashanaRoute
   '/termos': typeof TermosRoute
   '/yom-kippur': typeof YomKippurRoute
+  '/administracao': typeof AuthenticatedAdministracaoRoute
+  '/membro': typeof AuthenticatedMembroRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/acessibilidade': typeof AcessibilidadeRoute
   '/apoie-nos': typeof ApoieNosRoute
+  '/auth': typeof AuthRoute
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
@@ -224,6 +256,8 @@ export interface FileRoutesById {
   '/rosh-hashana': typeof RoshHashanaRoute
   '/termos': typeof TermosRoute
   '/yom-kippur': typeof YomKippurRoute
+  '/_authenticated/administracao': typeof AuthenticatedAdministracaoRoute
+  '/_authenticated/membro': typeof AuthenticatedMembroRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -231,6 +265,7 @@ export interface FileRouteTypes {
     | '/'
     | '/acessibilidade'
     | '/apoie-nos'
+    | '/auth'
     | '/batismos'
     | '/construcao'
     | '/contato'
@@ -251,11 +286,14 @@ export interface FileRouteTypes {
     | '/rosh-hashana'
     | '/termos'
     | '/yom-kippur'
+    | '/administracao'
+    | '/membro'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/acessibilidade'
     | '/apoie-nos'
+    | '/auth'
     | '/batismos'
     | '/construcao'
     | '/contato'
@@ -276,11 +314,15 @@ export interface FileRouteTypes {
     | '/rosh-hashana'
     | '/termos'
     | '/yom-kippur'
+    | '/administracao'
+    | '/membro'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/acessibilidade'
     | '/apoie-nos'
+    | '/auth'
     | '/batismos'
     | '/construcao'
     | '/contato'
@@ -301,12 +343,16 @@ export interface FileRouteTypes {
     | '/rosh-hashana'
     | '/termos'
     | '/yom-kippur'
+    | '/_authenticated/administracao'
+    | '/_authenticated/membro'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AcessibilidadeRoute: typeof AcessibilidadeRoute
   ApoieNosRoute: typeof ApoieNosRoute
+  AuthRoute: typeof AuthRoute
   BatismosRoute: typeof BatismosRoute
   ConstrucaoRoute: typeof ConstrucaoRoute
   ContatoRoute: typeof ContatoRoute
@@ -338,6 +384,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/acessibilidade': {
       id: '/acessibilidade'
       path: '/acessibilidade'
@@ -350,6 +403,13 @@ declare module '@tanstack/react-router' {
       path: '/apoie-nos'
       fullPath: '/apoie-nos'
       preLoaderRoute: typeof ApoieNosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/batismos': {
@@ -492,13 +552,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YomKippurRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/administracao': {
+      id: '/_authenticated/administracao'
+      path: '/administracao'
+      fullPath: '/administracao'
+      preLoaderRoute: typeof AuthenticatedAdministracaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/membro': {
+      id: '/_authenticated/membro'
+      path: '/membro'
+      fullPath: '/membro'
+      preLoaderRoute: typeof AuthenticatedMembroRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdministracaoRoute: typeof AuthenticatedAdministracaoRoute
+  AuthenticatedMembroRoute: typeof AuthenticatedMembroRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdministracaoRoute: AuthenticatedAdministracaoRoute,
+  AuthenticatedMembroRoute: AuthenticatedMembroRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AcessibilidadeRoute: AcessibilidadeRoute,
   ApoieNosRoute: ApoieNosRoute,
+  AuthRoute: AuthRoute,
   BatismosRoute: BatismosRoute,
   ConstrucaoRoute: ConstrucaoRoute,
   ContatoRoute: ContatoRoute,
