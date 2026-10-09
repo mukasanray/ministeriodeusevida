@@ -2,11 +2,11 @@ import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
 import { ArrowUpRight, ChevronDown, Instagram, MapPin, Menu, MessageCircle, UserRound, X, Youtube } from 'lucide-react';
 import { Button } from './ui/button';
-import logo from '@/assets/logo-official-transparent.png';
+import logo from '@/assets/official-channel-wordmark.png';
 import { navigation, official } from '@/lib/ministry';
 
 export function Brand() {
-  return <Link to="/" className="brand" aria-label="Ministério Deus é Vida — início"><img src={logo} alt="Coração dourado com mapa-múndi" width={57} height={57} /><div className="brand-text"><strong>Deus é <span className="brand-initial">V</span>ida</strong></div></Link>;
+  return <Link to="/" className="brand" aria-label="Ministério Deus é Vida — início"><img src={logo} alt="Logotipo oficial Ministério Deus é Vida" width={515} height={111} /></Link>;
 }
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
