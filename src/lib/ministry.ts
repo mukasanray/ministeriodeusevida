@@ -10,6 +10,7 @@ export const official = {
   mapEmbed: 'https://maps.google.com/maps?q=Avenida%20Tiradentes%201462%20Guarulhos&t=&z=16&ie=UTF8&iwloc=&output=embed',
   founder: 'Saulo e Fabíola Ramos',
   assistant: 'Samuel e Daiane Ramos',
+  sundayTime: '9h',
 };
 
 export const navigation = [

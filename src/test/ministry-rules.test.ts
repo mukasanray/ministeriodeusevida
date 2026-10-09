@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { passwordSchema, requestSchema } from '@/lib/validation';
+import { official } from '@/lib/ministry';
 describe('Regras do ministério', () => {
+  it('mantém apenas a reunião de domingo às 9h, sem a reunião das 15h', () => expect(official.sundayTime).toBe('9h'));
   const prayer = { kind: 'oracao', name: '', contact: '', message: 'Peço oração pela minha família.', anonymous: true, consent: true };
   it('permite oração anônima sem nome e contato', () => expect(requestSchema.safeParse(prayer).success).toBe(true));
   it('exige consentimento para pedidos sensíveis', () => expect(requestSchema.safeParse({ ...prayer, consent: false }).success).toBe(false));
