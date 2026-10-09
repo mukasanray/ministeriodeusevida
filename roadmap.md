@@ -1,5 +1,7 @@
 # Ministério Deus é Vida
 
+- [x] Unificar a frase na faixa superior, retirar “Ministério” e a legenda da marca e trocar apenas o desenho do V.
+
 - [x] Retirar o fundo preto do logotipo e conferir o cabeçalho conforme a captura enviada.
 - [x] Remover a reunião de domingo às 15h de todas as informações atuais.
 - [x] Aplicar fonte Edwardian ao nome da igreja, com alternativa caligráfica disponível, e verificar a leitura.
