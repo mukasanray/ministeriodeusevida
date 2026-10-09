@@ -1,8 +1,8 @@
 # Ministério Deus é Vida
 
-- [ ] Retirar o fundo preto do logotipo e conferir o cabeçalho conforme a captura enviada.
-- [ ] Remover a reunião de domingo às 15h de todas as informações atuais.
-- [ ] Aplicar fonte Edwardian ao nome da igreja e verificar a leitura.
+- [x] Retirar o fundo preto do logotipo e conferir o cabeçalho conforme a captura enviada.
+- [x] Remover a reunião de domingo às 15h de todas as informações atuais.
+- [x] Aplicar fonte Edwardian ao nome da igreja, com alternativa caligráfica disponível, e verificar a leitura.
 
 - [x] Verificar conteúdo e imagens dos canais oficiais.
 - [x] Criar identidade e site público com todas as seções solicitadas.
