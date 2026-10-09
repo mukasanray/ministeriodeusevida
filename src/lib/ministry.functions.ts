@@ -1,0 +1,74 @@
+import { createServerFn } from '@tanstack/react-start';
+import { getRequest, setResponseHeader } from '@tanstack/react-start/server';
+import { createClient } from '@supabase/supabase-js';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import type { Database } from '@/integrations/supabase/types';
+import { requestSchema } from './validation';
+
+export const getPublicMinistry = createServerFn({ method: 'GET' }).handler(async () => {
+  const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
+  const url = process.env['SUPABASE_URL'];
+  if (!key || !url) throw new Error('O serviço está temporariamente indisponível.');
+  const client = createClient<Database>(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: (input, init) => {
+      const headers = new Headers(init?.headers);
+      if (key.startsWith('sb_') && headers.get('Authorization') === `Bearer ${key}`) headers.delete('Authorization');
+      headers.set('apikey', key);
+      return fetch(input, { ...init, headers });
+    } },
+  });
+  const [settings, content] = await Promise.all([
+    client.from('site_settings').select('key,value'),
+    client.from('content_items').select('*').eq('published', true).order('created_at', { ascending: false }),
+  ]);
+  if (settings.error || content.error) throw new Error('Não foi possível carregar as informações. Tente novamente.');
+  return { settings: settings.data ?? [], content: content.data ?? [] };
+});
+
+export const submitMinistryRequest = createServerFn({ method: 'POST' })
+  .inputValidator((input: unknown) => requestSchema.parse(input))
+  .handler(async ({ data }) => {
+    setResponseHeader('Cache-Control', 'no-store');
+    const request = getRequest();
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    // This public write never accepts a client-provided owner or status.
+    // Hash deployment-verified peer information and contact; no personal data is logged.
+    const peer = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-real-ip') ?? 'unresolved';
+    const fingerprintBytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${peer}:${data.contact.toLowerCase()}`));
+    const fingerprint = Array.from(new Uint8Array(fingerprintBytes), (b) => b.toString(16).padStart(2, '0')).join('');
+    const reserved = await supabaseAdmin.rpc('reserve_submission', { _fingerprint: fingerprint });
+    if (reserved.error || !reserved.data) throw new Error('Aguarde um minuto antes de enviar outro pedido.');
+    let userId: string | null = null;
+    const authorization = request.headers.get('authorization');
+    if (authorization?.startsWith('Bearer ')) {
+      const { data: auth, error } = await supabaseAdmin.auth.getUser(authorization.slice(7));
+      if (error) throw new Error('Sua sessão expirou. Entre novamente.');
+      userId = auth.user?.id ?? null;
+    }
+    const { error } = await supabaseAdmin.from('ministry_requests').insert({
+      kind: data.kind, name: data.anonymous ? '' : data.name,
+      contact: data.anonymous ? '' : data.contact, category: data.category,
+      message: data.message, anonymous: data.anonymous, consent: true,
+      user_id: data.anonymous ? null : userId,
+    });
+    if (error) throw new Error('Não foi possível enviar. Tente novamente em alguns instantes.');
+    return { success: true };
+  });
+
+export const getPastorOverview = createServerFn({ method: 'GET' })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    setResponseHeader('Cache-Control', 'no-store');
+    const { data: allowed, error } = await context.supabase.rpc('is_pastor');
+    if (error || !allowed) throw new Error('Acesso exclusivo da liderança, com verificação em duas etapas.');
+    const [members, requests, content, audit, registrations] = await Promise.all([
+      context.supabase.from('member_records').select('*').order('created_at', { ascending: false }).limit(500),
+      context.supabase.from('ministry_requests').select('*').order('created_at', { ascending: false }).limit(500),
+      context.supabase.from('content_items').select('*').order('created_at', { ascending: false }).limit(500),
+      context.supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(100),
+      context.supabase.from('event_registrations').select('*').limit(500),
+    ]);
+    if (members.error || requests.error || content.error || audit.error || registrations.error) throw new Error('Não foi possível carregar a gestão.');
+    return { members: members.data ?? [], requests: requests.data ?? [], content: content.data ?? [], audit: audit.data ?? [], registrations: registrations.data ?? [] };
+  });
