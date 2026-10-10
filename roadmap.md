@@ -1,6 +1,10 @@
 # Ministério Deus é Vida
 
-- [ ] Aplicar a marca oficial enviada sem fundo e sem legenda, retirar título repetido, atualizar boas-vindas e usar mãos unidas nos atalhos de oração.
+- [x] Atualizar nomes e explicações dos departamentos, incluindo sonoplastia, multimídia, juniores, intercessores e evangelismo.
+- [x] Destacar doações de alimentos na Santa Ceia do segundo domingo do mês.
+- [x] Ajustar chamada de cadastro e boas-vindas, mantendo comandos pastorais em português.
+
+- [x] Aplicar a marca oficial enviada sem fundo e sem legenda, retirar título repetido, atualizar boas-vindas e usar mãos unidas nos atalhos de oração.
 
 - [x] Unificar a frase na faixa superior, retirar “Ministério” e a legenda da marca e trocar apenas o desenho do V.
 
