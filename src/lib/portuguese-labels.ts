@@ -9,6 +9,8 @@ const labels: Record<string, string> = {
   playlist: 'Lista de músicas', plano: 'Plano de leitura', pregacao: 'Pregação',
   evento: 'Evento', ministerio: 'Ministério', projeto: 'Projeto',
   receita: 'Entrada', despesa: 'Saída',
+  planejado: 'Planejado', em_andamento: 'Em andamento', celulas: 'Células',
+  membro: 'Membro', visitante: 'Visitante',
   INSERT: 'Adicionado', UPDATE: 'Atualizado', DELETE: 'Excluído',
   member_records: 'Cadastro de membros', ministry_requests: 'Solicitações',
   content_items: 'Conteúdos', financial_records: 'Finanças',
