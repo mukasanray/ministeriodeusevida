@@ -1,5 +1,9 @@
 # Ministério Deus é Vida
 
+- [ ] Atualizar departamentos oficiais, descrições, campanha de alimentos e textos de cadastro.
+- [ ] Ampliar a gestão pastoral conforme o PRD: indicadores, filtros, ministérios, batismos, presenças, relatórios, segurança e instalação.
+- [ ] Preparar integração financeira e notificações; dependem de provedor, credenciais e canais autorizados.
+
 - [ ] Aplicar a marca oficial enviada sem fundo e sem legenda, retirar título repetido, atualizar boas-vindas e usar mãos unidas nos atalhos de oração.
 
 - [x] Unificar a frase na faixa superior, retirar “Ministério” e a legenda da marca e trocar apenas o desenho do V.
