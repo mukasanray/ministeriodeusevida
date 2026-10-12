@@ -1,5 +1,8 @@
 # Ministério Deus é Vida
 
+- [ ] Manter acesso rápido com preenchimento automático e permitir completar a ficha depois: conversão, batismo, serviço atual/anterior, departamentos e funções.
+- [ ] Mostrar aniversariantes do mês e oferecer lembrete no Google Agenda.
+
 - [ ] Atualizar departamentos oficiais, descrições, campanha de alimentos e textos de cadastro.
 - [ ] Ampliar a gestão pastoral conforme o PRD: indicadores, filtros, ministérios, batismos, presenças, relatórios, segurança e instalação.
 - [ ] Preparar integração financeira e notificações; dependem de provedor, credenciais e canais autorizados.
