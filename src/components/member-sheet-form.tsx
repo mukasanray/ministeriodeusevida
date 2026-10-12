@@ -7,7 +7,7 @@ import { memberSheetSchema, ministryFunctions } from '@/lib/member-sheet';
 import { getMemberSheet, saveMemberSheet } from '@/lib/member-sheet.functions';
 import { Save, Plus, X } from 'lucide-react';
 
-function YesNo({ name, label, value }: { name: string; label: string; value?: boolean | null }) {
+function YesNo({ name, label, value }: { name: string; label: string; value?: boolean | null | undefined }) {
   return <fieldset className="form-field"><legend>{label}</legend><div className="flex flex-wrap gap-6 mt-3">{[['sim','Sim'],['nao','Não'],['','Prefiro responder depois']].map(([key,text]) => <label key={key} className="flex items-center gap-2 text-sm"><input type="radio" name={name} value={key} defaultChecked={value == null ? key === '' : key === (value ? 'sim' : 'nao')} />{text}</label>)}</div></fieldset>;
 }
 function DepartmentPicker({ name, title, initial }: { name: string; title: string; initial: string[] }) {
