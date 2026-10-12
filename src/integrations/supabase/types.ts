@@ -214,6 +214,54 @@ export type Database = {
         }
         Relationships: []
       }
+      member_questionnaires: {
+        Row: {
+          baptized: boolean | null
+          consent: boolean
+          conversion_months: number | null
+          conversion_other: string
+          current_departments: string[]
+          functions: string[]
+          other_function: string
+          previous_departments: string[]
+          served_before: boolean | null
+          serves_now: boolean | null
+          updated_at: string
+          user_id: string
+          wants_to_serve: boolean | null
+        }
+        Insert: {
+          baptized?: boolean | null
+          consent?: boolean
+          conversion_months?: number | null
+          conversion_other?: string
+          current_departments?: string[]
+          functions?: string[]
+          other_function?: string
+          previous_departments?: string[]
+          served_before?: boolean | null
+          serves_now?: boolean | null
+          updated_at?: string
+          user_id: string
+          wants_to_serve?: boolean | null
+        }
+        Update: {
+          baptized?: boolean | null
+          consent?: boolean
+          conversion_months?: number | null
+          conversion_other?: string
+          current_departments?: string[]
+          functions?: string[]
+          other_function?: string
+          previous_departments?: string[]
+          served_before?: boolean | null
+          serves_now?: boolean | null
+          updated_at?: string
+          user_id?: string
+          wants_to_serve?: boolean | null
+        }
+        Relationships: []
+      }
       member_records: {
         Row: {
           birth_date: string | null
