@@ -15,6 +15,7 @@ const labels: Record<string, string> = {
   membership_movements: 'Entradas e saídas de membros', action_plans: 'Planos de ação',
   site_settings: 'Informações do site', event_registrations: 'Inscrições',
   member_progress: 'Primeiros passos', user_roles: 'Permissões de acesso',
+  member_questionnaires: 'Ficha cadastral complementar',
 };
 
 export function portugueseLabel(value: string): string {
