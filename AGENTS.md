@@ -17,3 +17,5 @@
 - Read all metric-source pages under the pastoral user's RLS before calculating totals; API row caps must not silently distort membership or finance indicators.
 - Translate stored enum and audit values through a shared display-label module; presentation changes must not alter stored values or permissions.
 - Render the official wordmark as one shared image in SiteShell; never reconstruct its lettering with CSS fonts, so all pages preserve the supplied identity.
+- Keep self-declared ministry and baptism information in an owner-scoped questionnaire, separate from confirmed membership and authority; this permits progressive registration without privilege escalation.
+- Birthday calendar links contain only a generic recurring reminder, never member names or birth dates; this avoids transferring sensitive records to a third party.

@@ -63,16 +63,17 @@ export const getPastorOverview = createServerFn({ method: 'GET' })
     setResponseHeader('Cache-Control', 'no-store');
     const { data: allowed, error } = await context.supabase.rpc('is_pastor');
     if (error || !allowed) throw new Error('Acesso exclusivo da liderança, com verificação em duas etapas.');
-    const [members, requests, content, audit, registrations, movements, finances, plans] = await Promise.all([
+    const [members, requests, content, audit, registrations, movements, finances, plans, questionnaires] = await Promise.all([
       readAllRows((from,to) => context.supabase.from('member_records').select('*').order('id').range(from,to)),
       readAllRows((from,to) => context.supabase.from('ministry_requests').select('*').order('id').range(from,to)),
-      context.supabase.from('content_items').select('*').order('created_at', { ascending: false }).limit(500),
+      readAllRows((from,to) => context.supabase.from('content_items').select('*').order('id').range(from,to)),
       context.supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(100),
-      context.supabase.from('event_registrations').select('*').limit(500),
+      readAllRows((from,to) => context.supabase.from('event_registrations').select('*').order('id').range(from,to)),
       readAllRows((from,to) => context.supabase.from('membership_movements').select('*').order('id').range(from,to)),
       readAllRows((from,to) => context.supabase.from('financial_records').select('*').order('id').range(from,to)),
       context.supabase.from('action_plans').select('*').order('created_at', { ascending: false }),
+      readAllRows((from,to) => context.supabase.from('member_questionnaires').select('*').order('user_id').range(from,to)),
     ]);
-    if (members.error || requests.error || content.error || audit.error || registrations.error || movements.error || finances.error || plans.error) throw new Error('Não foi possível carregar a gestão.');
-    return { members: members.data ?? [], requests: requests.data ?? [], content: content.data ?? [], audit: audit.data ?? [], registrations: registrations.data ?? [], movements: movements.data ?? [], finances: finances.data ?? [], plans: plans.data ?? [] };
+    if (members.error || requests.error || content.error || audit.error || registrations.error || movements.error || finances.error || plans.error || questionnaires.error) throw new Error('Não foi possível carregar a gestão.');
+    return { members: members.data ?? [], requests: requests.data ?? [], content: content.data ?? [], audit: audit.data ?? [], registrations: registrations.data ?? [], movements: movements.data ?? [], finances: finances.data ?? [], plans: plans.data ?? [], questionnaires: questionnaires.data ?? [] };
   });
