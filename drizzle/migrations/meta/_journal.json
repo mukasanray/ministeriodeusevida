@@ -22,6 +22,13 @@
       "when": 1791569523734,
       "tag": "0002_restrict_submission_reservation",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791811334171,
+      "tag": "0003_member_complementary_sheet",
+      "breakpoints": true
     }
   ]
 }
