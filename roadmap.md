@@ -1,13 +1,14 @@
 # Ministério Deus é Vida
 
-- [ ] Manter acesso rápido com preenchimento automático e permitir completar a ficha depois: conversão, batismo, serviço atual/anterior, departamentos e funções.
-- [ ] Mostrar aniversariantes do mês e oferecer lembrete no Google Agenda.
+- [x] Manter acesso rápido com preenchimento automático e permitir completar a ficha depois: conversão, batismo, serviço atual/anterior, departamentos e funções.
+- [x] Mostrar aniversariantes do mês e oferecer lembrete no Google Agenda.
+- [ ] Verificar salvamento e leitura da ficha com conta real; aguardando primeiro cadastro e entrada no aplicativo.
 
-- [ ] Atualizar departamentos oficiais, descrições, campanha de alimentos e textos de cadastro.
+- [x] Atualizar departamentos oficiais, descrições, campanha de alimentos e textos de cadastro.
 - [ ] Ampliar a gestão pastoral conforme o PRD: indicadores, filtros, ministérios, batismos, presenças, relatórios, segurança e instalação.
 - [ ] Preparar integração financeira e notificações; dependem de provedor, credenciais e canais autorizados.
 
-- [ ] Aplicar a marca oficial enviada sem fundo e sem legenda, retirar título repetido, atualizar boas-vindas e usar mãos unidas nos atalhos de oração.
+- [x] Aplicar a marca oficial enviada sem fundo e sem legenda, retirar título repetido, atualizar boas-vindas e usar mãos unidas nos atalhos de oração.
 
 - [x] Unificar a frase na faixa superior, retirar “Ministério” e a legenda da marca e trocar apenas o desenho do V.
 
