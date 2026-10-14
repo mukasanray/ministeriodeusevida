@@ -17,9 +17,14 @@ export type Database = {
       action_plans: {
         Row: {
           assumptions: Json
+          audience: string
           created_at: string
+          description: string
+          due_date: string | null
           id: string
           notes: string
+          responsible: string
+          result: string
           status: string
           strategy: string
           title: string
@@ -27,9 +32,14 @@ export type Database = {
         }
         Insert: {
           assumptions?: Json
+          audience?: string
           created_at?: string
+          description?: string
+          due_date?: string | null
           id?: string
           notes?: string
+          responsible?: string
+          result?: string
           status?: string
           strategy?: string
           title: string
@@ -37,9 +47,14 @@ export type Database = {
         }
         Update: {
           assumptions?: Json
+          audience?: string
           created_at?: string
+          description?: string
+          due_date?: string | null
           id?: string
           notes?: string
+          responsible?: string
+          result?: string
           status?: string
           strategy?: string
           title?: string
