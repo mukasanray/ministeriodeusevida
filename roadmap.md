@@ -1,5 +1,12 @@
 # Ministério Deus é Vida
 
+## Aprimoramento profissional solicitado em 14/10/2026
+- [ ] Diagnosticar administração e preservar autorização pastoral com duas etapas.
+- [ ] Ampliar métricas reais por mês, trimestre e ano e gráficos financeiros com comparações.
+- [ ] Completar Plano de Ação editável e cenários de Culto no Lar separados dos indicadores.
+- [ ] Personalizar símbolos dos departamentos e organizar Israel e as sete festas bíblicas.
+- [ ] Verificar integrações, navegação e telas em Android/iOS; registrar dependências externas.
+
 - [x] Manter acesso rápido com preenchimento automático e permitir completar a ficha depois: conversão, batismo, serviço atual/anterior, departamentos e funções.
 - [x] Mostrar aniversariantes do mês e oferecer lembrete no Google Agenda.
 - [ ] Verificar salvamento e leitura da ficha com conta real; aguardando primeiro cadastro e entrada no aplicativo.
