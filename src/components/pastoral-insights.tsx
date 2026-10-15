@@ -9,7 +9,7 @@ import type { getPastorOverview } from '@/lib/ministry.functions';
 import { Button } from './ui/button';
 const route=getRouteApi('/_authenticated/administracao');
 type Overview=Awaited<ReturnType<typeof getPastorOverview>>;
-export function usePeriodFilter():PeriodFilter { const s=route.useSearch(); const now=new Date().toISOString().slice(0,10);return {from:s.from||`${now.slice(0,4)}-01-01`,to:s.to||now,group:s.group,department:s.department}; }
+export function usePeriodFilter():PeriodFilter { const s=route.useSearch(); const now=new Date().toISOString().slice(0,10);return {from:s.from||`${now.slice(0,4)}-01-01`,to:s.to||now,group:s.group??'month',department:s.department??''}; }
 export function PeriodToolbar({department=true}:{department?:boolean}){
  const f=usePeriodFilter(),navigate=useNavigate();
  const update=(values:Partial<PeriodFilter>)=>navigate({to:'/administracao',search:prev=>({...prev,...values})});
