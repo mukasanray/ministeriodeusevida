@@ -1,18 +1,21 @@
 # Ministério Deus é Vida
 
 ## Aprimoramento profissional solicitado em 14/10/2026
-- [ ] Diagnosticar administração e preservar autorização pastoral com duas etapas.
-- [ ] Ampliar métricas reais por mês, trimestre e ano e gráficos financeiros com comparações.
-- [ ] Completar Plano de Ação editável e cenários de Culto no Lar separados dos indicadores.
-- [ ] Personalizar símbolos dos departamentos e organizar Israel e as sete festas bíblicas.
-- [ ] Verificar integrações, navegação e telas em Android/iOS; registrar dependências externas.
+- [x] Diagnosticar administração e preservar autorização pastoral com duas etapas; confirmação financeira por clique bloqueada.
+- [x] Ampliar métricas reais por mês, trimestre e ano e gráficos financeiros com comparações.
+- [x] Completar Plano de Ação editável e cenários de Culto no Lar separados dos indicadores; projeções anteriores preservadas.
+- [x] Personalizar símbolos dos departamentos e organizar Israel e as sete festas bíblicas.
+- [x] Verificar Maps, manifesto, ícones e navegação pública em 360px, 390px e computador; sem erros de execução ou transbordamento.
+- [ ] Testar criação, leitura, edição, exclusão e MFA da gestão com conta pastoral real — não há contas nem administrador atribuído.
+- [ ] Confirmar Google OAuth e e-mail em uma entrada real — aguardando cadastro/entrada do responsável.
+- [ ] Revisão editorial institucional das festas e confirmação financeira por provedor — aguardando liderança e credenciais do provedor escolhido.
 
 - [x] Manter acesso rápido com preenchimento automático e permitir completar a ficha depois: conversão, batismo, serviço atual/anterior, departamentos e funções.
 - [x] Mostrar aniversariantes do mês e oferecer lembrete no Google Agenda.
 - [ ] Verificar salvamento e leitura da ficha com conta real; aguardando primeiro cadastro e entrada no aplicativo.
 
 - [x] Atualizar departamentos oficiais, descrições, campanha de alimentos e textos de cadastro.
-- [ ] Ampliar a gestão pastoral conforme o PRD: indicadores, filtros, ministérios, batismos, presenças, relatórios, segurança e instalação.
+- [ ] Gestão confirmada de ministérios, batismos realizados, presenças e relatórios do PRD anterior — aguardando decisões de acompanhamento da liderança; não incluídos como métricas fictícias.
 - [ ] Preparar integração financeira e notificações; dependem de provedor, credenciais e canais autorizados.
 
 - [x] Aplicar a marca oficial enviada sem fundo e sem legenda, retirar título repetido, atualizar boas-vindas e usar mãos unidas nos atalhos de oração.

@@ -19,3 +19,7 @@
 - Render the official wordmark as one shared image in SiteShell; never reconstruct its lettering with CSS fonts, so all pages preserve the supplied identity.
 - Keep self-declared ministry and baptism information in an owner-scoped questionnaire, separate from confirmed membership and authority; this permits progressive registration without privilege escalation.
 - Birthday calendar links contain only a generic recurring reminder, never member names or birth dates; this avoids transferring sensitive records to a third party.
+- Keep period aggregation and hypothetical cell scenarios in separate pure modules; projections must never write membership metrics.
+- Action-plan mutations use authenticated server functions plus pastoral RLS and audit triggers; editable plan fields remain durable in Cloud.
+- Department visual settings contain only public symbol and semantic color choices in site_settings; all department displays share the same renderer.
+- Financial verification changes are blocked for browser roles by a database trigger; manual accounting never proves provider settlement.

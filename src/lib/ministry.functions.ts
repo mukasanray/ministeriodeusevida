@@ -71,7 +71,7 @@ export const getPastorOverview = createServerFn({ method: 'GET' })
       readAllRows((from,to) => context.supabase.from('event_registrations').select('*').order('id').range(from,to)),
       readAllRows((from,to) => context.supabase.from('membership_movements').select('*').order('id').range(from,to)),
       readAllRows((from,to) => context.supabase.from('financial_records').select('*').order('id').range(from,to)),
-      context.supabase.from('action_plans').select('*').order('created_at', { ascending: false }),
+      readAllRows((from,to) => context.supabase.from('action_plans').select('*').order('id').range(from,to)),
       readAllRows((from,to) => context.supabase.from('member_questionnaires').select('*').order('user_id').range(from,to)),
     ]);
     if (members.error || requests.error || content.error || audit.error || registrations.error || movements.error || finances.error || plans.error || questionnaires.error) throw new Error('Não foi possível carregar a gestão.');

@@ -1,0 +1,4 @@
+import {Link,useRouter} from '@tanstack/react-router';
+import {Button} from './ui/button';
+export function PageLoadError(){const router=useRouter();return <section className="section container-site"><h1 className="section-title">Não foi possível carregar</h1><p className="section-copy">As informações estão temporariamente indisponíveis.</p><Button onClick={()=>router.invalidate()}>Tentar novamente</Button></section>;}
+export function PageNotFound(){return <section className="section container-site"><h1 className="section-title">Página não encontrada</h1><Button variant="outline" asChild><Link to="/">Voltar ao início</Link></Button></section>;}
