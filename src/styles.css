@@ -318,6 +318,20 @@
 .data-table td,.data-table th { border-bottom: 1px solid var(--border); text-align: left; padding: 15px 12px; vertical-align: top; }
 .data-table th { font-size: 10px; color: var(--muted-foreground); font-weight: 500; }
 .data-scroll { overflow-x: auto; }
+.insight-filters { display:flex; flex-wrap:wrap; gap:16px; margin-block:20px 28px; align-items:end; }
+.insight-filters label { flex:1 1 170px; min-width:0; font-size:12px; }
+.insight-filters .field-input { margin-top:8px; }
+.insight-chart { width:100%; height:320px; min-width:0; margin-block:28px; }
+.department-symbol { display:inline-flex; width:40px; height:40px; align-items:center; justify-content:center; font-size:26px; margin-bottom:16px; }
+.symbol-gold { color:var(--gold-deep); }
+.symbol-green { color:var(--success); }
+.symbol-neutral { color:var(--foreground); }
+.symbol-blue { color:var(--chart-3); }
+.section .container-site > * { min-width:0; }
+.field-input, .content-card { min-width:0; }
+.content-card h2,.content-card h3,.metric strong { overflow-wrap:anywhere; }
+@media (max-width:1200px) and (min-width:901px) { .desktop-nav { display:none; } .mobile-menu-toggle { display:inline-flex; } }
+@media (max-width:640px) { .field-input { font-size:16px; } .data-table { min-width:580px; } .metric { padding:16px; } .metric strong { font-size:34px; } .mobile-nav a { min-height:44px; } .account-tabs { flex-wrap:nowrap; overflow-x:auto; } .account-tabs > * { flex-shrink:0; } }
 .fade-in { animation: fade-up .65s ease both; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 1500px) { .hero { min-height: 640px; } .hero-content { padding-top: 100px; } }
