@@ -27,6 +27,7 @@ export const navigation = [
     { label: 'Estudos Bíblicos', href: '/estudos-biblicos' }, { label: 'Devocionais', href: '/devocionais' },
     { label: 'E-books Bíblicos', href: '/ebooks' }, { label: 'Playlists Gospel', href: '/playlists' },
     { label: 'Planos YouVersion', href: '/planos-biblicos' }, { label: 'Canal YouTube', href: '/mensagens' },
+    { label: 'Israel e as festas bíblicas', href: '/israel-e-festas-biblicas' },
     { label: 'Yom Kippur', href: '/yom-kippur' }, { label: 'Rosh Hashaná', href: '/rosh-hashana' },
   ] },
   { label: 'Contribua', items: [

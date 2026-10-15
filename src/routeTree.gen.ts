@@ -21,6 +21,7 @@ import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as EbooksRouteImport } from './routes/ebooks'
 import { Route as EstudosBiblicosRouteImport } from './routes/estudos-biblicos'
+import { Route as IsraelEFestasBiblicasRouteImport } from './routes/israel-e-festas-biblicas'
 import { Route as MensagensRouteImport } from './routes/mensagens'
 import { Route as MinisteriosRouteImport } from './routes/ministerios'
 import { Route as NovoConvertidoRouteImport } from './routes/novo-convertido'
@@ -94,6 +95,11 @@ const EbooksRoute = EbooksRouteImport.update({
 const EstudosBiblicosRoute = EstudosBiblicosRouteImport.update({
   id: '/estudos-biblicos',
   path: '/estudos-biblicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IsraelEFestasBiblicasRoute = IsraelEFestasBiblicasRouteImport.update({
+  id: '/israel-e-festas-biblicas',
+  path: '/israel-e-festas-biblicas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MensagensRoute = MensagensRouteImport.update({
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/mensagens': typeof MensagensRoute
   '/ministerios': typeof MinisteriosRoute
   '/novo-convertido': typeof NovoConvertidoRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/mensagens': typeof MensagensRoute
   '/ministerios': typeof MinisteriosRoute
   '/novo-convertido': typeof NovoConvertidoRoute
@@ -243,6 +251,7 @@ export interface FileRoutesById {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/mensagens': typeof MensagensRoute
   '/ministerios': typeof MinisteriosRoute
   '/novo-convertido': typeof NovoConvertidoRoute
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/israel-e-festas-biblicas'
     | '/mensagens'
     | '/ministerios'
     | '/novo-convertido'
@@ -301,6 +311,7 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/israel-e-festas-biblicas'
     | '/mensagens'
     | '/ministerios'
     | '/novo-convertido'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/israel-e-festas-biblicas'
     | '/mensagens'
     | '/ministerios'
     | '/novo-convertido'
@@ -360,6 +372,7 @@ export interface RootRouteChildren {
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
   EbooksRoute: typeof EbooksRoute
   EstudosBiblicosRoute: typeof EstudosBiblicosRoute
+  IsraelEFestasBiblicasRoute: typeof IsraelEFestasBiblicasRoute
   MensagensRoute: typeof MensagensRoute
   MinisteriosRoute: typeof MinisteriosRoute
   NovoConvertidoRoute: typeof NovoConvertidoRoute
@@ -459,6 +472,13 @@ declare module '@tanstack/react-router' {
       path: '/estudos-biblicos'
       fullPath: '/estudos-biblicos'
       preLoaderRoute: typeof EstudosBiblicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/israel-e-festas-biblicas': {
+      id: '/israel-e-festas-biblicas'
+      path: '/israel-e-festas-biblicas'
+      fullPath: '/israel-e-festas-biblicas'
+      preLoaderRoute: typeof IsraelEFestasBiblicasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mensagens': {
@@ -595,6 +615,7 @@ const rootRouteChildren: RootRouteChildren = {
   DizimosEOfertasRoute: DizimosEOfertasRoute,
   EbooksRoute: EbooksRoute,
   EstudosBiblicosRoute: EstudosBiblicosRoute,
+  IsraelEFestasBiblicasRoute: IsraelEFestasBiblicasRoute,
   MensagensRoute: MensagensRoute,
   MinisteriosRoute: MinisteriosRoute,
   NovoConvertidoRoute: NovoConvertidoRoute,
