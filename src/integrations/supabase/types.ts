@@ -91,52 +91,67 @@ export type Database = {
       }
       content_items: {
         Row: {
+          archived: boolean
           author: string
           body: string
           capacity: number | null
           category: string
           created_at: string
+          department: string
           description: string
+          display_order: number
+          end_at: string | null
           event_at: string | null
           id: string
           image_url: string
           kind: string
           publish_at: string | null
           published: boolean
+          recurrence: string
           title: string
           updated_at: string
           url: string
         }
         Insert: {
+          archived?: boolean
           author?: string
           body?: string
           capacity?: number | null
           category?: string
           created_at?: string
+          department?: string
           description?: string
+          display_order?: number
+          end_at?: string | null
           event_at?: string | null
           id?: string
           image_url?: string
           kind: string
           publish_at?: string | null
           published?: boolean
+          recurrence?: string
           title: string
           updated_at?: string
           url?: string
         }
         Update: {
+          archived?: boolean
           author?: string
           body?: string
           capacity?: number | null
           category?: string
           created_at?: string
+          department?: string
           description?: string
+          display_order?: number
+          end_at?: string | null
           event_at?: string | null
           id?: string
           image_url?: string
           kind?: string
           publish_at?: string | null
           published?: boolean
+          recurrence?: string
           title?: string
           updated_at?: string
           url?: string
@@ -408,6 +423,44 @@ export type Database = {
         }
         Relationships: []
       }
+      published_testimonies: {
+        Row: {
+          category: string
+          featured: boolean
+          id: string
+          public_name: string
+          published_at: string
+          story: string
+          title: string
+        }
+        Insert: {
+          category: string
+          featured?: boolean
+          id: string
+          public_name?: string
+          published_at?: string
+          story: string
+          title: string
+        }
+        Update: {
+          category?: string
+          featured?: boolean
+          id?: string
+          public_name?: string
+          published_at?: string
+          story?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "published_testimonies_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "testimony_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           key: string
@@ -438,6 +491,45 @@ export type Database = {
         Update: {
           fingerprint?: string
           last_submitted_at?: string
+        }
+        Relationships: []
+      }
+      testimony_submissions: {
+        Row: {
+          anonymous: boolean
+          category: string
+          created_at: string
+          id: string
+          public_name: string
+          publication_consent: boolean
+          status: string
+          story: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          anonymous?: boolean
+          category?: string
+          created_at?: string
+          id?: string
+          public_name?: string
+          publication_consent?: boolean
+          status?: string
+          story: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          anonymous?: boolean
+          category?: string
+          created_at?: string
+          id?: string
+          public_name?: string
+          publication_consent?: boolean
+          status?: string
+          story?: string
+          title?: string
+          user_id?: string
         }
         Relationships: []
       }
