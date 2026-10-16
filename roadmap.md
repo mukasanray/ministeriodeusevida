@@ -1,5 +1,16 @@
 # Ministério Deus é Vida
 
+## Reformulação do documento mestre — 16/10/2026
+- [ ] Reorganizar Igreja, história, liderança, departamentos e Mulheres; preservar URLs e marca.
+- [ ] Implementar destaques editáveis e calendário com recorrências reais e Google Agenda.
+- [ ] Separar ações sociais, dízimos/ofertas e construção; configurações públicas oficiais.
+- [ ] Implementar testemunhos com consentimento, revisão e retirada; manter relato inicial privado.
+- [ ] Melhorar pesquisas reais de louvores e leituras autorizadas.
+- [ ] Ampliar manutenção administrativa de conteúdos e contatos, sem conceder autoridade pública.
+- [ ] Revisar termos públicos, SEO, sitemap e instalação; testar navegação e novas regras.
+- [ ] Verificar salvamento e moderação com conta pastoral — depende de cadastro e autorização.
+- [ ] Configurar YouTube, PIX/provedor, domínio e revisões editorial/jurídica — depende de informações externas.
+
 ## Aprimoramento profissional solicitado em 14/10/2026
 - [x] Diagnosticar administração e preservar autorização pastoral com duas etapas; confirmação financeira por clique bloqueada.
 - [x] Ampliar métricas reais por mês, trimestre e ano e gráficos financeiros com comparações.
