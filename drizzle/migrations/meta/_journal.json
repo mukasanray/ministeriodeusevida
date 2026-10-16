@@ -36,6 +36,13 @@
       "when": 1791939292994,
       "tag": "0004_professional_action_plan_fields_and_finance_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792128508051,
+      "tag": "0005_master_platform_content_and_testimonies",
+      "breakpoints": true
     }
   ]
 }

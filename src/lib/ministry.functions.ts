@@ -19,12 +19,13 @@ export const getPublicMinistry = createServerFn({ method: 'GET' }).handler(async
       return fetch(input, { ...init, headers });
     } },
   });
-  const [settings, content] = await Promise.all([
+  const [settings, content, testimonies] = await Promise.all([
     client.from('site_settings').select('key,value'),
-    client.from('content_items').select('*').eq('published', true).order('created_at', { ascending: false }),
+    client.from('content_items').select('*').eq('published', true).eq('archived',false).order('display_order').order('created_at', { ascending: false }),
+    client.from('published_testimonies').select('*').order('published_at',{ascending:false}).limit(60),
   ]);
-  if (settings.error || content.error) throw new Error('Não foi possível carregar as informações. Tente novamente.');
-  return { settings: settings.data ?? [], content: content.data ?? [] };
+  if (settings.error || content.error || testimonies.error) throw new Error('Não foi possível carregar as informações. Tente novamente.');
+  return { settings: settings.data ?? [], content: content.data ?? [], testimonies: testimonies.data ?? [] };
 });
 
 export const submitMinistryRequest = createServerFn({ method: 'POST' })
