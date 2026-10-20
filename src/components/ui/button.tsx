@@ -19,7 +19,7 @@ const buttonVariants = cva(
         hero: "bg-primary text-primary-foreground border border-primary hover:bg-primary/90 shadow-none",
         heroOutline: "border border-on-ink/35 bg-transparent text-on-ink hover:bg-on-ink/10 shadow-none",
         ink: "bg-ink text-on-ink hover:bg-ink/90 shadow-none",
-        youtube: "bg-youtube text-on-ink hover:bg-youtube/90 shadow-none",
+        youtube: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-none",
       },
       size: {
         default: "h-9 px-4 py-2",
