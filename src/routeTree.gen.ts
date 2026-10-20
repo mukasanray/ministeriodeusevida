@@ -18,6 +18,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BatismosRouteImport } from './routes/batismos'
 import { Route as ConstrucaoRouteImport } from './routes/construcao'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
 import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as EbooksRouteImport } from './routes/ebooks'
@@ -87,6 +88,11 @@ const ConstrucaoRoute = ConstrucaoRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemonstracaoRoute = DemonstracaoRouteImport.update({
+  id: '/demonstracao',
+  path: '/demonstracao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevocionaisRoute = DevocionaisRouteImport.update({
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
+  '/demonstracao': typeof DemonstracaoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
@@ -266,6 +273,7 @@ export interface FileRoutesByTo {
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
+  '/demonstracao': typeof DemonstracaoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
@@ -304,6 +312,7 @@ export interface FileRoutesById {
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
+  '/demonstracao': typeof DemonstracaoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
@@ -342,6 +351,7 @@ export interface FileRouteTypes {
     | '/batismos'
     | '/construcao'
     | '/contato'
+    | '/demonstracao'
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/batismos'
     | '/construcao'
     | '/contato'
+    | '/demonstracao'
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
@@ -415,6 +426,7 @@ export interface FileRouteTypes {
     | '/batismos'
     | '/construcao'
     | '/contato'
+    | '/demonstracao'
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
@@ -453,6 +465,7 @@ export interface RootRouteChildren {
   BatismosRoute: typeof BatismosRoute
   ConstrucaoRoute: typeof ConstrucaoRoute
   ContatoRoute: typeof ContatoRoute
+  DemonstracaoRoute: typeof DemonstracaoRoute
   DevocionaisRoute: typeof DevocionaisRoute
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
   EbooksRoute: typeof EbooksRoute
@@ -542,6 +555,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demonstracao': {
+      id: '/demonstracao'
+      path: '/demonstracao'
+      fullPath: '/demonstracao'
+      preLoaderRoute: typeof DemonstracaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/devocionais': {
@@ -752,6 +772,7 @@ const rootRouteChildren: RootRouteChildren = {
   BatismosRoute: BatismosRoute,
   ConstrucaoRoute: ConstrucaoRoute,
   ContatoRoute: ContatoRoute,
+  DemonstracaoRoute: DemonstracaoRoute,
   DevocionaisRoute: DevocionaisRoute,
   DizimosEOfertasRoute: DizimosEOfertasRoute,
   EbooksRoute: EbooksRoute,
