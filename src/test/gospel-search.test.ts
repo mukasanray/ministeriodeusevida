@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { gospelCategories, gospelQuery, gospelSearchUrl } from '@/lib/gospel-search';
+import { gospelApiFailure, gospelCategories, gospelQuery, gospelSearchUrl } from '@/lib/gospel-search';
 
 describe('Pesquisa de louvores gospel', () => {
+  it('identifica chave inválida pelo diagnóstico estruturado do Google', () => {
+    expect(gospelApiFailure(400, {error:{details:[{reason:'API_KEY_INVALID'}]}}).code).toBe('invalid_key');
+  });
+  it('distingue serviço desativado de cota esgotada', () => {
+    expect(gospelApiFailure(403, {error:{details:[{reason:'SERVICE_DISABLED'}]}}).code).toBe('service_disabled');
+    expect(gospelApiFailure(403, {error:{errors:[{reason:'quotaExceeded'}]}}).code).toBe('quota_exceeded');
+  });
+  it('não encaminha dados arbitrários do erro do provedor', () => {
+    const result = gospelApiFailure(400, {error:{message:'private-provider-payload',details:[{reason:'unknown-private-detail'}]}});
+    expect(result.code).toBe('unavailable');
+    expect(JSON.stringify(result)).not.toContain('private-provider');
+    expect(JSON.stringify(result)).not.toContain('unknown-private');
+    expect(gospelApiFailure(500, null).code).toBe('unavailable');
+  });
   it.each([
     ['Adoração', 'louvores gospel adoração'],
     ['Gratidão', 'louvores gospel gratidão agradecimento a Deus'],
