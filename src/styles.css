@@ -464,7 +464,7 @@
 @media(max-width:640px) { .notice-banner { width:300px; height:260px; } .header-contacts .header-map-button { width:36px; height:32px; } }
 @media(prefers-reduced-motion:reduce) { .notice-viewport { overflow-x:auto; } .notice-sequence[aria-hidden=true] { display:none; } .notice-controls { display:none; } }
 .site-loading { min-height:55svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; color:var(--muted-foreground); }
-.site-loading img { width:150px; height:150px; object-fit:contain; }
+.site-loading img { width:min(240px,70vw); height:auto; aspect-ratio:1; object-fit:contain; }
 .member-photo-section { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin-bottom:28px; }
 .profile-photo { width:112px; height:112px; flex-shrink:0; border:1px solid var(--border); border-radius:50%; overflow:hidden; display:grid; place-items:center; color:var(--gold-deep); background:var(--muted); }
 .profile-photo img { width:100%; height:100%; object-fit:cover; }
@@ -482,7 +482,7 @@
   .install-app-button { margin-right:auto; }
   .install-app-button span { display:inline; }
   .official-video-grid { grid-template-columns:1fr; gap:32px; }
-  .site-loading img { width:130px; height:130px; }
+  .site-loading img { width:min(200px,70vw); }
 }
 .testimony-avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;flex-shrink:0;background:var(--primary);color:var(--primary-foreground);font-weight:600;font-size:18px}
 .form-check.choice-row{display:flex;align-items:flex-start;gap:10px}
