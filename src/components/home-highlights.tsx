@@ -22,6 +22,7 @@ export function HomeHighlights(){
  const [index,setIndex]=useState(0);
  const [paused,setPaused]=useState(false);
  const [interacting,setInteracting]=useState(false);
+ const [resetting,setResetting]=useState(false);
  const slides=[
   {image:principal?.image_url??campaign.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
   {image:santaCeia.url,title:'Santa Ceia do Senhor — cartaz original de 13/09'},
@@ -34,10 +35,17 @@ export function HomeHighlights(){
  ];
  useEffect(()=>{
   if(paused||interacting||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const id=window.setInterval(()=>setIndex(i=>(i+1)%slides.length),8000);
+  const id=window.setInterval(()=>setIndex(i=>i+1),6000);
   return()=>window.clearInterval(id);
  },[paused,interacting,slides.length]);
- const slide=slides[index%slides.length];
+ useEffect(()=>{
+  if(!resetting)return;
+  let next=0;
+  const frame=requestAnimationFrame(()=>{next=requestAnimationFrame(()=>setResetting(false));});
+  return()=>{cancelAnimationFrame(frame);cancelAnimationFrame(next);};
+ },[resetting]);
+ const visibleIndex=index%slides.length;
+ const slide=slides[visibleIndex];
  if(!slide)return null;
  return <section className="campaign-front" aria-label="Banner principal" aria-roledescription="carrossel" onMouseEnter={()=>setInteracting(true)} onMouseLeave={()=>setInteracting(false)} onFocusCapture={()=>setInteracting(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setInteracting(false);}}><div className="container-site campaign-layout"><div className="campaign-intro"><div className="eyebrow">SEJA BEM-VINDO</div><h1>{principal?.title??'Minha família nas mãos de Deus'}</h1><p>{principal?.description??'Uma família de fé, esperança e amor, reunida na presença de Deus.'}</p><div className="flex flex-wrap gap-3"><Button asChild variant="ink" size="lg"><Link to="/programacao">Agenda e Eventos<ArrowUpRight/></Link></Button><Button asChild variant="outline" size="lg"><Link to="/igreja">Conheça a Igreja</Link></Button></div></div><div className="campaign-slide" role="group" aria-roledescription="slide" aria-label={`${index+1} de ${slides.length}`}><div className="campaign-track" style={{transform:`translateX(-${index*100}%)`}}>{slides.map((s,i)=><img key={i} className="campaign-art" src={s.image} alt={i===index?s.title:''} aria-hidden={i!==index} draggable={false} fetchPriority={i===0?'high':undefined} loading={i===0?'eager':'lazy'}/>)}</div></div><div className="campaign-controls"><Button size="icon" variant="outline" aria-label="Imagem anterior do banner" title="Imagem anterior" onClick={()=>{setPaused(true);setIndex(i=>(i-1+slides.length)%slides.length);}}><ChevronLeft/></Button><span className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">{index+1} / {slides.length}</span><Button size="icon" variant="outline" aria-label="Próxima imagem do banner" title="Próxima imagem" onClick={()=>{setPaused(true);setIndex(i=>(i+1)%slides.length);}}><ChevronRight/></Button><Button size="icon" variant="outline" aria-label={paused?'Retomar movimento do banner':'Pausar movimento do banner'} title={paused?'Retomar movimento':'Pausar movimento'} onClick={()=>setPaused(p=>!p)}>{paused?<Play/>:<Pause/>}</Button></div></div></section>;
 }
