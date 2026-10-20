@@ -48,6 +48,7 @@ import { Route as AuthenticatedAdministracaoRouteImport } from './routes/_authen
 import { Route as AuthenticatedDemonstracaoRouteImport } from './routes/_authenticated/demonstracao'
 import { Route as AuthenticatedMembroRouteImport } from './routes/_authenticated/membro'
 import { Route as DepartamentosSlugRouteImport } from './routes/departamentos.$slug'
+import { Route as ApiPublicWeeklyPastoralSummaryRouteImport } from './routes/api/public/weekly-pastoral-summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -245,6 +246,12 @@ const DepartamentosSlugRoute = DepartamentosSlugRouteImport.update({
   path: '/departamentos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWeeklyPastoralSummaryRoute =
+  ApiPublicWeeklyPastoralSummaryRouteImport.update({
+    id: '/api/public/weekly-pastoral-summary',
+    path: '/api/public/weekly-pastoral-summary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -285,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
+  '/api/public/weekly-pastoral-summary': typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -325,6 +333,7 @@ export interface FileRoutesByTo {
   '/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
+  '/api/public/weekly-pastoral-summary': typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -367,6 +376,7 @@ export interface FileRoutesById {
   '/_authenticated/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/_authenticated/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
+  '/api/public/weekly-pastoral-summary': typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/demonstracao'
     | '/membro'
     | '/departamentos/$slug'
+    | '/api/public/weekly-pastoral-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -449,6 +460,7 @@ export interface FileRouteTypes {
     | '/demonstracao'
     | '/membro'
     | '/departamentos/$slug'
+    | '/api/public/weekly-pastoral-summary'
   id:
     | '__root__'
     | '/'
@@ -490,6 +502,7 @@ export interface FileRouteTypes {
     | '/_authenticated/demonstracao'
     | '/_authenticated/membro'
     | '/departamentos/$slug'
+    | '/api/public/weekly-pastoral-summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -529,6 +542,7 @@ export interface RootRouteChildren {
   TestemunhosRoute: typeof TestemunhosRoute
   YomKippurRoute: typeof YomKippurRoute
   DepartamentosSlugRoute: typeof DepartamentosSlugRoute
+  ApiPublicWeeklyPastoralSummaryRoute: typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -806,6 +820,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DepartamentosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/weekly-pastoral-summary': {
+      id: '/api/public/weekly-pastoral-summary'
+      path: '/api/public/weekly-pastoral-summary'
+      fullPath: '/api/public/weekly-pastoral-summary'
+      preLoaderRoute: typeof ApiPublicWeeklyPastoralSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -861,6 +882,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestemunhosRoute: TestemunhosRoute,
   YomKippurRoute: YomKippurRoute,
   DepartamentosSlugRoute: DepartamentosSlugRoute,
+  ApiPublicWeeklyPastoralSummaryRoute: ApiPublicWeeklyPastoralSummaryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
