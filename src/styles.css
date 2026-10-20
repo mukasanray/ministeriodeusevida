@@ -150,7 +150,6 @@
   --color-on-ink: var(--on-ink);
   --color-on-ink-muted: var(--on-ink-muted);
   --color-gold-deep: var(--gold-deep);
-  --color-youtube: var(--youtube);
   --color-success: var(--success);
 }
 :root {
@@ -158,7 +157,6 @@
   --on-ink: oklch(0.99 0 0);
   --on-ink-muted: oklch(0.76 0 0);
   --gold-deep: oklch(0.51 0.09 78);
-  --youtube: oklch(0.57 0.22 26);
   --success: oklch(0.48 0.12 151);
   --hero-shade: linear-gradient(90deg, oklch(0.12 0 0 / 96%) 0%, oklch(0.12 0 0 / 85%) 33%, oklch(0.12 0 0 / 30%) 67%, oklch(0.12 0 0 / 10%) 100%);
   --photo-shade: linear-gradient(0deg, oklch(0.1 0 0 / 75%), transparent 70%);
