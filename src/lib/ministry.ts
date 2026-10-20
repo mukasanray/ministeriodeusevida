@@ -15,17 +15,18 @@ export const official = {
 
 export const navigation = [
   { label: 'Início', href: '/' },
-  { label: 'O Ministério', items: [
-    { label: 'Quem Somos', href: '/quem-somos' }, { label: 'Cultos e Eventos', href: '/programacao' },
-    { label: 'Nossos Ministérios', href: '/ministerios' }, { label: 'Redes Sociais', href: '/redes-sociais' },
+  { label: 'Igreja', items: [
+    { label: 'Igreja', href: '/igreja' }, { label: 'Nossa História', href: '/nossa-historia' }, { label: 'Nossa Liderança', href: '/lideranca' },
+    { label: 'Nossos Departamentos', href: '/ministerios' }, { label: 'Agenda e Eventos', href: '/programacao' }, { label: 'Ações Sociais', href: '/acoes-sociais' }, { label: 'Redes Sociais', href: '/redes-sociais' },
   ] },
+  { label: 'Testemunhos', href: '/testemunhos' },
   { label: 'Sua caminhada', items: [
     { label: 'Novo Convertido', href: '/novo-convertido' }, { label: 'Batismos', href: '/batismos' },
     { label: 'Pedidos de Oração', href: '/oracao' },
   ] },
   { label: 'Conteúdos', items: [
     { label: 'Estudos Bíblicos', href: '/estudos-biblicos' }, { label: 'Devocionais', href: '/devocionais' },
-    { label: 'E-books Bíblicos', href: '/ebooks' }, { label: 'Playlists Gospel', href: '/playlists' },
+    { label: 'Leituras Cristãs', href: '/ebooks' }, { label: 'Louvores', href: '/playlists' },
     { label: 'Planos YouVersion', href: '/planos-biblicos' }, { label: 'Canal YouTube', href: '/mensagens' },
     { label: 'Israel e as festas bíblicas', href: '/israel-e-festas-biblicas' },
     { label: 'Yom Kippur', href: '/yom-kippur' }, { label: 'Rosh Hashaná', href: '/rosh-hashana' },
@@ -43,11 +44,12 @@ export function pageHead(title: string, description: string, path: string, priva
     meta: [
       { title: fullTitle }, { name: 'description', content: description },
       { property: 'og:title', content: fullTitle }, { property: 'og:description', content: description },
-      { property: 'og:type', content: 'website' }, { property: 'og:url', content: path },
+      { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
       ...(privatePage ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
     ],
-    links: [{ rel: 'canonical', href: path }],
+    // A canonical origin is configured only when the official domain is known.
+    links: [],
   };
 }
 
