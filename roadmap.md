@@ -1,5 +1,8 @@
 # Ministério Deus é Vida
 
+## Navegação agrupada — 20/10/2026
+- [ ] Agrupar Igreja, Agenda e Eventos, Comunidade, Conteúdo e Apoie-nos, preservando Início e Contato; submenus claros em computador e celular, sem duplicar ou inventar destinos.
+
 ## Velocidade do banner — 20/10/2026
 - [x] Reduzir intervalo de oito para seis segundos e preservar transição de 600ms; retorno à primeira imagem usa cópia de continuidade sem percurso reverso. Navegador confirmou tempo, loop completo, pausa, todas as imagens carregadas e dimensões estáveis em computador e celular, sem transbordamento; aplicação sem erros.
 
