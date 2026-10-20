@@ -1,6 +1,7 @@
 # Ministério Deus é Vida
 
 ## Reformulação do documento mestre — 16/10/2026
+- [ ] Incorporar as orientações e materiais adicionais enviados em 20/10: imagem, arquivo compactado, documento de evolução e vídeo.
 - [ ] Reorganizar Igreja, história, liderança, departamentos e Mulheres; preservar URLs e marca.
 - [ ] Implementar destaques editáveis e calendário com recorrências reais e Google Agenda.
 - [ ] Separar ações sociais, dízimos/ofertas e construção; configurações públicas oficiais.
