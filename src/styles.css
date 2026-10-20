@@ -470,6 +470,9 @@
 .official-video-grid .pastoral-video { max-height:560px; }
 .official-video-item { display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; min-width:0; }
 .official-video-title { margin-top:14px; text-align:center; }
+.verse-band { padding-bottom:44px; }
+.video-band { padding-top:20px; }
+@media (max-width:640px) { .verse-band { padding-bottom:30px; } .video-band { padding-top:16px; } }
 @media (max-width:1400px) { .desktop-nav { display:none; } .mobile-menu-toggle { display:inline-flex; } }
 @media (max-width:640px) {
   .header-inner { height:auto; min-height:100px; flex-wrap:wrap; padding-block:14px; }
