@@ -32,3 +32,21 @@ export function gospelSearchUrl(query: string, key: string, category?: string) {
   for (const [name, value] of Object.entries(parameters)) url.searchParams.set(name, value);
   return url;
 }
+
+// Only allowlisted diagnostics leave the server; never forward Google's raw payload.
+export function gospelApiFailure(status: number, payload: unknown) {
+  const body = payload as { error?: { details?: { reason?: string }[]; errors?: { reason?: string }[] } } | null;
+  const reasons = [...(body?.error?.details ?? []), ...(body?.error?.errors ?? [])].map(item => item.reason);
+  if (reasons.includes('API_KEY_INVALID') || reasons.includes('keyInvalid')) return {
+    code: 'invalid_key', message: 'Pesquisa indisponível: o Google recusou a chave do YouTube como inválida. A administração precisa substituir a chave salva por uma chave de API válida da YouTube Data API v3.',
+  };
+  if (reasons.includes('SERVICE_DISABLED') || reasons.includes('accessNotConfigured')) return {
+    code: 'service_disabled', message: 'Pesquisa indisponível: a administração precisa ativar a YouTube Data API v3 no projeto Google Cloud da chave salva.',
+  };
+  if (reasons.includes('quotaExceeded') || reasons.includes('dailyLimitExceeded')) return {
+    code: 'quota_exceeded', message: 'A cota de pesquisas do YouTube foi atingida. Tente novamente quando a cota for renovada.',
+  };
+  return { code: 'unavailable', message: status === 403
+    ? 'O YouTube recusou a pesquisa. A administração precisa conferir as restrições da chave e a ativação da YouTube Data API v3.'
+    : 'A pesquisa está indisponível. Tente novamente.' };
+}

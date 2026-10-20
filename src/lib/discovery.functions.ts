@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { gospelCategories, gospelSearchUrl } from './gospel-search';
+import { gospelApiFailure, gospelCategories, gospelSearchUrl } from './gospel-search';
 const searchSchema=z.object({query:z.string().trim().min(2).max(160)});
 type BookItem={id?:string;volumeInfo?:{title?:string;authors?:string[];description?:string;infoLink?:string;previewLink?:string};accessInfo?:{viewability?:string;webReaderLink?:string;publicDomain?:boolean}};
 export const searchBooks=createServerFn({method:'GET'}).inputValidator((v:unknown)=>searchSchema.parse(v)).handler(async({data})=>{
@@ -8,5 +8,5 @@ export const searchBooks=createServerFn({method:'GET'}).inputValidator((v:unknow
 });
 export const searchGospel=createServerFn({method:'GET'}).inputValidator((v:unknown)=>searchSchema.extend({category:z.enum(gospelCategories).optional()}).parse(v)).handler(async({data})=>{
  const key=process.env['YOUTUBE_API_KEY'];if(!key)return {items:[],configured:false,error:''};
- try {const u=gospelSearchUrl(data.query,key,data.category);const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)return {items:[],configured:true,error:r.status===403?'O YouTube recusou a pesquisa. A administração precisa conferir a chave, a ativação da YouTube Data API v3 e a cota de consultas.':'A pesquisa está indisponível. Tente novamente.'};const body=await r.json() as {items?:{id?:{videoId?:string};snippet?:{title?:string;channelTitle?:string}}[]};return {items:(body.items??[]).flatMap(v=>v.id?.videoId&&/^[A-Za-z0-9_-]{11}$/.test(v.id.videoId)?[{id:v.id.videoId,title:v.snippet?.title??'',channel:v.snippet?.channelTitle??''}]:[]),configured:true,error:''};}catch{return {items:[],configured:true,error:'Não foi possível pesquisar. Tente novamente.'};}
+  try {const u=gospelSearchUrl(data.query,key,data.category);const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok){const failure=gospelApiFailure(r.status,await r.json().catch(()=>null));return {items:[],configured:true,error:failure.message};}const body=await r.json() as {items?:{id?:{videoId?:string};snippet?:{title?:string;channelTitle?:string}}[]};return {items:(body.items??[]).flatMap(v=>v.id?.videoId&&/^[A-Za-z0-9_-]{11}$/.test(v.id.videoId)?[{id:v.id.videoId,title:v.snippet?.title??'',channel:v.snippet?.channelTitle??''}]:[]),configured:true,error:''};}catch{return {items:[],configured:true,error:'Não foi possível pesquisar. Tente novamente.'};}
 });

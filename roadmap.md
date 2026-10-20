@@ -8,10 +8,11 @@
 - [ ] Validar leitura e retomada na área pastoral com sessão real — nenhuma identidade pastoral cadastrada; preservar acesso fechado com autenticador.
 
 ## Louvores — 20/10/2026
+- [x] Reavaliar a chave já salva e testar pesquisa real por adoração gospel: Google retornou HTTP 400 / API_KEY_INVALID e a página não exibiu resultados. Corrigir diagnóstico público com mensagens seguras, sem repassar credenciais ou resposta bruta do Google.
 - [x] Revisar integração oficial: pesquisa pela YouTube Data API v3 e player por vídeo; remover busca externa genérica e combinar termo com categoria selecionada. Sem chave, informar indisponibilidade sem simular resultados.
 - [x] Ampliar somente o coração existente para 240px no computador e 200px no celular; apresentação do fallback existente conferida isoladamente, sem deformação, novos recursos ou atrasos. A abertura normal foi rápida demais para capturar o estado transitório.
 - [x] Trocar ícone por nota musical e organizar as oito categorias gospel; nenhum botão de pesquisa externa em Louvores.
-- [ ] Confirmar resultados e reprodução reais dentro da página — falta YOUTUBE_API_KEY com YouTube Data API v3 habilitada no Google Cloud; pesquisa oficial preparada, sem resultados simulados.
+- [ ] Confirmar resultados e reprodução reais dentro da página — YOUTUBE_API_KEY está salva, mas o Google a rejeita como inválida; depende de substituir por uma chave de API válida da YouTube Data API v3. Sem resultados reais, não foi possível testar reprodução; não simular nem anunciar ativação.
 - [x] Testar navegação, categorias e apresentação no computador e celular; 14 testes de pesquisa passaram, sem erros de execução ou transbordamento; estado real sem chave verificado. Resultados/reprodução reais não verificados, pois falta a credencial.
 
 ## Imagens no banner principal — 20/10/2026
