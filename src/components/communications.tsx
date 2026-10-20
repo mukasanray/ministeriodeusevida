@@ -1,5 +1,5 @@
 import { verseForDate } from '@/lib/daily-verse';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {Link} from '@tanstack/react-router';
 import {Share2,ArrowRight,ChevronLeft,ChevronRight} from 'lucide-react';
