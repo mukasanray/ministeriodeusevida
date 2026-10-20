@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AcessibilidadeRouteImport } from './routes/acessibilidade'
+import { Route as AcoesSociaisRouteImport } from './routes/acoes-sociais'
 import { Route as ApoieNosRouteImport } from './routes/apoie-nos'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BatismosRouteImport } from './routes/batismos'
@@ -21,9 +22,12 @@ import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as EbooksRouteImport } from './routes/ebooks'
 import { Route as EstudosBiblicosRouteImport } from './routes/estudos-biblicos'
+import { Route as IgrejaRouteImport } from './routes/igreja'
 import { Route as IsraelEFestasBiblicasRouteImport } from './routes/israel-e-festas-biblicas'
+import { Route as LiderancaRouteImport } from './routes/lideranca'
 import { Route as MensagensRouteImport } from './routes/mensagens'
 import { Route as MinisteriosRouteImport } from './routes/ministerios'
+import { Route as NossaHistoriaRouteImport } from './routes/nossa-historia'
 import { Route as NovoConvertidoRouteImport } from './routes/novo-convertido'
 import { Route as OracaoRouteImport } from './routes/oracao'
 import { Route as PlanosBiblicosRouteImport } from './routes/planos-biblicos'
@@ -34,9 +38,11 @@ import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as RedesSociaisRouteImport } from './routes/redes-sociais'
 import { Route as RoshHashanaRouteImport } from './routes/rosh-hashana'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as TestemunhosRouteImport } from './routes/testemunhos'
 import { Route as YomKippurRouteImport } from './routes/yom-kippur'
 import { Route as AuthenticatedAdministracaoRouteImport } from './routes/_authenticated/administracao'
 import { Route as AuthenticatedMembroRouteImport } from './routes/_authenticated/membro'
+import { Route as DepartamentosSlugRouteImport } from './routes/departamentos.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +56,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AcessibilidadeRoute = AcessibilidadeRouteImport.update({
   id: '/acessibilidade',
   path: '/acessibilidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcoesSociaisRoute = AcoesSociaisRouteImport.update({
+  id: '/acoes-sociais',
+  path: '/acoes-sociais',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApoieNosRoute = ApoieNosRouteImport.update({
@@ -97,9 +108,19 @@ const EstudosBiblicosRoute = EstudosBiblicosRouteImport.update({
   path: '/estudos-biblicos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IgrejaRoute = IgrejaRouteImport.update({
+  id: '/igreja',
+  path: '/igreja',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IsraelEFestasBiblicasRoute = IsraelEFestasBiblicasRouteImport.update({
   id: '/israel-e-festas-biblicas',
   path: '/israel-e-festas-biblicas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiderancaRoute = LiderancaRouteImport.update({
+  id: '/lideranca',
+  path: '/lideranca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MensagensRoute = MensagensRouteImport.update({
@@ -110,6 +131,11 @@ const MensagensRoute = MensagensRouteImport.update({
 const MinisteriosRoute = MinisteriosRouteImport.update({
   id: '/ministerios',
   path: '/ministerios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NossaHistoriaRoute = NossaHistoriaRouteImport.update({
+  id: '/nossa-historia',
+  path: '/nossa-historia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NovoConvertidoRoute = NovoConvertidoRouteImport.update({
@@ -162,6 +188,11 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestemunhosRoute = TestemunhosRouteImport.update({
+  id: '/testemunhos',
+  path: '/testemunhos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const YomKippurRoute = YomKippurRouteImport.update({
   id: '/yom-kippur',
   path: '/yom-kippur',
@@ -178,10 +209,16 @@ const AuthenticatedMembroRoute = AuthenticatedMembroRouteImport.update({
   path: '/membro',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const DepartamentosSlugRoute = DepartamentosSlugRouteImport.update({
+  id: '/departamentos/$slug',
+  path: '/departamentos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acessibilidade': typeof AcessibilidadeRoute
+  '/acoes-sociais': typeof AcoesSociaisRoute
   '/apoie-nos': typeof ApoieNosRoute
   '/auth': typeof AuthRoute
   '/batismos': typeof BatismosRoute
@@ -191,9 +228,12 @@ export interface FileRoutesByFullPath {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
+  '/lideranca': typeof LiderancaRoute
   '/mensagens': typeof MensagensRoute
   '/ministerios': typeof MinisteriosRoute
+  '/nossa-historia': typeof NossaHistoriaRoute
   '/novo-convertido': typeof NovoConvertidoRoute
   '/oracao': typeof OracaoRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
@@ -204,13 +244,16 @@ export interface FileRoutesByFullPath {
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/termos': typeof TermosRoute
+  '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
   '/administracao': typeof AuthenticatedAdministracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
+  '/departamentos/$slug': typeof DepartamentosSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acessibilidade': typeof AcessibilidadeRoute
+  '/acoes-sociais': typeof AcoesSociaisRoute
   '/apoie-nos': typeof ApoieNosRoute
   '/auth': typeof AuthRoute
   '/batismos': typeof BatismosRoute
@@ -220,9 +263,12 @@ export interface FileRoutesByTo {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
+  '/lideranca': typeof LiderancaRoute
   '/mensagens': typeof MensagensRoute
   '/ministerios': typeof MinisteriosRoute
+  '/nossa-historia': typeof NossaHistoriaRoute
   '/novo-convertido': typeof NovoConvertidoRoute
   '/oracao': typeof OracaoRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
@@ -233,15 +279,18 @@ export interface FileRoutesByTo {
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/termos': typeof TermosRoute
+  '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
   '/administracao': typeof AuthenticatedAdministracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
+  '/departamentos/$slug': typeof DepartamentosSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/acessibilidade': typeof AcessibilidadeRoute
+  '/acoes-sociais': typeof AcoesSociaisRoute
   '/apoie-nos': typeof ApoieNosRoute
   '/auth': typeof AuthRoute
   '/batismos': typeof BatismosRoute
@@ -251,9 +300,12 @@ export interface FileRoutesById {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
+  '/lideranca': typeof LiderancaRoute
   '/mensagens': typeof MensagensRoute
   '/ministerios': typeof MinisteriosRoute
+  '/nossa-historia': typeof NossaHistoriaRoute
   '/novo-convertido': typeof NovoConvertidoRoute
   '/oracao': typeof OracaoRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
@@ -264,15 +316,18 @@ export interface FileRoutesById {
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/termos': typeof TermosRoute
+  '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
   '/_authenticated/administracao': typeof AuthenticatedAdministracaoRoute
   '/_authenticated/membro': typeof AuthenticatedMembroRoute
+  '/departamentos/$slug': typeof DepartamentosSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/acessibilidade'
+    | '/acoes-sociais'
     | '/apoie-nos'
     | '/auth'
     | '/batismos'
@@ -282,9 +337,12 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/igreja'
     | '/israel-e-festas-biblicas'
+    | '/lideranca'
     | '/mensagens'
     | '/ministerios'
+    | '/nossa-historia'
     | '/novo-convertido'
     | '/oracao'
     | '/planos-biblicos'
@@ -295,13 +353,16 @@ export interface FileRouteTypes {
     | '/redes-sociais'
     | '/rosh-hashana'
     | '/termos'
+    | '/testemunhos'
     | '/yom-kippur'
     | '/administracao'
     | '/membro'
+    | '/departamentos/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/acessibilidade'
+    | '/acoes-sociais'
     | '/apoie-nos'
     | '/auth'
     | '/batismos'
@@ -311,9 +372,12 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/igreja'
     | '/israel-e-festas-biblicas'
+    | '/lideranca'
     | '/mensagens'
     | '/ministerios'
+    | '/nossa-historia'
     | '/novo-convertido'
     | '/oracao'
     | '/planos-biblicos'
@@ -324,14 +388,17 @@ export interface FileRouteTypes {
     | '/redes-sociais'
     | '/rosh-hashana'
     | '/termos'
+    | '/testemunhos'
     | '/yom-kippur'
     | '/administracao'
     | '/membro'
+    | '/departamentos/$slug'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/acessibilidade'
+    | '/acoes-sociais'
     | '/apoie-nos'
     | '/auth'
     | '/batismos'
@@ -341,9 +408,12 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/igreja'
     | '/israel-e-festas-biblicas'
+    | '/lideranca'
     | '/mensagens'
     | '/ministerios'
+    | '/nossa-historia'
     | '/novo-convertido'
     | '/oracao'
     | '/planos-biblicos'
@@ -354,15 +424,18 @@ export interface FileRouteTypes {
     | '/redes-sociais'
     | '/rosh-hashana'
     | '/termos'
+    | '/testemunhos'
     | '/yom-kippur'
     | '/_authenticated/administracao'
     | '/_authenticated/membro'
+    | '/departamentos/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AcessibilidadeRoute: typeof AcessibilidadeRoute
+  AcoesSociaisRoute: typeof AcoesSociaisRoute
   ApoieNosRoute: typeof ApoieNosRoute
   AuthRoute: typeof AuthRoute
   BatismosRoute: typeof BatismosRoute
@@ -372,9 +445,12 @@ export interface RootRouteChildren {
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
   EbooksRoute: typeof EbooksRoute
   EstudosBiblicosRoute: typeof EstudosBiblicosRoute
+  IgrejaRoute: typeof IgrejaRoute
   IsraelEFestasBiblicasRoute: typeof IsraelEFestasBiblicasRoute
+  LiderancaRoute: typeof LiderancaRoute
   MensagensRoute: typeof MensagensRoute
   MinisteriosRoute: typeof MinisteriosRoute
+  NossaHistoriaRoute: typeof NossaHistoriaRoute
   NovoConvertidoRoute: typeof NovoConvertidoRoute
   OracaoRoute: typeof OracaoRoute
   PlanosBiblicosRoute: typeof PlanosBiblicosRoute
@@ -385,7 +461,9 @@ export interface RootRouteChildren {
   RedesSociaisRoute: typeof RedesSociaisRoute
   RoshHashanaRoute: typeof RoshHashanaRoute
   TermosRoute: typeof TermosRoute
+  TestemunhosRoute: typeof TestemunhosRoute
   YomKippurRoute: typeof YomKippurRoute
+  DepartamentosSlugRoute: typeof DepartamentosSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -409,6 +487,13 @@ declare module '@tanstack/react-router' {
       path: '/acessibilidade'
       fullPath: '/acessibilidade'
       preLoaderRoute: typeof AcessibilidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acoes-sociais': {
+      id: '/acoes-sociais'
+      path: '/acoes-sociais'
+      fullPath: '/acoes-sociais'
+      preLoaderRoute: typeof AcoesSociaisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apoie-nos': {
@@ -474,11 +559,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EstudosBiblicosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/igreja': {
+      id: '/igreja'
+      path: '/igreja'
+      fullPath: '/igreja'
+      preLoaderRoute: typeof IgrejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/israel-e-festas-biblicas': {
       id: '/israel-e-festas-biblicas'
       path: '/israel-e-festas-biblicas'
       fullPath: '/israel-e-festas-biblicas'
       preLoaderRoute: typeof IsraelEFestasBiblicasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lideranca': {
+      id: '/lideranca'
+      path: '/lideranca'
+      fullPath: '/lideranca'
+      preLoaderRoute: typeof LiderancaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mensagens': {
@@ -493,6 +592,13 @@ declare module '@tanstack/react-router' {
       path: '/ministerios'
       fullPath: '/ministerios'
       preLoaderRoute: typeof MinisteriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nossa-historia': {
+      id: '/nossa-historia'
+      path: '/nossa-historia'
+      fullPath: '/nossa-historia'
+      preLoaderRoute: typeof NossaHistoriaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/novo-convertido': {
@@ -565,6 +671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/testemunhos': {
+      id: '/testemunhos'
+      path: '/testemunhos'
+      fullPath: '/testemunhos'
+      preLoaderRoute: typeof TestemunhosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/yom-kippur': {
       id: '/yom-kippur'
       path: '/yom-kippur'
@@ -586,6 +699,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMembroRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/departamentos/$slug': {
+      id: '/departamentos/$slug'
+      path: '/departamentos/$slug'
+      fullPath: '/departamentos/$slug'
+      preLoaderRoute: typeof DepartamentosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -606,6 +726,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AcessibilidadeRoute: AcessibilidadeRoute,
+  AcoesSociaisRoute: AcoesSociaisRoute,
   ApoieNosRoute: ApoieNosRoute,
   AuthRoute: AuthRoute,
   BatismosRoute: BatismosRoute,
@@ -615,9 +736,12 @@ const rootRouteChildren: RootRouteChildren = {
   DizimosEOfertasRoute: DizimosEOfertasRoute,
   EbooksRoute: EbooksRoute,
   EstudosBiblicosRoute: EstudosBiblicosRoute,
+  IgrejaRoute: IgrejaRoute,
   IsraelEFestasBiblicasRoute: IsraelEFestasBiblicasRoute,
+  LiderancaRoute: LiderancaRoute,
   MensagensRoute: MensagensRoute,
   MinisteriosRoute: MinisteriosRoute,
+  NossaHistoriaRoute: NossaHistoriaRoute,
   NovoConvertidoRoute: NovoConvertidoRoute,
   OracaoRoute: OracaoRoute,
   PlanosBiblicosRoute: PlanosBiblicosRoute,
@@ -628,7 +752,9 @@ const rootRouteChildren: RootRouteChildren = {
   RedesSociaisRoute: RedesSociaisRoute,
   RoshHashanaRoute: RoshHashanaRoute,
   TermosRoute: TermosRoute,
+  TestemunhosRoute: TestemunhosRoute,
   YomKippurRoute: YomKippurRoute,
+  DepartamentosSlugRoute: DepartamentosSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
