@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { originalVideoRatio } from '@/lib/video-dimensions';
 
-export function PastoralVideo({ src, poster, title }: { src: string; poster?: string; title: string }) {
+export function PastoralVideo({ src, poster, title }: { src: string; poster?: string | undefined; title: string }) {
   const [ratio, setRatio] = useState(9 / 16);
   const [failed, setFailed] = useState(false);
   return <div className="pastoral-video-shell">
