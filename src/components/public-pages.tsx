@@ -6,7 +6,7 @@ import { HomeHighlights } from './home-highlights';
 import { readInstitution, mapsFor } from '@/lib/institutional';
 import { Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock3, Heart, MapPin, Play, ScanLine, ShieldCheck, Youtube } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock3, Heart, MapPin, MessageCircle, Play, ScanLine, ShieldCheck, Youtube } from 'lucide-react';
 import { Button } from './ui/button';
 import { RequestForm } from './request-form';
 import { PrayerHands } from './prayer-hands';
