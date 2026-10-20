@@ -1,9 +1,11 @@
 # Ministério Deus é Vida
 
 ## Resumo semanal pastoral — 20/10/2026
-- [ ] Acrescentar totais reais de membros, visitantes e contribuições com destaques por Lovable AI, sem dados pessoais.
-- [ ] Persistir resumos privados, proteger leitura pastoral e agendar geração semanal com bloqueio de duplicidade e pausas por falha.
-- [ ] Testar cálculo, integração AI Gateway e acesso; ativar agenda somente com o endereço publicado disponível.
+- [x] Acrescentar totais reais de membros, visitantes e contribuições com destaques por Lovable AI, sem dados pessoais; primeiro resumo de 12–18/10 salvo e chamada confirmada com HTTP 200.
+- [x] Persistir resumos privados e proteger leitura pastoral; agenda autenticada criada para segundas às 8h de São Paulo, com bloqueio de duplicidade e pausas por falha.
+- [x] Testar cálculo e operações (11 testes), integração AI Gateway e bloqueio público (redirecionamento para entrada e callback 401); aplicação sem erros.
+- [ ] Disponibilizar o novo callback na versão publicada — depende de publicar estas alterações; agenda cadastrada, mas execução publicada ainda não verificada.
+- [ ] Validar leitura e retomada na área pastoral com sessão real — nenhuma identidade pastoral cadastrada; preservar acesso fechado com autenticador.
 
 ## Louvores — 20/10/2026
 - [x] Revisar integração oficial: pesquisa pela YouTube Data API v3 e player por vídeo; remover busca externa genérica e combinar termo com categoria selecionada. Sem chave, informar indisponibilidade sem simular resultados.
