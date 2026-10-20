@@ -23,6 +23,7 @@ import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as EbooksRouteImport } from './routes/ebooks'
 import { Route as EstudosBiblicosRouteImport } from './routes/estudos-biblicos'
+import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as IgrejaRouteImport } from './routes/igreja'
 import { Route as IsraelEFestasBiblicasRouteImport } from './routes/israel-e-festas-biblicas'
 import { Route as LiderancaRouteImport } from './routes/lideranca'
@@ -31,11 +32,13 @@ import { Route as MinisteriosRouteImport } from './routes/ministerios'
 import { Route as NossaHistoriaRouteImport } from './routes/nossa-historia'
 import { Route as NovoConvertidoRouteImport } from './routes/novo-convertido'
 import { Route as OracaoRouteImport } from './routes/oracao'
+import { Route as PaoDiarioRouteImport } from './routes/pao-diario'
 import { Route as PlanosBiblicosRouteImport } from './routes/planos-biblicos'
 import { Route as PlaylistsRouteImport } from './routes/playlists'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProgramacaoRouteImport } from './routes/programacao'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
+import { Route as RecadosRouteImport } from './routes/recados'
 import { Route as RedesSociaisRouteImport } from './routes/redes-sociais'
 import { Route as RoshHashanaRouteImport } from './routes/rosh-hashana'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -115,6 +118,11 @@ const EstudosBiblicosRoute = EstudosBiblicosRouteImport.update({
   path: '/estudos-biblicos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GaleriaRoute = GaleriaRouteImport.update({
+  id: '/galeria',
+  path: '/galeria',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IgrejaRoute = IgrejaRouteImport.update({
   id: '/igreja',
   path: '/igreja',
@@ -155,6 +163,11 @@ const OracaoRoute = OracaoRouteImport.update({
   path: '/oracao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PaoDiarioRoute = PaoDiarioRouteImport.update({
+  id: '/pao-diario',
+  path: '/pao-diario',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanosBiblicosRoute = PlanosBiblicosRouteImport.update({
   id: '/planos-biblicos',
   path: '/planos-biblicos',
@@ -178,6 +191,11 @@ const ProgramacaoRoute = ProgramacaoRouteImport.update({
 const QuemSomosRoute = QuemSomosRouteImport.update({
   id: '/quem-somos',
   path: '/quem-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecadosRoute = RecadosRouteImport.update({
+  id: '/recados',
+  path: '/recados',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RedesSociaisRoute = RedesSociaisRouteImport.update({
@@ -241,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/galeria': typeof GaleriaRoute
   '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/lideranca': typeof LiderancaRoute
@@ -249,11 +268,13 @@ export interface FileRoutesByFullPath {
   '/nossa-historia': typeof NossaHistoriaRoute
   '/novo-convertido': typeof NovoConvertidoRoute
   '/oracao': typeof OracaoRoute
+  '/pao-diario': typeof PaoDiarioRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
   '/playlists': typeof PlaylistsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
+  '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -278,6 +299,7 @@ export interface FileRoutesByTo {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/galeria': typeof GaleriaRoute
   '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/lideranca': typeof LiderancaRoute
@@ -286,11 +308,13 @@ export interface FileRoutesByTo {
   '/nossa-historia': typeof NossaHistoriaRoute
   '/novo-convertido': typeof NovoConvertidoRoute
   '/oracao': typeof OracaoRoute
+  '/pao-diario': typeof PaoDiarioRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
   '/playlists': typeof PlaylistsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
+  '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -317,6 +341,7 @@ export interface FileRoutesById {
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
+  '/galeria': typeof GaleriaRoute
   '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/lideranca': typeof LiderancaRoute
@@ -325,11 +350,13 @@ export interface FileRoutesById {
   '/nossa-historia': typeof NossaHistoriaRoute
   '/novo-convertido': typeof NovoConvertidoRoute
   '/oracao': typeof OracaoRoute
+  '/pao-diario': typeof PaoDiarioRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
   '/playlists': typeof PlaylistsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
+  '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -356,6 +383,7 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/galeria'
     | '/igreja'
     | '/israel-e-festas-biblicas'
     | '/lideranca'
@@ -364,11 +392,13 @@ export interface FileRouteTypes {
     | '/nossa-historia'
     | '/novo-convertido'
     | '/oracao'
+    | '/pao-diario'
     | '/planos-biblicos'
     | '/playlists'
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
+    | '/recados'
     | '/redes-sociais'
     | '/rosh-hashana'
     | '/sitemap.xml'
@@ -393,6 +423,7 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/galeria'
     | '/igreja'
     | '/israel-e-festas-biblicas'
     | '/lideranca'
@@ -401,11 +432,13 @@ export interface FileRouteTypes {
     | '/nossa-historia'
     | '/novo-convertido'
     | '/oracao'
+    | '/pao-diario'
     | '/planos-biblicos'
     | '/playlists'
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
+    | '/recados'
     | '/redes-sociais'
     | '/rosh-hashana'
     | '/sitemap.xml'
@@ -431,6 +464,7 @@ export interface FileRouteTypes {
     | '/dizimos-e-ofertas'
     | '/ebooks'
     | '/estudos-biblicos'
+    | '/galeria'
     | '/igreja'
     | '/israel-e-festas-biblicas'
     | '/lideranca'
@@ -439,11 +473,13 @@ export interface FileRouteTypes {
     | '/nossa-historia'
     | '/novo-convertido'
     | '/oracao'
+    | '/pao-diario'
     | '/planos-biblicos'
     | '/playlists'
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
+    | '/recados'
     | '/redes-sociais'
     | '/rosh-hashana'
     | '/sitemap.xml'
@@ -470,6 +506,7 @@ export interface RootRouteChildren {
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
   EbooksRoute: typeof EbooksRoute
   EstudosBiblicosRoute: typeof EstudosBiblicosRoute
+  GaleriaRoute: typeof GaleriaRoute
   IgrejaRoute: typeof IgrejaRoute
   IsraelEFestasBiblicasRoute: typeof IsraelEFestasBiblicasRoute
   LiderancaRoute: typeof LiderancaRoute
@@ -478,11 +515,13 @@ export interface RootRouteChildren {
   NossaHistoriaRoute: typeof NossaHistoriaRoute
   NovoConvertidoRoute: typeof NovoConvertidoRoute
   OracaoRoute: typeof OracaoRoute
+  PaoDiarioRoute: typeof PaoDiarioRoute
   PlanosBiblicosRoute: typeof PlanosBiblicosRoute
   PlaylistsRoute: typeof PlaylistsRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ProgramacaoRoute: typeof ProgramacaoRoute
   QuemSomosRoute: typeof QuemSomosRoute
+  RecadosRoute: typeof RecadosRoute
   RedesSociaisRoute: typeof RedesSociaisRoute
   RoshHashanaRoute: typeof RoshHashanaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -592,6 +631,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EstudosBiblicosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/galeria': {
+      id: '/galeria'
+      path: '/galeria'
+      fullPath: '/galeria'
+      preLoaderRoute: typeof GaleriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/igreja': {
       id: '/igreja'
       path: '/igreja'
@@ -648,6 +694,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OracaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pao-diario': {
+      id: '/pao-diario'
+      path: '/pao-diario'
+      fullPath: '/pao-diario'
+      preLoaderRoute: typeof PaoDiarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planos-biblicos': {
       id: '/planos-biblicos'
       path: '/planos-biblicos'
@@ -681,6 +734,13 @@ declare module '@tanstack/react-router' {
       path: '/quem-somos'
       fullPath: '/quem-somos'
       preLoaderRoute: typeof QuemSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recados': {
+      id: '/recados'
+      path: '/recados'
+      fullPath: '/recados'
+      preLoaderRoute: typeof RecadosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redes-sociais': {
@@ -777,6 +837,7 @@ const rootRouteChildren: RootRouteChildren = {
   DizimosEOfertasRoute: DizimosEOfertasRoute,
   EbooksRoute: EbooksRoute,
   EstudosBiblicosRoute: EstudosBiblicosRoute,
+  GaleriaRoute: GaleriaRoute,
   IgrejaRoute: IgrejaRoute,
   IsraelEFestasBiblicasRoute: IsraelEFestasBiblicasRoute,
   LiderancaRoute: LiderancaRoute,
@@ -785,11 +846,13 @@ const rootRouteChildren: RootRouteChildren = {
   NossaHistoriaRoute: NossaHistoriaRoute,
   NovoConvertidoRoute: NovoConvertidoRoute,
   OracaoRoute: OracaoRoute,
+  PaoDiarioRoute: PaoDiarioRoute,
   PlanosBiblicosRoute: PlanosBiblicosRoute,
   PlaylistsRoute: PlaylistsRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ProgramacaoRoute: ProgramacaoRoute,
   QuemSomosRoute: QuemSomosRoute,
+  RecadosRoute: RecadosRoute,
   RedesSociaisRoute: RedesSociaisRoute,
   RoshHashanaRoute: RoshHashanaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

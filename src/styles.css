@@ -419,3 +419,13 @@
  .history-photo { margin-top:0; }
  .highlight-controls { bottom:16px; }
 }
+
+.gallery-open { width:100%; height:auto; padding:0; background:transparent; }
+.gallery-open img { width:100%; aspect-ratio:1; object-fit:contain; }
+.gallery-dialog { max-width:900px; max-height:90svh; overflow-y:auto; width:calc(100% - 32px); }
+.gallery-dialog img { width:100%; max-height:60svh; object-fit:contain; }
+.pastoral-player { padding-block:20px; }
+.pastoral-player audio,.pastoral-player video,.pastoral-player iframe { width:100%; }
+.pastoral-player video,.pastoral-player iframe { aspect-ratio:16/9; border:0; }
+.verse-display { max-width:720px; }
+.verse-display blockquote { font-family:var(--font-display); font-size:34px; line-height:1.5; }
