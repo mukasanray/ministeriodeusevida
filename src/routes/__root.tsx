@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { Suspense, useEffect, type ReactNode } from "react";
 
+import loadingHeart from '@/assets/logo-heart.png';
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteShell } from "@/components/site-shell";
@@ -135,7 +136,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Suspense fallback={<div className="container-site section" role="status">Carregando Ministério Deus é Vida...</div>}><SiteShell><Outlet /></SiteShell></Suspense>
+      <Suspense fallback={<div className="site-loading" role="status"><img src={loadingHeart} alt="" width={150} height={150}/><p>Carregando Ministério Deus é Vida...</p></div>}><SiteShell><Outlet /></SiteShell></Suspense>
     </QueryClientProvider>
   );
 }

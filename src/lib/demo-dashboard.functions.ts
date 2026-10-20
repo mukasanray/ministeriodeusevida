@@ -1,16 +1,19 @@
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { createServerFn } from '@tanstack/react-start';
 import { getCookie,getRequest,setCookie,setResponseHeader } from '@tanstack/react-start/server';
 import { z } from 'zod';
 import { demoPersonSchema } from './demo-dashboard';
 
-export const readDemo=createServerFn({method:'GET'}).handler(async()=>{
+export const readDemo=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const access=await context.supabase.rpc('is_pastor');if(access.error||!access.data)throw new Error('Acesso exclusivo da liderança autorizada, com verificação em duas etapas.');
  setResponseHeader('Cache-Control','no-store');const {supabaseAdmin:db}=await import('@/integrations/supabase/client.server');
  const token=getCookie('ministry-demo');let session:string|null=null;
  if(token){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');const r=await db.from('demo_sessions').select('id').eq('capability_hash',hash).single();session=r.data?.id??null;}
  const r=session?await db.from('demo_people').select('id,name,category,department,joined_on').eq('session_id',session):await db.from('demo_people').select('id,name,category,department,joined_on').is('session_id',null);
  if(r.error)throw new Error('Não foi possível carregar a demonstração.');return {rows:r.data.map(x=>({...x,category:x.category as 'membro'|'visitante'})),personal:Boolean(session)};
 });
-export const changeDemo=createServerFn({method:'POST'}).inputValidator((v:unknown)=>z.discriminatedUnion('action',[z.object({action:z.literal('save'),person:demoPersonSchema}),z.object({action:z.literal('delete'),id:z.string().uuid()}),z.object({action:z.literal('clear')})]).parse(v)).handler(async({data})=>{
+export const changeDemo=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.discriminatedUnion('action',[z.object({action:z.literal('save'),person:demoPersonSchema}),z.object({action:z.literal('delete'),id:z.string().uuid()}),z.object({action:z.literal('clear')})]).parse(v)).handler(async({data,context})=>{
+ const access=await context.supabase.rpc('is_pastor');if(access.error||!access.data)throw new Error('Acesso exclusivo da liderança autorizada, com verificação em duas etapas.');
  setResponseHeader('Cache-Control','no-store');const request=getRequest();const origin=request.headers.get('origin');if(origin&&new URL(origin).host!==new URL(request.url).host)throw new Error('Solicitação não permitida.');const {supabaseAdmin:db}=await import('@/integrations/supabase/client.server');let token=getCookie('ministry-demo');let session:string|undefined;
  if(token){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');const r=await db.from('demo_sessions').select('id').eq('capability_hash',hash).single();session=r.data?.id;}
  if(!session){
