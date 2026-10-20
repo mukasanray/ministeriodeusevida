@@ -1,6 +1,8 @@
 # Ministério Deus é Vida
 
 ## Louvores — 20/10/2026
+- [ ] Revisar integração oficial, manter pesquisa/reprodução internas sem busca externa genérica; confirmar resultados reais depende da chave do YouTube.
+- [ ] Ampliar apenas o coração existente na primeira tela de carregamento e conferir computador/celular, sem novos recursos ou atrasos.
 - [x] Trocar ícone por nota musical, reorganizar as oito categorias gospel e mostrar somente uma alternativa externa quando necessária.
 - [ ] Confirmar resultados e reprodução reais dentro da página — falta YOUTUBE_API_KEY com YouTube Data API v3 habilitada no Google Cloud; pesquisa oficial preparada, sem resultados simulados.
 - [x] Testar navegação, categorias e apresentação no computador e celular; 13 testes de pesquisa passaram, sem erros de execução ou transbordamento.
