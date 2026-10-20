@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { departments } from './departments';
 
-export const ministryFunctions = ['Louvor / Levita', 'Coreografia / Dança', 'Cooperador', 'Obreiro', 'Intercessor', 'Discipulador', 'Diácono', 'Evangelista', 'Pastor', 'Missionário', 'Professor', 'Outros'];
+export const ministryFunctions = ['Louvor / Levita', 'Coreografia / Dança', 'Cooperador', 'Obreiro', 'Intercessor', 'Discipulador', 'Diácono', 'Evangelista', 'Pastor', 'Presbítero', 'Sonoplasta', 'Corista', 'Teatro', 'Infantil', 'Juniores', 'Jovens — SALT', 'Multimídia', 'Missionário', 'Professor', 'Outros'];
 const departmentNames = departments.map(d => d.area);
 const selectedDepartments = z.array(z.string().refine(v => departmentNames.includes(v))).max(departmentNames.length);
 export const memberSheetSchema = z.object({

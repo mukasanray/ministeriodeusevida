@@ -8,6 +8,8 @@ const labels: Record<string, string> = {
   estudo: 'Estudo bíblico', devocional: 'Devocional', ebook: 'Livro digital',
   playlist: 'Lista de músicas', plano: 'Plano de leitura', pregacao: 'Pregação',
   evento: 'Evento', ministerio: 'Ministério', projeto: 'Projeto',
+  banner: 'Destaque da página inicial', historia: 'História', lideranca: 'Liderança', social: 'Ação social', aviso: 'Aviso',
+  testimony_submissions: 'Testemunhos em revisão', published_testimonies: 'Testemunhos publicados', aprovado: 'Aprovado', recusado: 'Recusado', retirado: 'Retirado',
   receita: 'Entrada', despesa: 'Saída',
   INSERT: 'Adicionado', UPDATE: 'Atualizado', DELETE: 'Excluído',
   member_records: 'Cadastro de membros', ministry_requests: 'Solicitações',
