@@ -406,7 +406,7 @@
  .demo-charts { grid-template-columns:1fr; }
  .topline-inner { flex-wrap:wrap; gap:3px 8px; justify-content:center; padding-block:6px; }
  .topline-inner > span { flex-basis:100%; text-align:center; order:2; font-size:10px; }
- .topline-location { display:none; }
+ .topline-inner > .topline-location { display:none; }
  .header-contacts { gap:12px; }
  .header-contacts a { width:36px; height:32px; }
  .highlights-hero { min-height:440px; }
