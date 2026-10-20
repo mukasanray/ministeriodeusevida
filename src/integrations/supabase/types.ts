@@ -93,6 +93,8 @@ export type Database = {
         Row: {
           archived: boolean
           author: string
+          bible_reference: string
+          bible_translation: string
           body: string
           capacity: number | null
           category: string
@@ -105,6 +107,9 @@ export type Database = {
           id: string
           image_url: string
           kind: string
+          media_type: string
+          media_url: string
+          publication_authorized: boolean
           publish_at: string | null
           published: boolean
           recurrence: string
@@ -115,6 +120,8 @@ export type Database = {
         Insert: {
           archived?: boolean
           author?: string
+          bible_reference?: string
+          bible_translation?: string
           body?: string
           capacity?: number | null
           category?: string
@@ -127,6 +134,9 @@ export type Database = {
           id?: string
           image_url?: string
           kind: string
+          media_type?: string
+          media_url?: string
+          publication_authorized?: boolean
           publish_at?: string | null
           published?: boolean
           recurrence?: string
@@ -137,6 +147,8 @@ export type Database = {
         Update: {
           archived?: boolean
           author?: string
+          bible_reference?: string
+          bible_translation?: string
           body?: string
           capacity?: number | null
           category?: string
@@ -149,12 +161,71 @@ export type Database = {
           id?: string
           image_url?: string
           kind?: string
+          media_type?: string
+          media_url?: string
+          publication_authorized?: boolean
           publish_at?: string | null
           published?: boolean
           recurrence?: string
           title?: string
           updated_at?: string
           url?: string
+        }
+        Relationships: []
+      }
+      demo_people: {
+        Row: {
+          category: string
+          department: string
+          id: string
+          joined_on: string
+          name: string
+          session_id: string | null
+          synthetic: boolean
+        }
+        Insert: {
+          category?: string
+          department?: string
+          id?: string
+          joined_on?: string
+          name: string
+          session_id?: string | null
+          synthetic?: boolean
+        }
+        Update: {
+          category?: string
+          department?: string
+          id?: string
+          joined_on?: string
+          name?: string
+          session_id?: string | null
+          synthetic?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demo_people_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "demo_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      demo_sessions: {
+        Row: {
+          capability_hash: string
+          created_at: string
+          id: string
+        }
+        Insert: {
+          capability_hash: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          capability_hash?: string
+          created_at?: string
+          id?: string
         }
         Relationships: []
       }
