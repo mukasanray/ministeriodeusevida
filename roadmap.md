@@ -1,8 +1,8 @@
 # Ministério Deus é Vida
 
 ## Reformulação do documento mestre — 16/10/2026
-- [ ] Adaptar Pão Diário à proporção original dos vídeos, priorizar 9:16 sem cortes e verificar os dois vídeos verticais enviados.
-- [ ] Acrescentar TikTok no cabeçalho usando somente perfil oficial configurado; solicitar o link se ausente.
+- [x] Adaptar Pão Diário à proporção original, priorizando 9:16; testes de proporção aprovados. Reprodução H.264 não verificada: navegador automático sem suporte ao codec; mensagens ainda aguardam publicação autorizada.
+- [x] Acrescentar TikTok ao cabeçalho com perfil oficial cadastrado; clique abre nova aba no computador e celular, preservando a página atual.
 - [ ] Analisar correção global do Google Maps enviada em 20/10.
 - [x] Inspecionar a campanha, dez artes do ZIP e quadros do vídeo; preservar originais e cartazes datados.
 - [x] Criar demonstração isolada com cadastro, gráficos e operações persistidas, sem nomes reais.
