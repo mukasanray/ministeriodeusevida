@@ -27,7 +27,7 @@
 - Keep submitted testimonies owner-scoped and publish a separate consent-checked projection; public readers must never receive private submission identities.
 - Calendar recurrence and calendar links use a shared pure module with America/Sao_Paulo dates; undated events never offer registration or agenda creation.
 - External catalog searches run through bounded Worker-compatible server functions and return explicit fallbacks; credentials never enter the browser bundle.
-- Demonstration CRUD uses isolated synthetic tables and an HttpOnly capability cookie scoped to one test session; no demonstration endpoint reads or writes official membership records.
+- Demonstration CRUD requires pastoral authorization before accessing isolated synthetic tables and its HttpOnly capability cookie; no demonstration endpoint reads or writes official membership records.
 - Public communications reuse content_items with publication-consent validation, expiry policies and a unique active principal campaign; received unreviewed media remains nonpublic.
 - Native pastoral video playback uses loaded metadata to size a shared player; original aspect ratios remain independent of the surrounding publication layout.
 - Contribution pages show a centered reserved frame until the leadership publishes a validated official QR Code; a generic or simulated code is never presented as functional.
@@ -35,3 +35,8 @@
 - Published notice banners share a consent-aware selector and duplicated CSS track; empty data must not create fictional notices.
 - Confirmed ministries, performed baptisms and attendance use separate pastoral-only tables and audited server mutations; self-declarations and registrations never count as confirmations.
 - Pastoral report exports require AAL2 authorization and a database audit record before returning data; CSV formulas are neutralized and printed reports exclude surrounding page content.
+
+- Pastoral authorization requires a separately provisioned protected pastoral identity matching the verified email in addition to the admin role and AAL2; absence fails closed.
+- Profile photos live in an owner-scoped private bucket with short-lived signed URLs; provider metadata supplies display names, never authority.
+- Header install controls use the existing manifest and native install prompts with platform guidance; no fictitious store link or service-worker cache.
+- Homepage native videos use supplied immutable asset pointers and the shared original-ratio player, without autoplay.

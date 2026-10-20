@@ -7,7 +7,8 @@ export const getPastoralAccess=createServerFn({method:'GET'}).middleware([requir
  setResponseHeader('Cache-Control','no-store');
  const {data,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
  if(error)throw new Error('Não foi possível verificar sua autorização. Tente novamente.');
- return {admin:Boolean(data)};
+ const identity=await context.supabase.rpc('is_pastoral_identity');
+ return {admin:Boolean(data && !identity.error && identity.data)};
 });
 export const saveActionPlan=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>actionPlanSchema.parse(input)).handler(async({context,data})=>{
  setResponseHeader('Cache-Control','no-store');

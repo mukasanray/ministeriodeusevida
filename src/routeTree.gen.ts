@@ -18,7 +18,6 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BatismosRouteImport } from './routes/batismos'
 import { Route as ConstrucaoRouteImport } from './routes/construcao'
 import { Route as ContatoRouteImport } from './routes/contato'
-import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
 import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as EbooksRouteImport } from './routes/ebooks'
@@ -46,6 +45,7 @@ import { Route as TermosRouteImport } from './routes/termos'
 import { Route as TestemunhosRouteImport } from './routes/testemunhos'
 import { Route as YomKippurRouteImport } from './routes/yom-kippur'
 import { Route as AuthenticatedAdministracaoRouteImport } from './routes/_authenticated/administracao'
+import { Route as AuthenticatedDemonstracaoRouteImport } from './routes/_authenticated/demonstracao'
 import { Route as AuthenticatedMembroRouteImport } from './routes/_authenticated/membro'
 import { Route as DepartamentosSlugRouteImport } from './routes/departamentos.$slug'
 
@@ -91,11 +91,6 @@ const ConstrucaoRoute = ConstrucaoRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemonstracaoRoute = DemonstracaoRouteImport.update({
-  id: '/demonstracao',
-  path: '/demonstracao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevocionaisRoute = DevocionaisRouteImport.update({
@@ -234,6 +229,12 @@ const AuthenticatedAdministracaoRoute =
     path: '/administracao',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDemonstracaoRoute =
+  AuthenticatedDemonstracaoRouteImport.update({
+    id: '/demonstracao',
+    path: '/demonstracao',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMembroRoute = AuthenticatedMembroRouteImport.update({
   id: '/membro',
   path: '/membro',
@@ -254,7 +255,6 @@ export interface FileRoutesByFullPath {
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
-  '/demonstracao': typeof DemonstracaoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
@@ -282,6 +282,7 @@ export interface FileRoutesByFullPath {
   '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
   '/administracao': typeof AuthenticatedAdministracaoRoute
+  '/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
 }
@@ -294,7 +295,6 @@ export interface FileRoutesByTo {
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
-  '/demonstracao': typeof DemonstracaoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
@@ -322,6 +322,7 @@ export interface FileRoutesByTo {
   '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
   '/administracao': typeof AuthenticatedAdministracaoRoute
+  '/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
 }
@@ -336,7 +337,6 @@ export interface FileRoutesById {
   '/batismos': typeof BatismosRoute
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
-  '/demonstracao': typeof DemonstracaoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
@@ -364,6 +364,7 @@ export interface FileRoutesById {
   '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
   '/_authenticated/administracao': typeof AuthenticatedAdministracaoRoute
+  '/_authenticated/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/_authenticated/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
 }
@@ -378,7 +379,6 @@ export interface FileRouteTypes {
     | '/batismos'
     | '/construcao'
     | '/contato'
-    | '/demonstracao'
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
@@ -406,6 +406,7 @@ export interface FileRouteTypes {
     | '/testemunhos'
     | '/yom-kippur'
     | '/administracao'
+    | '/demonstracao'
     | '/membro'
     | '/departamentos/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -418,7 +419,6 @@ export interface FileRouteTypes {
     | '/batismos'
     | '/construcao'
     | '/contato'
-    | '/demonstracao'
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
@@ -446,6 +446,7 @@ export interface FileRouteTypes {
     | '/testemunhos'
     | '/yom-kippur'
     | '/administracao'
+    | '/demonstracao'
     | '/membro'
     | '/departamentos/$slug'
   id:
@@ -459,7 +460,6 @@ export interface FileRouteTypes {
     | '/batismos'
     | '/construcao'
     | '/contato'
-    | '/demonstracao'
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
@@ -487,6 +487,7 @@ export interface FileRouteTypes {
     | '/testemunhos'
     | '/yom-kippur'
     | '/_authenticated/administracao'
+    | '/_authenticated/demonstracao'
     | '/_authenticated/membro'
     | '/departamentos/$slug'
   fileRoutesById: FileRoutesById
@@ -501,7 +502,6 @@ export interface RootRouteChildren {
   BatismosRoute: typeof BatismosRoute
   ConstrucaoRoute: typeof ConstrucaoRoute
   ContatoRoute: typeof ContatoRoute
-  DemonstracaoRoute: typeof DemonstracaoRoute
   DevocionaisRoute: typeof DevocionaisRoute
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
   EbooksRoute: typeof EbooksRoute
@@ -594,13 +594,6 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demonstracao': {
-      id: '/demonstracao'
-      path: '/demonstracao'
-      fullPath: '/demonstracao'
-      preLoaderRoute: typeof DemonstracaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/devocionais': {
@@ -792,6 +785,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdministracaoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/demonstracao': {
+      id: '/_authenticated/demonstracao'
+      path: '/demonstracao'
+      fullPath: '/demonstracao'
+      preLoaderRoute: typeof AuthenticatedDemonstracaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/membro': {
       id: '/_authenticated/membro'
       path: '/membro'
@@ -811,11 +811,13 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministracaoRoute: typeof AuthenticatedAdministracaoRoute
+  AuthenticatedDemonstracaoRoute: typeof AuthenticatedDemonstracaoRoute
   AuthenticatedMembroRoute: typeof AuthenticatedMembroRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdministracaoRoute: AuthenticatedAdministracaoRoute,
+  AuthenticatedDemonstracaoRoute: AuthenticatedDemonstracaoRoute,
   AuthenticatedMembroRoute: AuthenticatedMembroRoute,
 }
 
@@ -832,7 +834,6 @@ const rootRouteChildren: RootRouteChildren = {
   BatismosRoute: BatismosRoute,
   ConstrucaoRoute: ConstrucaoRoute,
   ContatoRoute: ContatoRoute,
-  DemonstracaoRoute: DemonstracaoRoute,
   DevocionaisRoute: DevocionaisRoute,
   DizimosEOfertasRoute: DizimosEOfertasRoute,
   EbooksRoute: EbooksRoute,
