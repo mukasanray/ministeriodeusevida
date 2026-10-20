@@ -1,5 +1,8 @@
 # Ministério Deus é Vida
 
+## Imagens no banner principal — 20/10/2026
+- [x] Incluir as sete imagens autorizadas no banner principal, preservando a campanha existente, proporções e datas originais; oito imagens e navegação circular conferidas em computador e celular, sem cortes ou erros. Seis testes relacionados aprovados.
+
 ## Ajustes enviados em 20/10/2026 — aplicativo e perfil
 - [x] Acrescentar instalação no cabeçalho, nome autenticado e foto privada persistente do perfil; leitura protegida conferida com conta real. Envio de foto própria aguarda seleção pelo titular; instalação em aparelho real não verificada, sem endereço de loja configurado.
 - [x] Ampliar coração de carregamento e incorporar os três vídeos oficiais; QR existente confirmado carregado nas três páginas. Reprodução audiovisual integral não verificada no navegador automático.
