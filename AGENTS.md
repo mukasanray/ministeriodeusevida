@@ -34,3 +34,4 @@
 - Location controls share ChurchMapProvider and preserve the validated destination; external routes are secondary so navigation stays in the app.
 - Published notice banners share a consent-aware selector and duplicated CSS track; empty data must not create fictional notices.
 - Confirmed ministries, performed baptisms and attendance use separate pastoral-only tables and audited server mutations; self-declarations and registrations never count as confirmations.
+- Pastoral report exports require AAL2 authorization and a database audit record before returning data; CSV formulas are neutralized and printed reports exclude surrounding page content.
