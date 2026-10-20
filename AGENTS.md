@@ -40,4 +40,4 @@
 - Profile photos live in an owner-scoped private bucket with short-lived signed URLs; provider metadata supplies display names, never authority.
 - Header install controls use the existing manifest and native install prompts with platform guidance; no fictitious store link or service-worker cache.
 - Homepage native videos use supplied immutable asset pointers and the shared original-ratio player, without autoplay.
-- The main banner reuses HomeHighlights for manually navigable authorized asset slides; preserve the single principal campaign and contain full artwork without cropping or changing event scheduling.
+- The main banner reuses HomeHighlights for auto-advancing authorized asset slides (8s interval, paused on hover/focus, manual pause button, reduced-motion respected); preserve the single principal campaign and contain full artwork without cropping or changing event scheduling.
