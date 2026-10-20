@@ -1,0 +1,5 @@
+import { z } from 'zod';
+export const demoPersonSchema=z.object({id:z.string().uuid().optional(),name:z.string().trim().min(3).max(80).refine(v=>/^Pessoa fictícia \d{2,4}$/.test(v),'Use Pessoa fictícia seguida de um número.'),category:z.enum(['membro','visitante']),department:z.string().max(80),joined_on:z.string().regex(/^\d{4}-\d{2}-\d{2}$/)});
+export type DemoPerson=z.infer<typeof demoPersonSchema> & {id:string};
+export function demoMetrics(rows:DemoPerson[]){return {members:rows.filter(x=>x.category==='membro').length,visitors:rows.filter(x=>x.category==='visitante').length,total:rows.length,departments:new Set(rows.map(x=>x.department).filter(Boolean)).size};}
+export function demoSeries(rows:DemoPerson[]){const months=new Map<string,{month:string;membros:number;visitantes:number}>();for(const row of rows){const month=row.joined_on.slice(0,7);const item=months.get(month)??{month,membros:0,visitantes:0};if(row.category==='membro')item.membros++;else item.visitantes++;months.set(month,item);}return [...months.values()].sort((a,b)=>a.month.localeCompare(b.month));}
