@@ -1,5 +1,8 @@
 # Ministério Deus é Vida
 
+## Instalação por dispositivo — 20/10/2026
+- [x] Substituir instruções genéricas por orientação curta para iPhone/Safari, Android e computador; manter instalação nativa quando oferecida e nunca anunciar instalação sem confirmação. Manifesto e ícones conferidos, sem cache de serviço; cinco testes e telas em navegador aprovados, sem cortes ou erros. Instalação em aparelho físico não verificada; nenhum link oficial de loja disponível.
+
 ## Meus dados — 20/10/2026
 - [x] Confirmar automaticamente o vínculo ao salvar o cadastro: novo cadastro entra como membro ativo com entrada registrada; cadastro pendente existente confirmado; avisos reformulados. Novo cadastro real ainda não testado no navegador.
 

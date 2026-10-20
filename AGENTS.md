@@ -38,6 +38,6 @@
 
 - Pastoral authorization requires a separately provisioned protected pastoral identity matching the verified email in addition to the admin role and AAL2; absence fails closed.
 - Profile photos live in an owner-scoped private bucket with short-lived signed URLs; provider metadata supplies display names, never authority.
-- Header install controls use the existing manifest and native install prompts with platform guidance; no fictitious store link or service-worker cache.
+- Install controls reuse manifest, native prompts and pure device guidance; only system events or standalone mode confirm installation. No cache or fake links.
 - Home media preserves supplied assets, original ratios and dates; videos never autoplay, and HomeHighlights advances every 8s with accessible pause and reduced-motion support.
 - Weekly AI summaries use service-only aggregate RPCs behind managed cron auth, durable leases and circuit breakers; reads/resume require pastoral AAL2, and no personal records reach AI.
