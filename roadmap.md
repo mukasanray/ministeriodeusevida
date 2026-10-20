@@ -1,5 +1,11 @@
 # Ministério Deus é Vida
 
+## Ajustes enviados em 20/10/2026 — aplicativo e perfil
+- [ ] Acrescentar instalação no cabeçalho, nome autenticado e foto privada persistente do perfil.
+- [ ] Ampliar coração de carregamento, seção de vídeos oficiais e corrigir exibição do QR existente.
+- [ ] Restringir demonstração ao acesso pastoral e remover identificação pública da Lovable.
+- [ ] Verificar salvamento confirmado, testes e navegação; informar dependências de conta e e-mail pastoral autorizado.
+
 ## Revisão integral solicitada em 20/10/2026
 - [x] Comparar pedidos da conversa e documentos com páginas, cadastro e gestão existentes; páginas institucionais, ficha, contribuições, segurança e demonstração inspecionadas.
 - [x] Corrigir contribuição, mapa compartilhado dentro do aplicativo, faixa contínua de banners autorizados, status pausado e filtro de departamento. Acrescentar registros pastorais de vínculos, batismos realizados e presenças separados, responsável nas solicitações e relatórios CSV/impressão PDF com auditoria.
