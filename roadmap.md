@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Louvores — 20/10/2026
+- [x] Trocar ícone por nota musical, reorganizar as oito categorias gospel e mostrar somente uma alternativa externa quando necessária.
+- [ ] Confirmar resultados e reprodução reais dentro da página — falta YOUTUBE_API_KEY com YouTube Data API v3 habilitada no Google Cloud; pesquisa oficial preparada, sem resultados simulados.
+- [x] Testar navegação, categorias e apresentação no computador e celular; 13 testes de pesquisa passaram, sem erros de execução ou transbordamento.
+
 ## Imagens no banner principal — 20/10/2026
 - [x] Incluir as sete imagens autorizadas no banner principal, preservando a campanha existente, proporções e datas originais; oito imagens e navegação circular conferidas em computador e celular, sem cortes ou erros. Seis testes relacionados aprovados.
 

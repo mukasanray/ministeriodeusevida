@@ -1,5 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
+import { gospelSearchUrl } from './gospel-search';
 const searchSchema=z.object({query:z.string().trim().min(2).max(160)});
 type BookItem={id?:string;volumeInfo?:{title?:string;authors?:string[];description?:string;infoLink?:string;previewLink?:string};accessInfo?:{viewability?:string;webReaderLink?:string;publicDomain?:boolean}};
 export const searchBooks=createServerFn({method:'GET'}).inputValidator((v:unknown)=>searchSchema.parse(v)).handler(async({data})=>{
@@ -7,5 +8,5 @@ export const searchBooks=createServerFn({method:'GET'}).inputValidator((v:unknow
 });
 export const searchGospel=createServerFn({method:'GET'}).inputValidator((v:unknown)=>searchSchema.parse(v)).handler(async({data})=>{
  const key=process.env['YOUTUBE_API_KEY'];if(!key)return {items:[],configured:false,error:''};
- try {const u=new URL('https://www.googleapis.com/youtube/v3/search');for(const [k,v] of Object.entries({part:'snippet',type:'video',videoEmbeddable:'true',maxResults:'9',q:`${data.query} gospel`,key}))u.searchParams.set(k,v);const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)return {items:[],configured:true,error:'A pesquisa está indisponível. Você pode continuar no YouTube.'};const body=await r.json() as {items?:{id?:{videoId?:string};snippet?:{title?:string;channelTitle?:string}}[]};return {items:(body.items??[]).flatMap(v=>v.id?.videoId?[{id:v.id.videoId,title:v.snippet?.title??'',channel:v.snippet?.channelTitle??''}]:[]),configured:true,error:''};}catch{return {items:[],configured:true,error:'Não foi possível pesquisar. Tente novamente.'};}
+ try {const u=gospelSearchUrl(data.query,key);const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)return {items:[],configured:true,error:'A pesquisa está indisponível. Tente novamente ou use a alternativa externa.'};const body=await r.json() as {items?:{id?:{videoId?:string};snippet?:{title?:string;channelTitle?:string}}[]};return {items:(body.items??[]).flatMap(v=>v.id?.videoId&&/^[A-Za-z0-9_-]{11}$/.test(v.id.videoId)?[{id:v.id.videoId,title:v.snippet?.title??'',channel:v.snippet?.channelTitle??''}]:[]),configured:true,error:''};}catch{return {items:[],configured:true,error:'Não foi possível pesquisar. Tente novamente.'};}
 });
