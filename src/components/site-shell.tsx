@@ -3,6 +3,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { publicMinistryOptions } from '@/lib/ministry.queries';
 import { readInstitution, mapsFor } from '@/lib/institutional';
 import {ConnectionStatus} from './connection-status';
+import {TikTokIcon} from './tiktok-icon';
 import { Link, useLocation } from '@tanstack/react-router';
 import { ArrowUpRight, ChevronDown, Instagram, MapPin, Menu, MessageCircle, UserRound, X, Youtube, Facebook, Mail } from 'lucide-react';
 import { Button } from './ui/button';
@@ -12,7 +13,7 @@ import { navigation, official } from '@/lib/ministry';
 export function Brand() {
   return <Link to="/" className="brand" aria-label="Ministério Deus é Vida — início"><img src={logo} alt="Logotipo oficial Ministério Deus é Vida" width={515} height={111} /></Link>;
 }
-export function HeaderContacts(){const {data}=useSuspenseQuery(publicMinistryOptions);const s=readInstitution(data.settings.find(x=>x.key==='institution')?.value);return <div className="header-contacts">{[{icon:MessageCircle,url:s.whatsapp,name:'WhatsApp oficial'},{icon:Instagram,url:s.instagram,name:'Instagram oficial'},{icon:Youtube,url:s.youtube,name:'YouTube oficial'},{icon:Facebook,url:s.facebook,name:'Facebook oficial'},{icon:Mail,url:s.email?`mailto:${s.email}`:'',name:'E-mail institucional'},{icon:MapPin,url:mapsFor(s.address).maps,name:'Localização da igreja'}].filter(x=>x.url).map(x=><a href={x.url} key={x.name} aria-label={x.name} title={x.name} target="_blank" rel="noreferrer"><x.icon size={15}/></a>)}</div>;}
+export function HeaderContacts(){const {data}=useSuspenseQuery(publicMinistryOptions);const s=readInstitution(data.settings.find(x=>x.key==='institution')?.value);return <div className="header-contacts">{[{icon:MessageCircle,url:s.whatsapp,name:'WhatsApp oficial'},{icon:Instagram,url:s.instagram,name:'Instagram oficial'},{icon:Youtube,url:s.youtube,name:'YouTube oficial'},{icon:TikTokIcon,url:s.tiktok,name:'TikTok — Ministério Deus é Vida'},{icon:Facebook,url:s.facebook,name:'Facebook oficial'},{icon:Mail,url:s.email?`mailto:${s.email}`:'',name:'E-mail institucional'},{icon:MapPin,url:mapsFor(s.address).maps,name:'Localização da igreja'}].filter(x=>x.url).map(x=><a href={x.url} key={x.name} aria-label={x.name} title={x.name} target="_blank" rel="noreferrer"><x.icon size={15}/></a>)}</div>;}
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useState<string | null>(null);
