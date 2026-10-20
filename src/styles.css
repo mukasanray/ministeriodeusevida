@@ -484,3 +484,6 @@
   .official-video-grid { grid-template-columns:1fr; gap:32px; }
   .site-loading img { width:130px; height:130px; }
 }
+.testimony-avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;flex-shrink:0;background:var(--primary);color:var(--primary-foreground);font-weight:600;font-size:18px}
+.form-check.choice-row{display:flex;align-items:flex-start;gap:10px}
+.form-check.choice-row input{flex-shrink:0;margin-top:3px}
