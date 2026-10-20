@@ -14,6 +14,7 @@ import { DepartmentSymbol } from './department-symbol';
 import { readVisuals } from '@/lib/department-visuals';
 import { departments } from '@/lib/departments';
 import { official, firstSteps } from '@/lib/ministry';
+import { contributionState, type ContributionData } from '@/lib/contribution';
 import { publicMinistryOptions } from '@/lib/ministry.queries';
 import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
