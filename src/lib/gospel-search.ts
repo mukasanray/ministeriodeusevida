@@ -14,24 +14,21 @@ const themes: Record<string, string> = {
   'Mais pedidos': 'louvores gospel mais pedidos',
 };
 
-export function gospelQuery(query: string) {
+export function gospelQuery(query: string, category?: string) {
   const trimmed = query.trim();
+  if (category && themes[category] && trimmed !== category) return `${themes[category]} ${trimmed}`;
   return themes[trimmed] ?? `louvores gospel ${trimmed}`;
 }
 
-export function gospelSearchUrl(query: string, key: string) {
+export function gospelSearchUrl(query: string, key: string, category?: string) {
   const url = new URL('https://www.googleapis.com/youtube/v3/search');
   const parameters = {
     part: 'snippet', type: 'video', videoCategoryId: '10',
     videoEmbeddable: 'true', videoSyndicated: 'true', safeSearch: 'strict',
-    maxResults: '9', relevanceLanguage: query === 'Worship' ? 'en' : 'pt',
-    order: ['Lançamentos gospel', 'Novidades gospel'].includes(query) ? 'date' : 'relevance',
-    q: gospelQuery(query), key,
+    maxResults: '9', relevanceLanguage: (category || query) === 'Worship' ? 'en' : 'pt',
+    order: ['Lançamentos gospel', 'Novidades gospel'].includes(category || query) ? 'date' : 'relevance',
+    q: gospelQuery(query, category), key,
   };
   for (const [name, value] of Object.entries(parameters)) url.searchParams.set(name, value);
   return url;
-}
-
-export function externalGospelSearchUrl(query: string) {
-  return `https://www.youtube.com/results?search_query=${encodeURIComponent(gospelQuery(query || 'Adoração'))}`;
 }

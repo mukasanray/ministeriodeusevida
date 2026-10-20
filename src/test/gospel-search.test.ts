@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gospelCategories, gospelQuery, gospelSearchUrl, externalGospelSearchUrl } from '@/lib/gospel-search';
+import { gospelCategories, gospelQuery, gospelSearchUrl } from '@/lib/gospel-search';
 
 describe('Pesquisa de louvores gospel', () => {
   it.each([
@@ -29,7 +29,10 @@ describe('Pesquisa de louvores gospel', () => {
   it.each(['Lançamentos gospel', 'Novidades gospel'])('ordena %s pelos vídeos recentes', (category) => {
     expect(gospelSearchUrl(category, 'test-key').searchParams.get('order')).toBe('date');
   });
-  it('preserva o mesmo tema na alternativa externa', () => {
-    expect(new URL(externalGospelSearchUrl('Oração')).searchParams.get('search_query')).toBe('louvores gospel oração');
+  it('combina o termo digitado com a categoria selecionada', () => {
+    expect(gospelSearchUrl('esperança', 'test-key', 'Oração').searchParams.get('q')).toBe('louvores gospel oração esperança');
+  });
+  it('preserva a ordenação da categoria ao pesquisar um título', () => {
+    expect(gospelSearchUrl('esperança', 'test-key', 'Lançamentos gospel').searchParams.get('order')).toBe('date');
   });
 });
