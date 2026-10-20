@@ -439,3 +439,20 @@
 @media(max-width:700px) { .daily-message-list { grid-template-columns:1fr; gap:32px; } }
 .verse-display { max-width:720px; }
 .verse-display blockquote { font-family:var(--font-display); font-size:34px; line-height:1.5; }
+.church-map-dialog { width:calc(100% - 24px); max-width:900px; max-height:calc(100svh - 24px); overflow-y:auto; }
+.church-map-dialog .map-frame { height:min(55svh,520px); min-height:180px; }
+.header-contacts .header-map-button { width:30px; height:30px; color:var(--on-ink); padding:0; }
+.topline-location { color:var(--on-ink-muted); font-size:11px; height:auto; padding:0; }
+.notice-strip { position:relative; padding-block:24px; border-bottom:1px solid var(--border); }
+.notice-viewport { overflow:hidden; }
+.notice-track { display:flex; width:max-content; animation:notice-scroll 70s linear infinite; }
+.notice-sequence { display:flex; gap:24px; padding-right:24px; }
+.notice-banner { width:380px; height:300px; flex-shrink:0; display:grid; place-items:center; }
+.notice-banner img { width:100%; height:100%; object-fit:contain; }
+.notice-banner a,.notice-banner button { display:block; width:100%; height:100%; padding:0; }
+.notice-controls { display:flex; justify-content:flex-end; margin-top:12px; }
+.notice-strip:hover .notice-track,.notice-strip:focus-within .notice-track,.notice-strip.is-paused .notice-track { animation-play-state:paused; }
+@keyframes notice-scroll { to { transform:translateX(-50%); } }
+@media print { body * { visibility:hidden; } .pastoral-report,.pastoral-report * { visibility:visible; } .pastoral-report { position:absolute; inset:0; overflow:visible; } .pastoral-report table { width:100%; } }
+@media(max-width:640px) { .notice-banner { width:300px; height:260px; } .header-contacts .header-map-button { width:36px; height:32px; } }
+@media(prefers-reduced-motion:reduce) { .notice-viewport { overflow-x:auto; } .notice-sequence[aria-hidden=true] { display:none; } .notice-controls { display:none; } }

@@ -1,10 +1,18 @@
 # Ministério Deus é Vida
 
+## Revisão integral solicitada em 20/10/2026
+- [x] Comparar pedidos da conversa e documentos com páginas, cadastro e gestão existentes; páginas institucionais, ficha, contribuições, segurança e demonstração inspecionadas.
+- [x] Corrigir contribuição, mapa compartilhado dentro do aplicativo, faixa contínua de banners autorizados, status pausado e filtro de departamento. Acrescentar registros pastorais de vínculos, batismos realizados e presenças separados, responsável nas solicitações e relatórios CSV/impressão PDF com auditoria.
+- [x] Executar testes e navegação pública em computador e celular; QR reservado e janela do mapa verificados. Fluxos pastorais autenticados não verificados: nenhuma conta cadastrada.
+- [ ] Publicação e uploads de mídias — aguardam autorização editorial e liberação de armazenamento público nas configurações de privacidade do workspace; área privada criada, mas o envio e publicação não estão completos.
+- [ ] Validar uso real dos novos registros e relatórios — aguardando cadastro, autorização pastoral e sessão com duas etapas.
+- [ ] Completar perfis editor/consulta, alertas, retenção e recuperação — dependem de responsáveis autorizados, canais e regras institucionais.
+
 ## Reformulação do documento mestre — 16/10/2026
 - [x] Adaptar Pão Diário à proporção original, priorizando 9:16; testes de proporção aprovados. Reprodução H.264 não verificada: navegador automático sem suporte ao codec; mensagens ainda aguardam publicação autorizada.
 - [x] Acrescentar TikTok ao cabeçalho com perfil oficial cadastrado; clique abre nova aba no computador e celular, preservando a página atual.
 - [x] Reservar área central para o QR Code oficial da Igreja na contribuição; sem código simulado até a liderança publicar e validar a imagem oficial.
-- [ ] Analisar correção global do Google Maps enviada em 20/10.
+- [x] Aplicar correção global do Google Maps: janela dentro do aplicativo, fechamento e opção externa secundária; endereço preservado.
 - [x] Inspecionar a campanha, dez artes do ZIP e quadros do vídeo; preservar originais e cartazes datados.
 - [x] Criar demonstração isolada com cadastro, gráficos e operações persistidas, sem nomes reais.
 - [x] Aplicar arte inteira da campanha, liderança corrigida e Varoas Valorosas com flor rosa.
@@ -12,13 +20,13 @@
 - [ ] Publicar mídias recebidas, galeria e versículos diários — aguardando classificação editorial e autorização; cartazes antigos preservados sem datas alteradas.
 - [ ] Validar gestão real e uploads pastorais — aguardando primeiro cadastro e autorização pastoral.
 - [ ] Completar perfis editor/consulta e cadastro pastoral sem conta — requer definição de responsabilidade e fluxo institucional.
-- [ ] Reorganizar Igreja, história, liderança, departamentos e Mulheres; preservar URLs e marca.
-- [ ] Implementar destaques editáveis e calendário com recorrências reais e Google Agenda.
-- [ ] Separar ações sociais, dízimos/ofertas e construção; configurações públicas oficiais.
-- [ ] Implementar testemunhos com consentimento, revisão e retirada; manter relato inicial privado.
-- [ ] Melhorar pesquisas reais de louvores e leituras autorizadas.
-- [ ] Ampliar manutenção administrativa de conteúdos e contatos, sem conceder autoridade pública.
-- [ ] Revisar termos públicos, SEO, sitemap e instalação; testar navegação e novas regras.
+- [x] Conferir Igreja, história, liderança, departamentos e Mulheres existentes; marca e URLs preservadas.
+- [x] Destaques editáveis e faixa contínua implementados; calendário com Santa Ceia e Café com Jesus e Google Agenda. Outros encontros permanecem sem data até confirmação.
+- [x] Conferir separação de ações sociais, dízimos/ofertas e construção; dados bancários oficiais continuam ausentes.
+- [x] Conferir testemunhos com consentimento, revisão e retirada; relato inicial privado. Salvamento/moderação reais não verificados sem conta pastoral.
+- [x] Conferir busca real e alternativas externas; YouTube interno depende de chave e Google Books pode ficar indisponível.
+- [ ] Concluir envio de arquivos e perfis editor/consulta; editor por endereços de mídia e contatos já existe. Bloqueios: publicação de arquivos restrita pelo workspace e responsabilidades ainda não definidas.
+- [x] Inspecionar títulos próprios das páginas, termos públicos, sitemap e instalação sem cache privado; navegação pública testada. Domínio oficial, revisão jurídica e instalação em aparelho real permanecem pendentes de confirmação/teste externo.
 - [ ] Verificar salvamento e moderação com conta pastoral — depende de cadastro e autorização.
 - [ ] Configurar YouTube, PIX/provedor, domínio e revisões editorial/jurídica — depende de informações externas.
 
@@ -37,7 +45,7 @@
 - [ ] Verificar salvamento e leitura da ficha com conta real; aguardando primeiro cadastro e entrada no aplicativo.
 
 - [x] Atualizar departamentos oficiais, descrições, campanha de alimentos e textos de cadastro.
-- [ ] Gestão confirmada de ministérios, batismos realizados, presenças e relatórios do PRD anterior — aguardando decisões de acompanhamento da liderança; não incluídos como métricas fictícias.
+- [x] Acrescentar vínculos ministeriais confirmados, batismos realizados, presenças e relatórios com acesso pastoral e auditoria; uso real aguarda conta autorizada. Histórico anterior não inventado.
 - [ ] Preparar integração financeira e notificações; dependem de provedor, credenciais e canais autorizados.
 
 - [x] Aplicar a marca oficial enviada sem fundo e sem legenda, retirar título repetido, atualizar boas-vindas e usar mãos unidas nos atalhos de oração.

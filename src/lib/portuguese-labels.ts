@@ -19,6 +19,7 @@ const labels: Record<string, string> = {
   site_settings: 'Informações do site', event_registrations: 'Inscrições',
   member_progress: 'Primeiros passos', user_roles: 'Permissões de acesso',
   member_questionnaires: 'Ficha cadastral complementar',
+  confirmado:'Confirmado', membro:'Membro', visitante:'Visitante', EXPORT:'Relatório exportado', reports:'Relatórios', confirmed_ministries:'Vínculos ministeriais', performed_baptisms:'Batismos realizados', event_attendance:'Presenças',
 };
 
 export function portugueseLabel(value: string): string {
