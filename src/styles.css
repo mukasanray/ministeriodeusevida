@@ -289,6 +289,8 @@
 .form-panel h2 { font-size: 29px; margin-bottom: 12px; }
 .form-field { margin-top: 17px; }
 .form-field label { display: block; font-size: 12px; margin-bottom: 7px; font-weight: 500; }
+.form-field .choice-row { display: flex; align-items: center; gap: 10px; }
+.form-field .choice-row input { flex-shrink: 0; accent-color: var(--gold-deep); }
 .field-input { width: 100%; border: 1px solid var(--input); border-radius: 4px; padding: 11px 12px; background: var(--background); color: var(--foreground); font: inherit; font-size: 13px; }
 .field-input:focus { outline: 1px solid var(--ring); }
 .form-check { display: flex; gap: 10px; align-items: flex-start; font-size: 11px; line-height: 1.7; color: var(--muted-foreground); margin-top: 18px; }
