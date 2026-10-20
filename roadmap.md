@@ -1,7 +1,13 @@
 # Ministério Deus é Vida
 
 ## Reformulação do documento mestre — 16/10/2026
-- [ ] Incorporar as orientações e materiais adicionais enviados em 20/10: imagem, arquivo compactado, documento de evolução e vídeo.
+- [x] Inspecionar a campanha, dez artes do ZIP e quadros do vídeo; preservar originais e cartazes datados.
+- [x] Criar demonstração isolada com cadastro, gráficos e operações persistidas, sem nomes reais.
+- [x] Aplicar arte inteira da campanha, liderança corrigida e Varoas Valorosas com flor rosa.
+- [x] Criar Recados, Galeria e Pão Diário; preparar versículos e mídias para publicação autorizada.
+- [ ] Publicar mídias recebidas, galeria e versículos diários — aguardando classificação editorial e autorização; cartazes antigos preservados sem datas alteradas.
+- [ ] Validar gestão real e uploads pastorais — aguardando primeiro cadastro e autorização pastoral.
+- [ ] Completar perfis editor/consulta e cadastro pastoral sem conta — requer definição de responsabilidade e fluxo institucional.
 - [ ] Reorganizar Igreja, história, liderança, departamentos e Mulheres; preservar URLs e marca.
 - [ ] Implementar destaques editáveis e calendário com recorrências reais e Google Agenda.
 - [ ] Separar ações sociais, dízimos/ofertas e construção; configurações públicas oficiais.

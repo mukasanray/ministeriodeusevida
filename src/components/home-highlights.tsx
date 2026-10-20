@@ -10,8 +10,7 @@ import {isPublicDestination} from '@/lib/public-paths';
 import {useNavigate} from '@tanstack/react-router';
 import campaign from '@/assets/family-campaign.asset.json';
 export function HomeHighlights(){
- const {data}=useSuspenseQuery(publicMinistryOptions);const navigate=useNavigate();const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[interacting,setInteracting]=useState(false),[now,setNow]=useState<string|null>(null);
- useEffect(()=>setNow(new Date().toISOString()),[]);
+ const {data}=useSuspenseQuery(publicMinistryOptions);
  const principal=data.content.find(x=>x.kind==='campanha'&&x.image_url);
  return <section className="campaign-front" aria-label="Campanha atual"><div className="container-site campaign-layout"><div className="campaign-intro"><div className="eyebrow">SEJA BEM-VINDO</div><h1>{principal?.title??'Minha família nas mãos de Deus'}</h1><p>{principal?.description??'Uma família de fé, esperança e amor, reunida na presença de Deus.'}</p><div className="flex flex-wrap gap-3"><Button asChild variant="ink" size="lg"><Link to="/programacao">Agenda e Eventos<ArrowUpRight/></Link></Button><Button asChild variant="outline" size="lg"><Link to="/igreja">Conheça a Igreja</Link></Button></div></div><img className="campaign-art" src={principal?.image_url??campaign.url} alt={principal?.title??'Minha família nas mãos de Deus — campanha atual'} width={768} height={768} fetchPriority="high"/></div></section>;
 }
