@@ -30,3 +30,4 @@
 - Demonstration CRUD uses isolated synthetic tables and an HttpOnly capability cookie scoped to one test session; no demonstration endpoint reads or writes official membership records.
 - Public communications reuse content_items with publication-consent validation, expiry policies and a unique active principal campaign; received unreviewed media remains nonpublic.
 - Native pastoral video playback uses loaded metadata to size a shared player; original aspect ratios remain independent of the surrounding publication layout.
+- Contribution pages show a centered reserved frame until the leadership publishes a validated official QR Code; a generic or simulated code is never presented as functional.

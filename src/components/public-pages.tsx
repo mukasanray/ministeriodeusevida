@@ -6,7 +6,7 @@ import { HomeHighlights } from './home-highlights';
 import { readInstitution, mapsFor } from '@/lib/institutional';
 import { Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock3, Heart, MapPin, MessageCircle, Play, ShieldCheck, Youtube } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock3, Heart, MapPin, MessageCircle, Play, ScanLine, ShieldCheck, Youtube } from 'lucide-react';
 import { Button } from './ui/button';
 import { RequestForm } from './request-form';
 import { PrayerHands } from './prayer-hands';
@@ -14,6 +14,7 @@ import { DepartmentSymbol } from './department-symbol';
 import { readVisuals } from '@/lib/department-visuals';
 import { departments } from '@/lib/departments';
 import { official, firstSteps } from '@/lib/ministry';
+import { contributionState, type ContributionData } from '@/lib/contribution';
 import { publicMinistryOptions } from '@/lib/ministry.queries';
 import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
@@ -90,7 +91,8 @@ function ContentLibrary({ kind, items, search }: { kind: string; items: Content;
   return filtered.length ? <div className="content-list">{filtered.map(x => <article key={x.id} className="content-card"><div className="eyebrow">{x.category || kind}</div><h2>{x.title}</h2><p>{x.description}</p>{x.body && <details><summary className="text-xs text-gold-deep cursor-pointer">Ler conteúdo</summary><p className="whitespace-pre-wrap mt-4">{x.body}</p></details>}{x.author && <p className="mt-4">{x.author}</p>}{x.event_at && <p>{new Date(x.event_at).toLocaleString('pt-BR')}</p>}{x.url.startsWith('https://') && <Button variant="outline" asChild><a href={x.url} target="_blank" rel="noreferrer">Acessar material oficial <ArrowUpRight /></a></Button>}{kind === 'evento' && <Button variant="ink" asChild><Link to="/membro">Inscrever-me <ArrowRight /></Link></Button>}</article>)}</div> : <div className="empty-state">{search ? 'Nenhum conteúdo encontrado para esta pesquisa.' : kind === 'evento' ? 'Novos eventos serão divulgados aqui após confirmação da liderança.' : 'O catálogo ministerial está sendo organizado. Novos materiais serão publicados após revisão da liderança.'}</div>;
 }
 function DonationPanel({ settings, campaign=false }: { settings: Awaited<PublicData>['settings']; campaign?:boolean }) {
-  const payment = settings.find(x => x.key === (campaign?'construction_donations':'donations'))?.value as { verified?: boolean; pix?: string; recipient?: string; qr_url?:string } | undefined;
+  const payment = settings.find(x => x.key === (campaign?'construction_donations':'donations'))?.value as ContributionData | undefined;
   const [copied,setCopied] = useState(false);
-  return <aside className="form-panel"><Heart className="text-gold-deep mb-4" /><h2>Contribua com segurança.</h2>{payment?.verified && payment.pix ? <><p className="section-copy">Confira o favorecido no seu banco antes de confirmar: {payment.recipient}</p>{payment.qr_url?.startsWith('https://')&&<img src={payment.qr_url} width={220} height={220} alt="QR Code oficial para contribuição" className="payment-qr"/>}<p className="field-input break-all">{payment.pix}</p><Button className="mt-4" onClick={async () => { try { await navigator.clipboard.writeText(payment.pix ?? ''); setCopied(true); } catch { setCopied(false); } }}>{copied ? 'Chave copiada' : 'Copiar chave PIX'}</Button><p className="section-copy mt-4">A cópia da chave não confirma pagamento. Guarde seu comprovante.</p></> : <p className="section-copy">Os dados de contribuição ainda aguardam confirmação da administração. Solicite as informações oficiais pelo WhatsApp. Nenhum pagamento é processado por esta página.</p>}<Button variant="ink" className="mt-4" asChild><a href={official.whatsapp} target="_blank" rel="noreferrer"><MessageCircle />Falar com o ministério</a></Button></aside>;
+  const { qr, pix } = contributionState(payment);
+  return <aside className="form-panel"><Heart className="text-gold-deep mb-4" /><h2>Contribua com segurança.</h2><div className="qr-area">{qr === 'oficial' ? <img className="payment-qr" src={payment?.qr_url} alt="QR Code oficial da Igreja" loading="lazy" /> : <div className="qr-reserved" role="img" aria-label="Espaço reservado para o QR Code oficial da Igreja"><ScanLine aria-hidden="true" /><strong>QR Code oficial da Igreja</strong><span>Este espaço será ocupado pelo código oficial assim que ele for publicado pela liderança.</span></div>}</div>{qr === 'oficial' && payment?.recipient ? <p className="section-copy mt-4">Confira o favorecido no seu banco antes de confirmar: {payment.recipient}</p> : null}{pix ? <><p className="field-input break-all mt-4">{payment?.pix}</p><Button className="mt-4" onClick={async () => { try { await navigator.clipboard.writeText(payment?.pix ?? ''); setCopied(true); } catch { setCopied(false); } }}>{copied ? 'Chave copiada' : 'Copiar chave PIX'}</Button></> : null}</aside>;
 }
