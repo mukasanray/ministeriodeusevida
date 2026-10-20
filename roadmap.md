@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Louvores — 20/10/2026
+- [ ] Trocar ícone por nota musical, reorganizar categorias gospel e remover ações duplicadas.
+- [ ] Conferir pesquisa e reprodução reais dentro da página; informar configuração externa ausente sem simular resultados.
+- [ ] Testar navegação, categorias e apresentação.
+
 ## Imagens no banner principal — 20/10/2026
 - [x] Incluir as sete imagens autorizadas no banner principal, preservando a campanha existente, proporções e datas originais; oito imagens e navegação circular conferidas em computador e celular, sem cortes ou erros. Seis testes relacionados aprovados.
 
