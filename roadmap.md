@@ -25,8 +25,8 @@
 - [x] Conferir separação de ações sociais, dízimos/ofertas e construção; dados bancários oficiais continuam ausentes.
 - [x] Conferir testemunhos com consentimento, revisão e retirada; relato inicial privado. Salvamento/moderação reais não verificados sem conta pastoral.
 - [x] Conferir busca real e alternativas externas; YouTube interno depende de chave e Google Books pode ficar indisponível.
-- [ ] Ampliar manutenção administrativa de conteúdos e contatos, sem conceder autoridade pública.
-- [ ] Revisar termos públicos, SEO, sitemap e instalação; testar navegação e novas regras.
+- [ ] Concluir envio de arquivos e perfis editor/consulta; editor por endereços de mídia e contatos já existe. Bloqueios: publicação de arquivos restrita pelo workspace e responsabilidades ainda não definidas.
+- [x] Inspecionar títulos próprios das páginas, termos públicos, sitemap e instalação sem cache privado; navegação pública testada. Domínio oficial, revisão jurídica e instalação em aparelho real permanecem pendentes de confirmação/teste externo.
 - [ ] Verificar salvamento e moderação com conta pastoral — depende de cadastro e autorização.
 - [ ] Configurar YouTube, PIX/provedor, domínio e revisões editorial/jurídica — depende de informações externas.
 
