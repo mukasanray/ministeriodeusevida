@@ -37,6 +37,7 @@ import { Route as ProgramacaoRouteImport } from './routes/programacao'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as RedesSociaisRouteImport } from './routes/redes-sociais'
 import { Route as RoshHashanaRouteImport } from './routes/rosh-hashana'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as TestemunhosRouteImport } from './routes/testemunhos'
 import { Route as YomKippurRouteImport } from './routes/yom-kippur'
@@ -183,6 +184,11 @@ const RoshHashanaRoute = RoshHashanaRouteImport.update({
   path: '/rosh-hashana',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermosRoute = TermosRouteImport.update({
   id: '/termos',
   path: '/termos',
@@ -243,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/quem-somos': typeof QuemSomosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
   '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
@@ -278,6 +285,7 @@ export interface FileRoutesByTo {
   '/quem-somos': typeof QuemSomosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
   '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
@@ -315,6 +323,7 @@ export interface FileRoutesById {
   '/quem-somos': typeof QuemSomosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/rosh-hashana': typeof RoshHashanaRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
   '/testemunhos': typeof TestemunhosRoute
   '/yom-kippur': typeof YomKippurRoute
@@ -352,6 +361,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/redes-sociais'
     | '/rosh-hashana'
+    | '/sitemap.xml'
     | '/termos'
     | '/testemunhos'
     | '/yom-kippur'
@@ -387,6 +397,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/redes-sociais'
     | '/rosh-hashana'
+    | '/sitemap.xml'
     | '/termos'
     | '/testemunhos'
     | '/yom-kippur'
@@ -423,6 +434,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/redes-sociais'
     | '/rosh-hashana'
+    | '/sitemap.xml'
     | '/termos'
     | '/testemunhos'
     | '/yom-kippur'
@@ -460,6 +472,7 @@ export interface RootRouteChildren {
   QuemSomosRoute: typeof QuemSomosRoute
   RedesSociaisRoute: typeof RedesSociaisRoute
   RoshHashanaRoute: typeof RoshHashanaRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermosRoute: typeof TermosRoute
   TestemunhosRoute: typeof TestemunhosRoute
   YomKippurRoute: typeof YomKippurRoute
@@ -664,6 +677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoshHashanaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/termos': {
       id: '/termos'
       path: '/termos'
@@ -751,6 +771,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuemSomosRoute: QuemSomosRoute,
   RedesSociaisRoute: RedesSociaisRoute,
   RoshHashanaRoute: RoshHashanaRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermosRoute: TermosRoute,
   TestemunhosRoute: TestemunhosRoute,
   YomKippurRoute: YomKippurRoute,
