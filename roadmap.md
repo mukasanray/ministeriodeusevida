@@ -8,6 +8,7 @@
 - [ ] Validar leitura e retomada na área pastoral com sessão real — nenhuma identidade pastoral cadastrada; preservar acesso fechado com autenticador.
 
 ## Louvores — 20/10/2026
+- [ ] Atender documento recebido às 19h22: mostrar miniaturas oficiais junto aos títulos, preservar vídeo selecionado se nova busca falhar e substituir chave pelo formulário seguro; validar pesquisa e reprodução após salvar.
 - [x] Reavaliar a chave já salva e testar pesquisa real por adoração gospel: Google retornou HTTP 400 / API_KEY_INVALID e a página não exibiu resultados. Corrigir diagnóstico público com mensagens seguras, sem repassar credenciais ou resposta bruta do Google.
 - [x] Revisar integração oficial: pesquisa pela YouTube Data API v3 e player por vídeo; remover busca externa genérica e combinar termo com categoria selecionada. Sem chave, informar indisponibilidade sem simular resultados.
 - [x] Ampliar somente o coração existente para 240px no computador e 200px no celular; apresentação do fallback existente conferida isoladamente, sem deformação, novos recursos ou atrasos. A abertura normal foi rápida demais para capturar o estado transitório.
