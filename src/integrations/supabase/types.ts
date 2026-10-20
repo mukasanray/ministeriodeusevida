@@ -574,6 +574,24 @@ export type Database = {
         }
         Relationships: []
       }
+      pastoral_identities: {
+        Row: {
+          created_at: string
+          email: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       performed_baptisms: {
         Row: {
           created_at: string
@@ -759,6 +777,7 @@ export type Database = {
         Returns: boolean
       }
       is_pastor: { Args: never; Returns: boolean }
+      is_pastoral_identity: { Args: never; Returns: boolean }
       reserve_submission: { Args: { _fingerprint: string }; Returns: boolean }
     }
     Enums: {

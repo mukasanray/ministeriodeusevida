@@ -1,0 +1,13 @@
+CREATE TABLE public.pastoral_identities (user_id uuid PRIMARY KEY, email text NOT NULL CHECK (email = lower(trim(email))), created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.pastoral_identities TO authenticated;
+GRANT ALL ON public.pastoral_identities TO service_role;
+ALTER TABLE public.pastoral_identities ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_pastoral_identity ON public.pastoral_identities FOR SELECT TO authenticated USING (user_id=auth.uid());
+CREATE OR REPLACE FUNCTION public.is_pastoral_identity() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS (SELECT 1 FROM public.pastoral_identities WHERE user_id=auth.uid() AND email=lower(coalesce(auth.jwt()->>'email',''))) $$;
+REVOKE ALL ON FUNCTION public.is_pastoral_identity() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.is_pastoral_identity() TO authenticated;
+CREATE OR REPLACE FUNCTION public.is_pastor() RETURNS boolean LANGUAGE sql STABLE SET search_path=public AS $$ SELECT public.has_role(auth.uid(),'admin') AND coalesce(auth.jwt()->>'aal','')='aal2' AND public.is_pastoral_identity() $$;
+CREATE POLICY avatar_owner_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id='member-avatars' AND (storage.foldername(name))[1]=auth.uid()::text);
+CREATE POLICY avatar_owner_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id='member-avatars' AND (storage.foldername(name))[1]=auth.uid()::text AND lower(storage.extension(name)) IN ('jpg','jpeg','png','webp'));
+CREATE POLICY avatar_owner_update ON storage.objects FOR UPDATE TO authenticated USING (bucket_id='member-avatars' AND (storage.foldername(name))[1]=auth.uid()::text) WITH CHECK (bucket_id='member-avatars' AND (storage.foldername(name))[1]=auth.uid()::text AND lower(storage.extension(name)) IN ('jpg','jpeg','png','webp'));
+CREATE POLICY avatar_owner_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id='member-avatars' AND (storage.foldername(name))[1]=auth.uid()::text);
