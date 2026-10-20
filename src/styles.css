@@ -468,6 +468,8 @@
 .profile-photo img { width:100%; height:100%; object-fit:cover; }
 .official-video-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:28px; }
 .official-video-grid .pastoral-video { max-height:560px; }
+.official-video-item { display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; min-width:0; }
+.official-video-title { margin-top:14px; text-align:center; }
 @media (max-width:1400px) { .desktop-nav { display:none; } .mobile-menu-toggle { display:inline-flex; } }
 @media (max-width:640px) {
   .header-inner { height:auto; min-height:100px; flex-wrap:wrap; padding-block:14px; }
