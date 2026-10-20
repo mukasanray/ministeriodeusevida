@@ -23,3 +23,7 @@
 - Action-plan mutations use authenticated server functions plus pastoral RLS and audit triggers; editable plan fields remain durable in Cloud.
 - Department visual settings contain only public symbol and semantic color choices in site_settings; all department displays share the same renderer.
 - Financial verification changes are blocked for browser roles by a database trigger; manual accounting never proves provider settlement.
+- Institutional content reuses content_items and public site_settings, with validated pastoral server functions; this preserves existing URLs and avoids competing content stores.
+- Keep submitted testimonies owner-scoped and publish a separate consent-checked projection; public readers must never receive private submission identities.
+- Calendar recurrence and calendar links use a shared pure module with America/Sao_Paulo dates; undated events never offer registration or agenda creation.
+- External catalog searches run through bounded Worker-compatible server functions and return explicit fallbacks; credentials never enter the browser bundle.
