@@ -341,6 +341,7 @@
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none !important; transition: none !important; } }
 
 .header-contacts { display:flex; gap:6px; align-items:center; flex-shrink:0; }
+.connection-status { display:flex; justify-content:center; align-items:center; gap:12px; padding:14px 20px; background:var(--accent); color:var(--accent-foreground); font-size:13px; }
 .header-contacts a { width:30px; height:30px; display:grid; place-items:center; color:var(--on-ink); }
 .header-contacts a:hover { color:var(--primary); }
 .highlights-hero { min-height: min(620px,65vh); }

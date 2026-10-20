@@ -6,8 +6,10 @@ import { Button } from './ui/button';
 import { publicMinistryOptions } from '@/lib/ministry.queries';
 import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
+import {isPublicDestination} from '@/lib/public-paths';
+import {useNavigate} from '@tanstack/react-router';
 export function HomeHighlights(){
- const {data}=useSuspenseQuery(publicMinistryOptions);const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[interacting,setInteracting]=useState(false),[now,setNow]=useState<string|null>(null);
+ const {data}=useSuspenseQuery(publicMinistryOptions);const navigate=useNavigate();const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[interacting,setInteracting]=useState(false),[now,setNow]=useState<string|null>(null);
  useEffect(()=>setNow(new Date().toISOString()),[]);
  const published=data.content.filter(x=>x.kind==='banner'&&x.image_url&&(!x.publish_at||Boolean(now&&x.publish_at<=now))&&(!x.end_at||Boolean(now&&x.end_at>now)));
  const slides=published.length?published.map(x=>({id:x.id,title:x.title,description:x.description,image:x.image_url,url:x.url})):[{id:'welcome',title:'Seja bem-vindo',description:'Uma família de fé, esperança e amor, comprometida em compartilhar a Palavra de Deus.',image:photo.url,url:'/igreja'},{id:'ceia',title:'Santa Ceia',description:'Todo segundo domingo do mês. Traga sua doação para a Campanha do Alimento.',image:ceia.url,url:'/programacao'}];
