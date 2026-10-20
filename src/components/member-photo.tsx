@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { validateProfilePhoto } from '@/lib/member-profile';
@@ -11,9 +11,10 @@ export function MemberPhoto({ userId }: { userId: string }) {
   const [preview, setPreview] = useState('');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
   const photo = useQuery({ queryKey: ['member-photo', userId], queryFn: async () => {
     const bucket = supabase.storage.from('member-avatars');
-    const files = await bucket.list(userId, { limit: 1, sortBy: { column: 'created_at', order: 'desc' } });
+    const files = await bucket.list(userId, { limit: 1, sortBy: { column: 'updated_at', order: 'desc' } });
     if (files.error) throw files.error;
     const first = files.data?.[0];
     if (!first) return '';
@@ -39,10 +40,10 @@ export function MemberPhoto({ userId }: { userId: string }) {
     } catch { setStatus('Não foi possível enviar a foto. Selecione uma imagem válida e tente novamente.'); }
     finally { setBusy(false); }
   }
-  return <section className="member-photo-section"><div className="profile-photo">{preview || photo.data ? <img src={preview || photo.data} alt="Sua foto de perfil" /> : <Camera aria-hidden="true" />}</div><div><label className="form-field block">Foto de perfil<input aria-label="Selecionar foto de perfil" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => {
+  return <section className="member-photo-section"><div className="profile-photo">{preview || photo.data ? <img src={preview || photo.data} alt="Sua foto de perfil" /> : <Camera aria-hidden="true" />}</div><div><p>Foto de perfil</p><Button variant="outline" onClick={() => input.current?.click()}><Camera/>Selecionar foto</Button><input ref={input} className="sr-only" aria-label="Selecionar foto de perfil" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => {
     const selected = e.target.files?.[0]; setStatus('');
     if (!selected) return;
     if (!validateProfilePhoto(selected)) { setStatus('Use JPG, PNG ou WebP de até 5 MB.'); e.target.value = ''; setFile(null); return; }
     setFile(selected);
-  }} /></label><Button variant="outline" className="mt-3" disabled={!file || busy} onClick={upload}><Upload />{busy ? 'Enviando...' : 'Salvar foto'}</Button>{(status || photo.error) && <p role="status" className="form-status">{status || 'Não foi possível carregar sua foto.'}</p>}</div></section>;
+  }} /><Button variant="outline" className="mt-3 ml-2" disabled={!file || busy} onClick={upload}><Upload />{busy ? 'Enviando...' : 'Salvar foto'}</Button>{(status || photo.error) && <p role="status" className="form-status">{status || 'Não foi possível carregar sua foto.'}</p>}</div></section>;
 }
