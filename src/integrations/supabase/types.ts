@@ -574,6 +574,24 @@ export type Database = {
         }
         Relationships: []
       }
+      page_visits: {
+        Row: {
+          day: string
+          path: string
+          visits: number
+        }
+        Insert: {
+          day: string
+          path: string
+          visits?: number
+        }
+        Update: {
+          day?: string
+          path?: string
+          visits?: number
+        }
+        Relationships: []
+      }
       pastoral_identities: {
         Row: {
           created_at: string
@@ -778,6 +796,7 @@ export type Database = {
       }
       is_pastor: { Args: never; Returns: boolean }
       is_pastoral_identity: { Args: never; Returns: boolean }
+      record_page_visit: { Args: { _path: string }; Returns: undefined }
       reserve_submission: { Args: { _fingerprint: string }; Returns: boolean }
     }
     Enums: {

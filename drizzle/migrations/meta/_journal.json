@@ -85,6 +85,13 @@
       "when": 1792516155013,
       "tag": "0011_private_profiles_and_pastoral_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1792519481414,
+      "tag": "0012_pastor_email_and_visits",
+      "breakpoints": true
     }
   ]
 }
