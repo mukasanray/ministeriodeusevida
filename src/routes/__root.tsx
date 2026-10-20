@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -132,6 +133,11 @@ function RootComponent() {
     });
     return () => data.subscription.unsubscribe();
   }, [queryClient, router]);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    // Aggregated, anonymous page counts only — no identifiers are stored.
+    void supabase.rpc("record_page_visit", { _path: pathname.toLowerCase().slice(0, 120) });
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
