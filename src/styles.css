@@ -382,8 +382,9 @@
 .qr-reserved span { font-size:12px; line-height:1.7; max-width:24ch; }
 .campaign-front { background:var(--background); border-bottom:1px solid var(--border); }
 .campaign-layout { display:flex; flex-direction:column; align-items:center; padding-block:26px; gap:22px; }
-.campaign-slide { width:100%; height:clamp(280px,calc(100svh - 300px),640px); display:flex; align-items:center; justify-content:center; min-width:0; }
-.campaign-art { width:100%; height:100%; object-fit:contain; }
+.campaign-slide { width:100%; height:clamp(280px,calc(100svh - 300px),640px); overflow:hidden; min-width:0; }
+.campaign-track { display:flex; width:100%; height:100%; transition:transform 600ms ease; }
+.campaign-art { width:100%; height:100%; flex:0 0 100%; object-fit:contain; }
 .campaign-controls { display:flex; align-items:center; justify-content:center; gap:20px; }
 .campaign-controls button { width:44px; height:44px; }
 .campaign-controls span { min-width:5ch; text-align:center; }
