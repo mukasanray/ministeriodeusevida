@@ -1,0 +1,14 @@
+CREATE OR REPLACE FUNCTION public.confirm_new_member() RETURNS trigger LANGUAGE plpgsql SET search_path TO 'public' AS $$ BEGIN NEW.category := 'membro'; NEW.membership_status := 'ativo'; NEW.ministry_role := ''; RETURN NEW; END $$;
+CREATE OR REPLACE FUNCTION public.record_new_member_entry() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $$ BEGIN INSERT INTO public.membership_movements(member_id,kind,actor_id,reason) VALUES(NEW.id,'ingresso',auth.uid(),'Cadastro confirmado automaticamente'); RETURN NEW; END $$;
+REVOKE EXECUTE ON FUNCTION public.confirm_new_member() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.record_new_member_entry() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS confirm_new_member ON public.member_records;
+CREATE TRIGGER confirm_new_member BEFORE INSERT ON public.member_records FOR EACH ROW EXECUTE FUNCTION public.confirm_new_member();
+DROP TRIGGER IF EXISTS record_new_member_entry ON public.member_records;
+CREATE TRIGGER record_new_member_entry AFTER INSERT ON public.member_records FOR EACH ROW EXECUTE FUNCTION public.record_new_member_entry();
+DROP POLICY IF EXISTS own_member_insert ON public.member_records;
+CREATE POLICY own_member_insert ON public.member_records FOR INSERT TO authenticated WITH CHECK (user_id = auth.uid() AND category = 'membro' AND membership_status = 'ativo' AND ministry_role = '');
+ALTER TABLE public.member_records ALTER COLUMN category SET DEFAULT 'membro', ALTER COLUMN membership_status SET DEFAULT 'ativo';
+ALTER TABLE public.member_records DISABLE TRIGGER protect_member_status;
+UPDATE public.member_records SET category='membro', membership_status='ativo' WHERE membership_status='pendente';
+ALTER TABLE public.member_records ENABLE TRIGGER protect_member_status;

@@ -1,5 +1,8 @@
 # Ministério Deus é Vida
 
+## Meus dados — 20/10/2026
+- [x] Confirmar automaticamente o vínculo ao salvar o cadastro: novo cadastro entra como membro ativo com entrada registrada; cadastro pendente existente confirmado; avisos reformulados. Novo cadastro real ainda não testado no navegador.
+
 ## Resumo semanal pastoral — 20/10/2026
 - [x] Acrescentar totais reais de membros, visitantes e contribuições com destaques por Lovable AI, sem dados pessoais; primeiro resumo de 12–18/10 salvo e chamada confirmada com HTTP 200.
 - [x] Persistir resumos privados e proteger leitura pastoral; agenda autenticada criada para segundas às 8h de São Paulo, com bloqueio de duplicidade e pausas por falha.
