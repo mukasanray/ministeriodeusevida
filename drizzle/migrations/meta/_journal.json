@@ -92,6 +92,13 @@
       "when": 1792519481414,
       "tag": "0012_pastor_email_and_visits",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1792532796175,
+      "tag": "0013_weekly_pastoral_ai_summaries",
+      "breakpoints": true
     }
   ]
 }

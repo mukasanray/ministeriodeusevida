@@ -773,6 +773,66 @@ export type Database = {
         }
         Relationships: []
       }
+      weekly_pastoral_job: {
+        Row: {
+          id: string
+          lease_token: string | null
+          lease_until: string | null
+          paused: boolean
+          reason: string
+          retry_after: string | null
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          lease_token?: string | null
+          lease_until?: string | null
+          paused?: boolean
+          reason?: string
+          retry_after?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          lease_token?: string | null
+          lease_until?: string | null
+          paused?: boolean
+          reason?: string
+          retry_after?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      weekly_pastoral_summaries: {
+        Row: {
+          created_at: string
+          generated_at: string | null
+          metrics: Json
+          status: string
+          summary: string
+          week_end: string
+          week_start: string
+        }
+        Insert: {
+          created_at?: string
+          generated_at?: string | null
+          metrics?: Json
+          status?: string
+          summary?: string
+          week_end: string
+          week_start: string
+        }
+        Update: {
+          created_at?: string
+          generated_at?: string | null
+          metrics?: Json
+          status?: string
+          summary?: string
+          week_end?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -787,6 +847,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      claim_weekly_pastoral_job: { Args: { p_week: string }; Returns: string }
+      finish_weekly_pastoral_job: {
+        Args: {
+          p_completed: boolean
+          p_metrics: Json
+          p_pause: boolean
+          p_reason: string
+          p_summary: string
+          p_token: string
+          p_week: string
+        }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -798,6 +871,8 @@ export type Database = {
       is_pastoral_identity: { Args: never; Returns: boolean }
       record_page_visit: { Args: { _path: string }; Returns: undefined }
       reserve_submission: { Args: { _fingerprint: string }; Returns: boolean }
+      resume_weekly_pastoral_job: { Args: never; Returns: undefined }
+      weekly_pastoral_aggregates: { Args: { p_week: string }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "member"
