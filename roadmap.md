@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Revisão integral solicitada em 20/10/2026
+- [ ] Comparar pedidos da conversa e documentos com páginas, cadastro e gestão existentes.
+- [ ] Corrigir divergências verificadas, incluindo contribuição, mapas e banners, sem alterar informações oficiais.
+- [ ] Executar testes e navegação; registrar materiais ausentes e limitações de verificação.
+
 ## Reformulação do documento mestre — 16/10/2026
 - [x] Adaptar Pão Diário à proporção original, priorizando 9:16; testes de proporção aprovados. Reprodução H.264 não verificada: navegador automático sem suporte ao codec; mensagens ainda aguardam publicação autorizada.
 - [x] Acrescentar TikTok ao cabeçalho com perfil oficial cadastrado; clique abre nova aba no computador e celular, preservando a página atual.

@@ -89,6 +89,44 @@ export type Database = {
         }
         Relationships: []
       }
+      confirmed_ministries: {
+        Row: {
+          active: boolean
+          confirmed_at: string
+          created_at: string
+          department: string
+          function_name: string
+          id: string
+          member_id: string
+        }
+        Insert: {
+          active?: boolean
+          confirmed_at?: string
+          created_at?: string
+          department: string
+          function_name?: string
+          id?: string
+          member_id: string
+        }
+        Update: {
+          active?: boolean
+          confirmed_at?: string
+          created_at?: string
+          department?: string
+          function_name?: string
+          id?: string
+          member_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "confirmed_ministries_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "member_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       content_items: {
         Row: {
           archived: boolean
@@ -228,6 +266,45 @@ export type Database = {
           id?: string
         }
         Relationships: []
+      }
+      event_attendance: {
+        Row: {
+          attended_on: string
+          created_at: string
+          event_id: string
+          id: string
+          member_id: string
+        }
+        Insert: {
+          attended_on: string
+          created_at?: string
+          event_id: string
+          id?: string
+          member_id: string
+        }
+        Update: {
+          attended_on?: string
+          created_at?: string
+          event_id?: string
+          id?: string
+          member_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_attendance_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "content_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_attendance_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "member_records"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       event_registrations: {
         Row: {
@@ -458,6 +535,7 @@ export type Database = {
           kind: string
           message: string
           name: string
+          responsible: string
           status: string
           updated_at: string
           user_id: string | null
@@ -473,6 +551,7 @@ export type Database = {
           kind: string
           message: string
           name?: string
+          responsible?: string
           status?: string
           updated_at?: string
           user_id?: string | null
@@ -488,11 +567,47 @@ export type Database = {
           kind?: string
           message?: string
           name?: string
+          responsible?: string
           status?: string
           updated_at?: string
           user_id?: string | null
         }
         Relationships: []
+      }
+      performed_baptisms: {
+        Row: {
+          created_at: string
+          id: string
+          member_id: string
+          minister: string
+          notes: string
+          performed_on: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          member_id: string
+          minister: string
+          notes?: string
+          performed_on: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          member_id?: string
+          minister?: string
+          notes?: string
+          performed_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "performed_baptisms_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: true
+            referencedRelation: "member_records"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       published_testimonies: {
         Row: {
@@ -627,6 +742,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      audit_report_export: {
+        Args: {
+          range_from: string
+          range_to: string
+          report_kind: string
+          row_count: number
+        }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
