@@ -1,0 +1,3 @@
+import {useEffect,useState} from 'react';
+import {WifiOff} from 'lucide-react';
+export function ConnectionStatus(){const [offline,setOffline]=useState(false);useEffect(()=>{const update=()=>setOffline(!navigator.onLine);update();window.addEventListener('online',update);window.addEventListener('offline',update);return()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update);};},[]);return offline?<div className="connection-status" role="status"><WifiOff size={18}/>Sem conexão. Conecte-se à internet para consultar ou salvar informações.</div>:null;}

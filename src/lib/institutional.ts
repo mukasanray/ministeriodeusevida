@@ -27,11 +27,12 @@ export function readInstitution(value: unknown): Institution {
 export function mapsFor(address: string) {
   return { maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, embed: `https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=16&output=embed` };
 }
-export const contentKinds = ['estudo','devocional','ebook','playlist','plano','pregacao','evento','ministerio','projeto','banner','historia','lideranca','social','aviso'] as const;
+export const contentKinds = ['estudo','devocional','ebook','playlist','plano','pregacao','evento','ministerio','projeto','banner','historia','lideranca','social','aviso','galeria','pao-diario','versiculo','campanha'] as const;
 export const contentSchema = z.object({
   id: z.string().uuid().optional(), kind: z.enum(contentKinds), title: z.string().trim().min(3).max(180), description: z.string().max(1500), body: z.string().max(30000), category: z.string().max(100), author: z.string().max(180),
   url: z.string().max(500).refine(v => !v || v.startsWith('https://') || /^\/[a-z0-9/-]*$/.test(v)), image_url: publicUrl,
   event_at: z.string().datetime().nullable(), end_at: z.string().datetime().nullable(), publish_at: z.string().datetime().nullable(),
   capacity: z.number().int().positive().nullable(), published: z.boolean(), archived: z.boolean(), display_order: z.number().int().min(0).max(999), department: z.string().max(80), recurrence: z.enum(['','second-sunday','third-sunday']),
+  media_url:publicUrl.default(''),media_type:z.enum(['','audio','video','youtube']).default(''),bible_reference:z.string().max(100).default(''),bible_translation:z.string().max(100).default(''),publication_authorized:z.boolean().default(false),
 }).refine(v => !v.end_at || !v.event_at || v.end_at > v.event_at, {message:'O término precisa ser posterior ao início.',path:['end_at']});
 export const testimonySchema = z.object({title:z.string().trim().min(5).max(180),story:z.string().trim().min(30).max(6000),category:z.string().trim().min(2).max(80),public_name:z.string().trim().max(100),anonymous:z.boolean(),publication_consent:z.literal(true)}).refine(v=>v.anonymous||v.public_name.length>=2,{message:'Informe o nome autorizado ou escolha publicação anônima.',path:['public_name']});

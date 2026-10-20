@@ -43,6 +43,20 @@
       "when": 1792128508051,
       "tag": "0005_master_platform_content_and_testimonies",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792495191842,
+      "tag": "0006_synchronize_testimony_publication",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792495495789,
+      "tag": "0007_isolated_dashboard_demonstration",
+      "breakpoints": true
     }
   ]
 }

@@ -17,7 +17,7 @@ export const navigation = [
   { label: 'Início', href: '/' },
   { label: 'Igreja', items: [
     { label: 'Igreja', href: '/igreja' }, { label: 'Nossa História', href: '/nossa-historia' }, { label: 'Nossa Liderança', href: '/lideranca' },
-    { label: 'Nossos Departamentos', href: '/ministerios' }, { label: 'Agenda e Eventos', href: '/programacao' }, { label: 'Ações Sociais', href: '/acoes-sociais' }, { label: 'Redes Sociais', href: '/redes-sociais' },
+    { label: 'Nossos Departamentos', href: '/ministerios' }, { label: 'Agenda e Eventos', href: '/programacao' }, { label: 'Ações Sociais', href: '/acoes-sociais' }, { label: 'Redes Sociais', href: '/redes-sociais' }, {label:'Galeria de Fotos',href:'/galeria'}, {label:'Recados Importantes',href:'/recados'},
   ] },
   { label: 'Testemunhos', href: '/testemunhos' },
   { label: 'Sua caminhada', items: [
@@ -25,7 +25,7 @@ export const navigation = [
     { label: 'Pedidos de Oração', href: '/oracao' },
   ] },
   { label: 'Conteúdos', items: [
-    { label: 'Estudos Bíblicos', href: '/estudos-biblicos' }, { label: 'Devocionais', href: '/devocionais' },
+    {label:'Pão Diário',href:'/pao-diario'}, { label: 'Estudos Bíblicos', href: '/estudos-biblicos' }, { label: 'Devocionais', href: '/devocionais' },
     { label: 'Leituras Cristãs', href: '/ebooks' }, { label: 'Louvores', href: '/playlists' },
     { label: 'Planos YouVersion', href: '/planos-biblicos' }, { label: 'Canal YouTube', href: '/mensagens' },
     { label: 'Israel e as festas bíblicas', href: '/israel-e-festas-biblicas' },

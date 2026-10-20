@@ -27,3 +27,5 @@
 - Keep submitted testimonies owner-scoped and publish a separate consent-checked projection; public readers must never receive private submission identities.
 - Calendar recurrence and calendar links use a shared pure module with America/Sao_Paulo dates; undated events never offer registration or agenda creation.
 - External catalog searches run through bounded Worker-compatible server functions and return explicit fallbacks; credentials never enter the browser bundle.
+- Demonstration CRUD uses isolated synthetic tables and an HttpOnly capability cookie scoped to one test session; no demonstration endpoint reads or writes official membership records.
+- Public communications reuse content_items with publication-consent validation, expiry policies and a unique active principal campaign; received unreviewed media remains nonpublic.
