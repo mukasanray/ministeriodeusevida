@@ -13,25 +13,30 @@ export const official = {
   sundayTime: '9h',
 };
 
-export const navigation = [
+export type NavigationItem = { label: string; href?: string; items?: NavigationItem[] };
+export const navigation: NavigationItem[] = [
   { label: 'Início', href: '/' },
   { label: 'Igreja', items: [
     { label: 'Igreja', href: '/igreja' }, { label: 'Nossa História', href: '/nossa-historia' }, { label: 'Nossa Liderança', href: '/lideranca' },
-    { label: 'Nossos Departamentos', href: '/ministerios' }, { label: 'Agenda e Eventos', href: '/programacao' }, { label: 'Ações Sociais', href: '/acoes-sociais' }, { label: 'Redes Sociais', href: '/redes-sociais' }, {label:'Galeria de Fotos',href:'/galeria'}, {label:'Recados Importantes',href:'/recados'},
+    { label: 'Nossos Departamentos', href: '/ministerios' }, { label: 'Ações Sociais', href: '/acoes-sociais' }, { label: 'Redes Sociais', href: '/redes-sociais' },
   ] },
-  { label: 'Testemunhos', href: '/testemunhos' },
-  { label: 'Sua caminhada', items: [
-    { label: 'Novo Convertido', href: '/novo-convertido' }, { label: 'Batismos', href: '/batismos' },
-    { label: 'Pedidos de Oração', href: '/oracao' },
+  { label: 'Agenda e Eventos', items: [
+    { label: 'Agenda e Eventos', href: '/programacao' }, { label: 'Recados Importantes', href: '/recados' }, { label: 'Batismos', href: '/batismos' },
   ] },
-  { label: 'Conteúdos', items: [
+  { label: 'Comunidade', items: [
+    { label: 'Testemunhos', href: '/testemunhos' }, { label: 'Novo Convertido', href: '/novo-convertido' },
+    { label: 'Pedidos de Oração', href: '/oracao' }, { label: 'Galeria de Fotos', href: '/galeria' },
+  ] },
+  { label: 'Conteúdo', items: [
     {label:'Pão Diário',href:'/pao-diario'}, { label: 'Estudos Bíblicos', href: '/estudos-biblicos' }, { label: 'Devocionais', href: '/devocionais' },
     { label: 'Leituras Cristãs', href: '/ebooks' }, { label: 'Louvores', href: '/playlists' },
     { label: 'Planos YouVersion', href: '/planos-biblicos' }, { label: 'Canal YouTube', href: '/mensagens' },
-    { label: 'Israel e as festas bíblicas', href: '/israel-e-festas-biblicas' },
-    { label: 'Yom Kippur', href: '/yom-kippur' }, { label: 'Rosh Hashaná', href: '/rosh-hashana' },
+    { label: 'Israel e as Festas Bíblicas', items: [
+      { label: 'Israel e as Festas Bíblicas', href: '/israel-e-festas-biblicas' },
+      { label: 'Rosh Hashaná', href: '/rosh-hashana' }, { label: 'Yom Kippur', href: '/yom-kippur' },
+    ] },
   ] },
-  { label: 'Contribua', items: [
+  { label: 'Apoie-nos', items: [
     { label: 'Apoie-nos', href: '/apoie-nos' }, { label: 'Dízimos e Ofertas', href: '/dizimos-e-ofertas' },
     { label: 'Terreno e Construção da Sede', href: '/construcao' },
   ] },
