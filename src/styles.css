@@ -458,3 +458,19 @@
 @media print { body * { visibility:hidden; } .pastoral-report,.pastoral-report * { visibility:visible; } .pastoral-report { position:absolute; inset:0; overflow:visible; } .pastoral-report table { width:100%; } }
 @media(max-width:640px) { .notice-banner { width:300px; height:260px; } .header-contacts .header-map-button { width:36px; height:32px; } }
 @media(prefers-reduced-motion:reduce) { .notice-viewport { overflow-x:auto; } .notice-sequence[aria-hidden=true] { display:none; } .notice-controls { display:none; } }
+.site-loading { min-height:55svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; color:var(--muted-foreground); }
+.site-loading img { width:150px; height:150px; object-fit:contain; }
+.member-photo-section { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin-bottom:28px; }
+.profile-photo { width:112px; height:112px; flex-shrink:0; border:1px solid var(--border); border-radius:50%; overflow:hidden; display:grid; place-items:center; color:var(--gold-deep); background:var(--muted); }
+.profile-photo img { width:100%; height:100%; object-fit:cover; }
+.official-video-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:28px; }
+.official-video-grid .pastoral-video { max-height:560px; }
+@media (max-width:1200px) { .desktop-nav { display:none; } .mobile-menu-toggle { display:inline-flex; } }
+@media (max-width:640px) {
+  .header-inner { height:auto; min-height:100px; flex-wrap:wrap; padding-block:14px; }
+  .header-actions { width:100%; justify-content:flex-end; }
+  .install-app-button { margin-right:auto; }
+  .install-app-button span { display:inline; }
+  .official-video-grid { grid-template-columns:1fr; gap:32px; }
+  .site-loading img { width:130px; height:130px; }
+}
