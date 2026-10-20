@@ -2,6 +2,8 @@
 
 ## Reformulação do documento mestre — 16/10/2026
 - [ ] Adaptar Pão Diário à proporção original dos vídeos, priorizar 9:16 sem cortes e verificar os dois vídeos verticais enviados.
+- [ ] Acrescentar TikTok no cabeçalho usando somente perfil oficial configurado; solicitar o link se ausente.
+- [ ] Analisar correção global do Google Maps enviada em 20/10.
 - [x] Inspecionar a campanha, dez artes do ZIP e quadros do vídeo; preservar originais e cartazes datados.
 - [x] Criar demonstração isolada com cadastro, gráficos e operações persistidas, sem nomes reais.
 - [x] Aplicar arte inteira da campanha, liderança corrigida e Varoas Valorosas com flor rosa.
