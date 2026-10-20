@@ -444,6 +444,7 @@
 .church-map-dialog .map-frame { height:min(55svh,520px); min-height:180px; }
 .header-contacts .header-map-button { width:30px; height:30px; color:var(--on-ink); padding:0; }
 .topline-location { color:var(--on-ink-muted); font-size:11px; height:auto; padding:0; }
+.topline-inner > .topline-location { display:flex; align-items:center; gap:2px; flex-shrink:0; white-space:nowrap; }
 .notice-strip { position:relative; padding-block:24px; border-bottom:1px solid var(--border); }
 .notice-viewport { overflow:hidden; }
 .notice-track { display:flex; width:max-content; animation:notice-scroll 70s linear infinite; }
