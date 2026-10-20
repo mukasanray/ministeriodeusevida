@@ -11,7 +11,6 @@ export const departments = [
   { slug: 'multimidia', area: 'Multimídia', name: 'Ministério Multimídia', description: 'Apoio à comunicação visual, projeções e registros das atividades, respeitando a autorização de uso de imagens.' },
   { slug: 'intercessao', area: 'Intercessores', name: 'Intercessores', description: 'Círculo de oração contínua pela igreja, pelas famílias e pelas necessidades apresentadas, com cuidado e confidencialidade.' },
   { slug: 'evangelismo', area: 'Evangelismo', name: 'Evangelismo', description: 'Trabalho contínuo de compartilhar o Evangelho, acolher pessoas e participar das ações da igreja.' },
-  { slug: 'mulheres', area: 'Mulheres', name: 'Varoas Valorosas', description: 'Comunhão, ensino bíblico e cuidado entre mulheres, com encontros, devocionais e serviço à comunidade.' },
 ];
 
 export function secondSundayOfMonth(year: number, month: number): number {
