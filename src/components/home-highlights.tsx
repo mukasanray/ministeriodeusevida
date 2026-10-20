@@ -9,10 +9,30 @@ import ceia from '@/assets/sermon-ceia.asset.json';
 import {isPublicDestination} from '@/lib/public-paths';
 import {useNavigate} from '@tanstack/react-router';
 import campaign from '@/assets/family-campaign.asset.json';
+import santaCeia from '@/assets/banner-santa-ceia.jpeg.asset.json';
+import agenda from '@/assets/banner-agenda.jpeg.asset.json';
+import alimento from '@/assets/banner-alimento.jpeg.asset.json';
+import batismo from '@/assets/banner-batismo.jpeg.asset.json';
+import semanaAmor from '@/assets/banner-semana-amor.jpeg.asset.json';
+import bencaos from '@/assets/banner-bencaos.jpeg.asset.json';
+import doacaoPix from '@/assets/banner-doacao-pix.jpeg.asset.json';
 export function HomeHighlights(){
  const {data}=useSuspenseQuery(publicMinistryOptions);
  const principal=data.content.find(x=>x.kind==='campanha'&&x.image_url);
- return <section className="campaign-front" aria-label="Campanha atual"><div className="container-site campaign-layout"><div className="campaign-intro"><div className="eyebrow">SEJA BEM-VINDO</div><h1>{principal?.title??'Minha família nas mãos de Deus'}</h1><p>{principal?.description??'Uma família de fé, esperança e amor, reunida na presença de Deus.'}</p><div className="flex flex-wrap gap-3"><Button asChild variant="ink" size="lg"><Link to="/programacao">Agenda e Eventos<ArrowUpRight/></Link></Button><Button asChild variant="outline" size="lg"><Link to="/igreja">Conheça a Igreja</Link></Button></div></div><img className="campaign-art" src={principal?.image_url??campaign.url} alt={principal?.title??'Minha família nas mãos de Deus — campanha atual'} width={768} height={768} fetchPriority="high"/></div></section>;
+ const [index,setIndex]=useState(0);
+ const slides=[
+  {image:principal?.image_url??campaign.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
+  {image:santaCeia.url,title:'Santa Ceia do Senhor — cartaz original de 13/09'},
+  {image:agenda.url,title:'Agenda e recados do Ministério Deus é Vida'},
+  {image:alimento.url,title:'Campanha do Alimento — compartilhar é um ato de amor'},
+  {image:batismo.url,title:'Batismo nas águas — cartaz original de 13/09'},
+  {image:semanaAmor.url,title:'Uma semana de amor, fé e esperança — doação de alimentos'},
+  {image:bencaos.url,title:'Mensagem de bênçãos para a semana'},
+  {image:doacaoPix.url,title:'Doação — QR Code e chave PIX oficiais da Igreja'},
+ ];
+ const slide=slides[index%slides.length];
+ if(!slide)return null;
+ return <section className="campaign-front" aria-label="Banner principal" aria-roledescription="carrossel"><div className="container-site campaign-layout"><div className="campaign-intro"><div className="eyebrow">SEJA BEM-VINDO</div><h1>{principal?.title??'Minha família nas mãos de Deus'}</h1><p>{principal?.description??'Uma família de fé, esperança e amor, reunida na presença de Deus.'}</p><div className="flex flex-wrap gap-3"><Button asChild variant="ink" size="lg"><Link to="/programacao">Agenda e Eventos<ArrowUpRight/></Link></Button><Button asChild variant="outline" size="lg"><Link to="/igreja">Conheça a Igreja</Link></Button></div></div><div className="campaign-slide" role="group" aria-roledescription="slide" aria-label={`${index+1} de ${slides.length}`}><img className="campaign-art" src={slide.image} alt={slide.title} fetchPriority="high"/></div><div className="campaign-controls"><Button size="icon" variant="outline" aria-label="Imagem anterior do banner" title="Imagem anterior" onClick={()=>setIndex(i=>(i-1+slides.length)%slides.length)}><ChevronLeft/></Button><span className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">{index+1} / {slides.length}</span><Button size="icon" variant="outline" aria-label="Próxima imagem do banner" title="Próxima imagem" onClick={()=>setIndex(i=>(i+1)%slides.length)}><ChevronRight/></Button></div></div></section>;
 }
 export function ArchivedHighlights(){
  const {data}=useSuspenseQuery(publicMinistryOptions);const navigate=useNavigate();const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[interacting,setInteracting]=useState(false),[now,setNow]=useState<string|null>(null);
