@@ -26,7 +26,7 @@
 - Institutional content reuses content_items and public site_settings, with validated pastoral server functions; this preserves existing URLs and avoids competing content stores.
 - Keep submitted testimonies owner-scoped and publish a separate consent-checked projection; public readers must never receive private submission identities.
 - Calendar recurrence and calendar links use a shared pure module with America/Sao_Paulo dates; undated events never offer registration or agenda creation.
-- Catalog searches use bounded Worker-compatible server functions and explicit fallbacks; credentials stay server-only. Shared pure gospel themes and API parameters prevent category drift; ignore stale responses.
+- Catalog searches use bounded Worker-compatible functions; credentials stay server-only. Shared gospel themes combine terms and categories; ignore stale responses. Louvores uses official search and video embeds, not generic external search.
 - Demonstration CRUD requires pastoral authorization before accessing isolated synthetic tables and its HttpOnly capability cookie; no demonstration endpoint reads or writes official membership records.
 - Public communications reuse content_items with publication-consent validation, expiry policies and a unique active principal campaign; received unreviewed media remains nonpublic.
 - Native pastoral video playback uses loaded metadata to size a shared player; original aspect ratios remain independent of the surrounding publication layout.

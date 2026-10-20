@@ -1,11 +1,11 @@
 # Ministério Deus é Vida
 
 ## Louvores — 20/10/2026
-- [ ] Revisar integração oficial, manter pesquisa/reprodução internas sem busca externa genérica; confirmar resultados reais depende da chave do YouTube.
-- [ ] Ampliar apenas o coração existente na primeira tela de carregamento e conferir computador/celular, sem novos recursos ou atrasos.
-- [x] Trocar ícone por nota musical, reorganizar as oito categorias gospel e mostrar somente uma alternativa externa quando necessária.
+- [x] Revisar integração oficial: pesquisa pela YouTube Data API v3 e player por vídeo; remover busca externa genérica e combinar termo com categoria selecionada. Sem chave, informar indisponibilidade sem simular resultados.
+- [x] Ampliar somente o coração existente para 240px no computador e 200px no celular; apresentação do fallback existente conferida isoladamente, sem deformação, novos recursos ou atrasos. A abertura normal foi rápida demais para capturar o estado transitório.
+- [x] Trocar ícone por nota musical e organizar as oito categorias gospel; nenhum botão de pesquisa externa em Louvores.
 - [ ] Confirmar resultados e reprodução reais dentro da página — falta YOUTUBE_API_KEY com YouTube Data API v3 habilitada no Google Cloud; pesquisa oficial preparada, sem resultados simulados.
-- [x] Testar navegação, categorias e apresentação no computador e celular; 13 testes de pesquisa passaram, sem erros de execução ou transbordamento.
+- [x] Testar navegação, categorias e apresentação no computador e celular; 14 testes de pesquisa passaram, sem erros de execução ou transbordamento; estado real sem chave verificado. Resultados/reprodução reais não verificados, pois falta a credencial.
 
 ## Imagens no banner principal — 20/10/2026
 - [x] Incluir as sete imagens autorizadas no banner principal, preservando a campanha existente, proporções e datas originais; oito imagens e navegação circular conferidas em computador e celular, sem cortes ou erros. Seis testes relacionados aprovados.
