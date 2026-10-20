@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep public pages on TanStack leaf routes with shared SiteShell and centralized CSS tokens; this preserves navigation consistency and page-specific metadata.
+- Keep public leaf routes, SiteShell and CSS tokens; recursive shared navigation uses accessible desktop menus and mobile groups without duplicating destinations.
 - Use Lovable Cloud for all member data, requests and editable content, with owner-scoped RLS; browser storage is not a database.
 - Pastoral operations require the separately assigned admin role and an aal2 session at both server and database boundaries; public registration never grants authority.
 - Only configured public institutional values belong in site_settings; sensitive requests use a validated, rate-limited server function and are never publicly selectable.
