@@ -1,7 +1,7 @@
 # Ministério Deus é Vida
 
 ## Ritmo do banner — 21/10/2026
-- [ ] Ajustar a primeira troca e as seguintes para 3 segundos, transição de 500ms, loop sem imagens duplicadas; conferir carregamento e funcionamento no computador e celular.
+- [x] Primeira troca vinculada ao carregamento da imagem, sem espera adicional de hidratação; seguintes a cada 3 segundos, transição de 500ms, loop reposicionando a primeira imagem original sem duplicação. Teste e navegador confirmaram ciclo completo, pausa, oito imagens carregadas e dimensões estáveis em computador e celular; sem erros.
 
 ## Navegação agrupada — 20/10/2026
 - [x] Agrupar Igreja, Agenda e Eventos, Comunidade, Conteúdo e Apoie-nos, preservando Início e Contato; Israel possui submenu de Rosh Hashaná e Yom Kippur. Todos os destinos reutilizados, sem páginas novas; nove testes existentes aprovados. Navegação real por teclado e celular, fechamento, seleção e ausência de transbordamento confirmados; aplicação sem erros.
