@@ -38,7 +38,7 @@ export function HomeHighlights(){
   if(paused||interacting||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
    const firstImage=document.querySelector<HTMLImageElement>('.campaign-art');
    const resource=firstImage?performance.getEntriesByName(firstImage.currentSrc||firstImage.src).at(-1):undefined;
-   const elapsed=!started.current&&resource?Math.max(0,performance.now()-resource.responseEnd):0;
+   const elapsed=!started.current&&resource instanceof PerformanceResourceTiming?Math.max(0,performance.now()-resource.responseEnd):0;
    started.current=true;
    let interval:number|undefined;
    const advance=()=>setIndex(i=>Math.min(i+1,slides.length));
