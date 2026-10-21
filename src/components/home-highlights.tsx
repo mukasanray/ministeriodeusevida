@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ChevronLeft, ChevronRight, Pause, Play, ArrowUpRight } from 'lucide-react';
@@ -23,6 +23,7 @@ export function HomeHighlights(){
  const [paused,setPaused]=useState(false);
  const [interacting,setInteracting]=useState(false);
  const [resetting,setResetting]=useState(false);
+  const started=useRef(false);
  const slides=[
   {image:principal?.image_url??campaign.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
   {image:santaCeia.url,title:'Santa Ceia do Senhor — cartaz original de 13/09'},
@@ -35,8 +36,14 @@ export function HomeHighlights(){
  ];
  useEffect(()=>{
   if(paused||interacting||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-   const id=window.setInterval(()=>setIndex(i=>Math.min(i+1,slides.length)),3000);
-  return()=>window.clearInterval(id);
+   const firstImage=document.querySelector<HTMLImageElement>('.campaign-art');
+   const resource=firstImage?performance.getEntriesByName(firstImage.currentSrc||firstImage.src).at(-1):undefined;
+   const elapsed=!started.current&&resource?Math.max(0,performance.now()-resource.responseEnd):0;
+   started.current=true;
+   let interval:number|undefined;
+   const advance=()=>setIndex(i=>Math.min(i+1,slides.length));
+   const initial=window.setTimeout(()=>{advance();interval=window.setInterval(advance,3000);},Math.max(0,3000-elapsed));
+   return()=>{window.clearTimeout(initial);window.clearInterval(interval);};
  },[paused,interacting,slides.length]);
  useEffect(()=>{
   if(!resetting)return;
