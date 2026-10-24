@@ -16,11 +16,11 @@ it('starts on the first image and advances every 3 seconds', () => {
   vi.useFakeTimers();
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   render(<HomeHighlights />);
-  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('1 de 8');
+  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('1 de 9');
   act(() => vi.advanceTimersByTime(2999));
-  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('1 de 8');
+  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('1 de 9');
   act(() => vi.advanceTimersByTime(1));
-  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('2 de 8');
+  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('2 de 9');
   act(() => vi.advanceTimersByTime(3000));
-  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('3 de 8');
+  expect(screen.getByRole('group').getAttribute('aria-label')).toBe('3 de 9');
 });
