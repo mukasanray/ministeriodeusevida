@@ -1,5 +1,8 @@
 # Ministério Deus é Vida
 
+## Cartaz no banner — 24/10/2026
+- [x] Incluir o cartaz vertical do Aniversário do Pastor Saulo Ramos (01/11/2026, 9h, com café da manhã) como segunda imagem do banner principal, sem duplicar nem alterar as demais artes. Nove imagens, carregamento integral, proporção preservada, troca a cada 3 segundos, pausa e navegação manual conferidas em computador e celular, sem cortes; teste do banner e 97 testes aprovados.
+
 ## Ritmo do banner — 21/10/2026
 - [x] Primeira troca vinculada ao carregamento da imagem, sem espera adicional de hidratação; seguintes a cada 3 segundos, transição de 500ms, loop reposicionando a primeira imagem original sem duplicação. Teste e navegador confirmaram ciclo completo, pausa, oito imagens carregadas e dimensões estáveis em computador e celular; sem erros.
 
