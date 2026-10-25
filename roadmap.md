@@ -1,5 +1,9 @@
 # Ministério Deus é Vida
 
+## Autenticação e acesso — 25/10/2026
+- [ ] Ajustar cadastro com nome e confirmação de senha, retorno ao destino privado, recuperação pública e acesso ao comando de instalação; preservar proteção pastoral e páginas públicas.
+- [ ] Verificar visitante, sessão real, saída e bloqueio pastoral; informar os testes de e-mail/Google que dependem da interação do titular.
+
 ## Cartaz no banner — 24/10/2026
 - [x] Incluir o cartaz vertical do Aniversário do Pastor Saulo Ramos (01/11/2026, 9h, com café da manhã) como segunda imagem do banner principal, sem duplicar nem alterar as demais artes. Nove imagens, carregamento integral, proporção preservada, troca a cada 3 segundos, pausa e navegação manual conferidas em computador e celular, sem cortes; teste do banner e 97 testes aprovados.
 
