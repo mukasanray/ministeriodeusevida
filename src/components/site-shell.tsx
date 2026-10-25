@@ -5,7 +5,7 @@ import { readInstitution } from '@/lib/institutional';
 import { InstallApp } from './install-app';
 import {ConnectionStatus} from './connection-status';
 import {TikTokIcon} from './tiktok-icon';
-import { Link, useRouterState } from '@tanstack/react-router';
+import { Link, useHydrated, useRouterState } from '@tanstack/react-router';
 import { ArrowUpRight, Instagram, MapPin, Menu, MessageCircle, UserRound, X, Youtube, Facebook, Mail } from 'lucide-react';
 import { Button } from './ui/button';
 import { DesktopNavigation, MobileNavigation } from './site-navigation';
@@ -18,7 +18,9 @@ export function Brand() {
 }
 export function HeaderContacts(){const {data}=useSuspenseQuery(publicMinistryOptions);const s=readInstitution(data.settings.find(x=>x.key==='institution')?.value);return <div className="header-contacts">{[{icon:MessageCircle,url:s.whatsapp,name:'WhatsApp oficial'},{icon:Instagram,url:s.instagram,name:'Instagram oficial'},{icon:Youtube,url:s.youtube,name:'YouTube oficial'},{icon:TikTokIcon,url:s.tiktok,name:'TikTok — Ministério Deus é Vida'},{icon:Facebook,url:s.facebook,name:'Facebook oficial'},{icon:Mail,url:s.email?`mailto:${s.email}`:'',name:'E-mail institucional'}].filter(x=>x.url).map(x=><a href={x.url} key={x.name} aria-label={x.name} title={x.name} target="_blank" rel="noreferrer"><x.icon size={15}/></a>)}<MapButton variant="ghost" size="icon" className="header-map-button"><MapPin size={15}/><span className="sr-only">Localização da igreja</span></MapButton></div>;}
 export function SiteShell({ children }: { children: ReactNode }) {
-  const memberActive = useRouterState({ select: state => state.matches.some(match => match.routeId === '/_authenticated' && 'user' in match.context) });
+  const hydrated = useHydrated();
+  const hasMemberSession = useRouterState({ select: state => state.matches.some(match => match.routeId === '/_authenticated' && 'user' in match.context) });
+  const memberActive = hydrated && hasMemberSession;
   const [open, setOpen] = useState(false);
   const {data}=useSuspenseQuery(publicMinistryOptions);
   const institution=readInstitution(data.settings.find(x=>x.key==='institution')?.value);
