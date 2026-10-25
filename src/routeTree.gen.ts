@@ -39,6 +39,7 @@ import { Route as ProgramacaoRouteImport } from './routes/programacao'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as RecadosRouteImport } from './routes/recados'
 import { Route as RedesSociaisRouteImport } from './routes/redes-sociais'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RoshHashanaRouteImport } from './routes/rosh-hashana'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermosRouteImport } from './routes/termos'
@@ -199,6 +200,11 @@ const RedesSociaisRoute = RedesSociaisRouteImport.update({
   path: '/redes-sociais',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoshHashanaRoute = RoshHashanaRouteImport.update({
   id: '/rosh-hashana',
   path: '/rosh-hashana',
@@ -283,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/quem-somos': typeof QuemSomosRoute
   '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
@@ -324,6 +331,7 @@ export interface FileRoutesByTo {
   '/quem-somos': typeof QuemSomosRoute
   '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
@@ -367,6 +375,7 @@ export interface FileRoutesById {
   '/quem-somos': typeof QuemSomosRoute
   '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rosh-hashana': typeof RoshHashanaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termos': typeof TermosRoute
@@ -410,6 +419,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/recados'
     | '/redes-sociais'
+    | '/reset-password'
     | '/rosh-hashana'
     | '/sitemap.xml'
     | '/termos'
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/recados'
     | '/redes-sociais'
+    | '/reset-password'
     | '/rosh-hashana'
     | '/sitemap.xml'
     | '/termos'
@@ -493,6 +504,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/recados'
     | '/redes-sociais'
+    | '/reset-password'
     | '/rosh-hashana'
     | '/sitemap.xml'
     | '/termos'
@@ -536,6 +548,7 @@ export interface RootRouteChildren {
   QuemSomosRoute: typeof QuemSomosRoute
   RecadosRoute: typeof RecadosRoute
   RedesSociaisRoute: typeof RedesSociaisRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RoshHashanaRoute: typeof RoshHashanaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermosRoute: typeof TermosRoute
@@ -757,6 +770,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RedesSociaisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rosh-hashana': {
       id: '/rosh-hashana'
       path: '/rosh-hashana'
@@ -876,6 +896,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuemSomosRoute: QuemSomosRoute,
   RecadosRoute: RecadosRoute,
   RedesSociaisRoute: RedesSociaisRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RoshHashanaRoute: RoshHashanaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermosRoute: TermosRoute,
