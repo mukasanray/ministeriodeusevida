@@ -17,6 +17,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteShell } from "@/components/site-shell";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { recoveryKey } from '@/lib/auth-flow';
 
 function NotFoundComponent() {
   return (
@@ -126,10 +127,18 @@ function RootComponent() {
   const router = useRouter();
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        sessionStorage.setItem(recoveryKey, '1');
+        void router.navigate({ to: '/reset-password', replace: true });
+        return;
+      }
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
-      else queryClient.clear();
+      else {
+        queryClient.clear();
+        void router.navigate({ to: '/auth', replace: true });
+      }
     });
     return () => data.subscription.unsubscribe();
   }, [queryClient, router]);
