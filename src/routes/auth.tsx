@@ -9,7 +9,7 @@ import { pageHead } from '@/lib/ministry';
 import { authReturnKey, emailSchema, privateDestination, recoveryKey, signupSchema } from '@/lib/auth-flow';
 
 export const Route = createFileRoute('/auth')({
-  validateSearch: (search: Record<string, unknown>) => ({ redirect: privateDestination(search.redirect) }),
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => search['redirect'] ? { redirect: privateDestination(search['redirect']) } : {},
   head: () => pageHead('Entre nesta família', 'Acesso individual aos serviços ministeriais e aos seus dados.', '/auth', true),
   component: AuthPage,
 });
