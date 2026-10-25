@@ -8,7 +8,7 @@ import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
 import {isPublicDestination} from '@/lib/public-paths';
 import {useNavigate} from '@tanstack/react-router';
-import campaign from '@/assets/family-campaign.asset.json';
+import minhaFamilia from '@/assets/banner-minha-familia.jpeg.asset.json';
 import santaCeia from '@/assets/banner-santa-ceia.jpeg.asset.json';
 import agenda from '@/assets/banner-agenda.jpeg.asset.json';
 import alimento from '@/assets/banner-alimento.jpeg.asset.json';
@@ -26,7 +26,7 @@ export function HomeHighlights(){
  const [resetting,setResetting]=useState(false);
   const started=useRef(false);
  const slides=[
-   {image:principal?.image_url??campaign.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
+   {image:principal?.image_url??minhaFamilia.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
    {image:aniversarioPastor.url,title:'Aniversário do Pastor Saulo Ramos — 01 de novembro de 2026 às 9h, com café da manhã'},
   {image:santaCeia.url,title:'Santa Ceia do Senhor — cartaz original de 13/09'},
   {image:agenda.url,title:'Agenda e recados do Ministério Deus é Vida'},
