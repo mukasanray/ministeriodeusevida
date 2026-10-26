@@ -8,7 +8,7 @@ import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
 import {isPublicDestination} from '@/lib/public-paths';
 import {useNavigate} from '@tanstack/react-router';
-import minhaFamilia from '@/assets/banner-minha-familia.jpeg.asset.json';
+import minhaFamilia from '@/assets/banner-minha-familia-1.jpeg.asset.json';
 import santaCeia from '@/assets/banner-santa-ceia.jpeg.asset.json';
 import agenda from '@/assets/banner-agenda.jpeg.asset.json';
 import alimento from '@/assets/banner-alimento.jpeg.asset.json';

@@ -385,7 +385,7 @@
 .qr-reserved span { font-size:12px; line-height:1.7; max-width:24ch; }
 .campaign-front { background:var(--background); border-bottom:1px solid var(--border); }
 .campaign-layout { display:flex; flex-direction:column; align-items:center; padding-block:26px; gap:22px; }
-.campaign-slide { width:100%; height:clamp(280px,calc(100svh - 300px),640px); overflow:hidden; min-width:0; }
+.campaign-slide { width:100%; height:auto; aspect-ratio:1920/703; overflow:hidden; min-width:0; }
 .campaign-track { display:flex; width:100%; height:100%; transition:transform 500ms ease; }
 .campaign-track[data-resetting="true"] { transition:none; }
 .campaign-art { width:100%; height:100%; flex:0 0 100%; object-fit:contain; }
@@ -408,7 +408,6 @@
 .symbol-pink { color:var(--department-pink); }
 @media(max-width:640px) {
  .campaign-layout { padding-block:14px; gap:14px; }
- .campaign-slide { height:clamp(300px,calc(100svh - 325px),580px); }
  .campaign-intro { flex-wrap:wrap; gap:12px; }
  .campaign-intro h1 { font-size:29px; }
  .campaign-intro > div:last-child { margin-left:0; }
