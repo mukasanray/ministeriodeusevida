@@ -17,6 +17,7 @@ import semanaAmor from '@/assets/banner-semana-amor.jpeg.asset.json';
 import bencaos from '@/assets/banner-bencaos.jpeg.asset.json';
 import doacaoPix from '@/assets/banner-doacao-pix.jpeg.asset.json';
 import aniversarioPastor from '@/assets/banner-aniversario-pastor.jpeg.asset.json';
+import possoOrar from '@/assets/banner-posso-orar-por-voce.jpeg.asset.json';
 export function HomeHighlights(){
  const {data}=useSuspenseQuery(publicMinistryOptions);
  const principal=data.content.find(x=>x.kind==='campanha'&&x.image_url);
@@ -35,6 +36,7 @@ export function HomeHighlights(){
   {image:semanaAmor.url,title:'Uma semana de amor, fé e esperança — doação de alimentos'},
   {image:bencaos.url,title:'Mensagem de bênçãos para a semana'},
   {image:doacaoPix.url,title:'Doação — QR Code e chave PIX oficiais da Igreja'},
+  {image:possoOrar.url,title:'Posso orar por você? — Orai uns pelos outros, Tiago 5:16'},
  ];
  useEffect(()=>{
   if(paused||interacting||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
