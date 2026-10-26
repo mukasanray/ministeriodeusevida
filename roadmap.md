@@ -1,6 +1,8 @@
 # Ministério Deus é Vida
 
 ## Banner — 25–26/10/2026
+
+- [x] 26/10 — primeira imagem substituída pela arte 1920×703 "Minha família nas mãos de Deus" (banner-minha-familia-1.jpeg) e contêiner do banner ajustado para aspect-ratio 1920/703, largura 100%, sem cortes nem rolagem horizontal
 - [x] Substituir a primeira imagem do banner pela arte "Minha família nas mãos de Deus" enviada em 25/10: primeira imagem trocada no navegador, proporção preservada, sequência de nove, sem erros.
 - [x] Incluir o cartaz vertical "Posso orar por você?" (Tiago 5:16) enviado em 26/10 como décima imagem, sem alterar as demais. Dez imagens conferidas no navegador: primeira e décima carregadas por inteiro, proporção preservada, troca a cada 3 segundos, sem transbordamento no celular; 103 testes aprovados.
 
