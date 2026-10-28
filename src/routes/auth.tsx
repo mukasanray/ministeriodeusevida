@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { PageBanner } from '@/components/public-pages';
 import { pageHead } from '@/lib/ministry';
 import { authReturnKey, emailSchema, privateDestination, recoveryKey, signupSchema } from '@/lib/auth-flow';
+import { authFailureMessage } from '@/lib/auth-errors';
 
 export const Route = createFileRoute('/auth')({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } => search['redirect'] ? { redirect: privateDestination(search['redirect']) } : {},
@@ -39,27 +40,27 @@ function AuthPage() {
     });
   }, [navigate]);
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setStatus(''); setBusy(true);
+    event.preventDefault(); if (busy) return; setStatus(''); setBusy(true);
     const form = new FormData(event.currentTarget);
     try {
       const email = emailSchema.parse(String(form.get('email') ?? ''));
       const password = String(form.get('password') ?? '');
       if (mode === 'login') {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw new Error('Confira seu e-mail e senha. Se acabou de se cadastrar, confirme o e-mail primeiro.');
+        if (error) throw new Error(authFailureMessage(error, 'login'));
         await continueAfterLogin();
       } else if (mode === 'signup') {
         const fields = signupSchema.parse({ name: String(form.get('name') ?? ''), email, password, confirmation: String(form.get('confirmation') ?? ''), consent: form.get('consent') === 'on' });
         const { data, error } = await supabase.auth.signUp({ email: fields.email, password: fields.password, options: { emailRedirectTo: window.location.origin + '/auth', data: { full_name: fields.name } } });
-        if (error) throw new Error('Não foi possível criar a conta. Confira os dados e tente novamente.');
+        if (error) throw new Error(authFailureMessage(error, 'signup'));
         if (data.session) await continueAfterLogin();
         else setStatus('Cadastro enviado. Confira seu e-mail para confirmar a conta antes de entrar.');
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/reset-password' });
-        if (error) throw new Error('Não foi possível enviar as instruções agora. Tente novamente.');
+        if (error) throw new Error(authFailureMessage(error, 'reset'));
         setStatus('Se existir uma conta para este endereço, você receberá as instruções de recuperação.');
       }
-    } catch (error) { setStatus(error instanceof z.ZodError ? error.issues[0]?.message ?? 'Confira os campos.' : error instanceof Error ? error.message : 'Falha temporária de conexão. Tente novamente.'); }
+    } catch (error) { setStatus(error instanceof z.ZodError ? error.issues[0]?.message ?? 'Confira os campos.' : error instanceof TypeError ? 'Falha de conexão. Seus campos foram mantidos; confira a internet e tente novamente.' : error instanceof Error ? error.message : 'Falha temporária de conexão. Tente novamente.'); }
     finally { setBusy(false); }
   }
   async function google() {
@@ -71,7 +72,7 @@ function AuthPage() {
     } catch (error) { setStatus(error instanceof Error ? error.message : 'Não foi possível entrar com Google. Tente novamente.'); }
     finally { setBusy(false); }
   }
-  return <><PageBanner title="Um lugar para pertencer." description="Entre na sua conta para acompanhar sua caminhada e manter seus dados atualizados." /><div className="auth-container"><form className="form-panel" onSubmit={submit}>
+  return <><PageBanner title="Um lugar para pertencer." description="Entre na sua conta para acompanhar sua caminhada e manter seus dados atualizados." /><div className="auth-container"><form className="form-panel" onSubmit={submit} aria-busy={busy}>
     <div className="auth-tabs">{(['login', 'signup'] as const).map(value => <Button key={value} variant={mode === value ? 'ink' : 'outline'} type="button" disabled={busy} onClick={() => { setMode(value); setStatus(''); }}>{value === 'login' ? 'Entrar' : 'Criar conta'}</Button>)}</div>
     <h2>{mode === 'reset' ? 'Recuperar acesso' : mode === 'signup' ? 'Faça parte desta família' : 'Seja muito bem-vindo'}</h2>
     {mode === 'signup' && <div className="form-field"><label htmlFor="auth-name">Nome completo</label><input className="field-input" id="auth-name" name="name" required minLength={3} maxLength={120} autoComplete="name" /></div>}
