@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Cadastro e mídia — 28/10/2026
+- [ ] Investigar falha de criação de conta e retorno do salvamento; preservar confirmação de e-mail, Google e autenticador pastoral.
+- [ ] Aprimorar gerenciamento persistente de imagens e vídeos com prévia, substituição, exclusão, ordem e publicação; criar Galeria de Vídeos.
+- [ ] Verificar fluxos disponíveis e identificar bloqueios de validação real sem alterar contas ou conteúdos existentes.
+
 ## Banner — 25–26/10/2026
 
 - [x] 26/10 — primeira imagem substituída pela arte 1920×703 "Minha família nas mãos de Deus" (banner-minha-familia-1.jpeg) e contêiner do banner ajustado para aspect-ratio 1920/703, largura 100%, sem cortes nem rolagem horizontal
