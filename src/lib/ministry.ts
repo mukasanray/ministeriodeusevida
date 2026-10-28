@@ -25,7 +25,7 @@ export const navigation: NavigationItem[] = [
   ] },
   { label: 'Comunidade', items: [
     { label: 'Testemunhos', href: '/testemunhos' }, { label: 'Novo Convertido', href: '/novo-convertido' },
-    { label: 'Pedidos de Oração', href: '/oracao' }, { label: 'Galeria de Fotos', href: '/galeria' },
+    { label: 'Pedidos de Oração', href: '/oracao' }, { label: 'Galeria de Fotos', href: '/galeria' }, { label: 'Galeria de Vídeos', href: '/galeria-videos' },
   ] },
   { label: 'Conteúdo', items: [
     {label:'Pão Diário',href:'/pao-diario'}, { label: 'Estudos Bíblicos', href: '/estudos-biblicos' }, { label: 'Devocionais', href: '/devocionais' },
