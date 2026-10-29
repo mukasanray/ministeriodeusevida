@@ -1,4 +1,4 @@
-type AuthFailure = { code?: string; status?: number };
+type AuthFailure = { code?: string | undefined; status?: number | undefined };
 export function authFailureMessage(error: AuthFailure, action: 'signup' | 'login' | 'reset'): string {
   if (error.code === 'weak_password') return 'Esta senha não atende aos requisitos de segurança. Escolha uma senha mais forte com pelo menos 12 caracteres.';
   if (error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit' || error.status === 429) return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos antes de tentar novamente.';
