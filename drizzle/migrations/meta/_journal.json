@@ -113,6 +113,13 @@
       "when": 1793159625946,
       "tag": "0015_published_editorial_media_access",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1793234864651,
+      "tag": "0016_gallery_video_validation",
+      "breakpoints": true
     }
   ]
 }
