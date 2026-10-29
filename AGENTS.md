@@ -24,6 +24,7 @@
 - Department visual settings contain only public symbol and semantic color choices in site_settings; all department displays share the same renderer.
 - Financial verification changes are blocked for browser roles by a database trigger; manual accounting never proves provider settlement.
 - Institutional content reuses content_items and public site_settings, with validated pastoral server functions; this preserves existing URLs and avoids competing content stores.
+- Gallery videos reuse gallery rows with media_type; editorial files stay private with consent/publication-scoped signed reads and reference-safe cleanup.
 - Keep submitted testimonies owner-scoped and publish a separate consent-checked projection; public readers must never receive private submission identities.
 - Calendar recurrence and calendar links use a shared pure module with America/Sao_Paulo dates; undated events never offer registration or agenda creation.
 - Catalog searches use bounded Worker-compatible functions; credentials stay server-only. Shared gospel themes combine terms and categories; ignore stale responses. Louvores uses official search and video embeds, not generic external search.
