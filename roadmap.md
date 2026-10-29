@@ -1,9 +1,11 @@
 # Ministério Deus é Vida
 
 ## Cadastro e mídia — 28/10/2026
-- [ ] Investigar falha de criação de conta e retorno do salvamento; preservar confirmação de e-mail, Google e autenticador pastoral.
-- [ ] Aprimorar gerenciamento persistente de imagens e vídeos com prévia, substituição, exclusão, ordem e publicação; criar Galeria de Vídeos.
-- [ ] Verificar fluxos disponíveis e identificar bloqueios de validação real sem alterar contas ou conteúdos existentes.
+- [x] Conta da imagem já existe e está confirmada; logs históricos não revelaram a causa anterior. Mensagens seguras distinguem erros de acesso, limites e confirmação; campos preservados em falha.
+- [x] Controles de envio privado, prévia, substituição, remoção, exclusão múltipla, ordem e publicação integrados ao editor existente; nova Galeria de Vídeos separada da galeria de fotos. Arquivos privados só recebem leitura assinada após publicação autorizada.
+- [x] Salvamento dos mesmos dados da própria conta confirmado com HTTP 200 e leitura após atualizar em 1280px e 390px; sucesso junto ao botão e acesso pastoral negado ao membro comum.
+- [ ] Validar criação/confirmação de nova conta e Google com o titular; a causa específica da falha anterior não foi recuperada nos logs.
+- [ ] Validar envio/substituição/exclusão/publicação real de mídias no painel com conta pastoral AAL2 — nenhuma identidade pastoral provisionada; não conceder permissões a conta comum para testar.
 
 ## Banner — 25–26/10/2026
 

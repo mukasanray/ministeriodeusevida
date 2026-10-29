@@ -27,7 +27,7 @@ export const getPublicMinistry = createServerFn({ method: 'GET' }).handler(async
   ]);
   if (settings.error || content.error || testimonies.error) throw new Error('Não foi possível carregar as informações. Tente novamente.');
   const resolved=await Promise.all((content.data??[]).map(async item=>{
-    const resolve=async(value:string)=>{const path=editorialPath(value);if(!path)return value;const signed=await client.storage.from(editorialBucket).createSignedUrl(path,300);return signed.error?'':signed.data.signedUrl;};
+    const resolve=async(value:string)=>{const path=editorialPath(value);if(!path)return value;const signed=await client.storage.from(editorialBucket).createSignedUrl(path,300);if(signed.error)return '';const parsed=new URL(signed.data.signedUrl);const browserOrigin=new URL(value).origin;return browserOrigin+parsed.pathname+parsed.search;};
     return {...item,image_url:await resolve(item.image_url),media_url:await resolve(item.media_url)};
   }));
   return { settings: settings.data ?? [], content: resolved, testimonies: testimonies.data ?? [] };
