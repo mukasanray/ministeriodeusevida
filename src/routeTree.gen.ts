@@ -23,6 +23,7 @@ import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as EbooksRouteImport } from './routes/ebooks'
 import { Route as EstudosBiblicosRouteImport } from './routes/estudos-biblicos'
 import { Route as GaleriaRouteImport } from './routes/galeria'
+import { Route as GaleriaVideosRouteImport } from './routes/galeria-videos'
 import { Route as IgrejaRouteImport } from './routes/igreja'
 import { Route as IsraelEFestasBiblicasRouteImport } from './routes/israel-e-festas-biblicas'
 import { Route as LiderancaRouteImport } from './routes/lideranca'
@@ -118,6 +119,11 @@ const EstudosBiblicosRoute = EstudosBiblicosRouteImport.update({
 const GaleriaRoute = GaleriaRouteImport.update({
   id: '/galeria',
   path: '/galeria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GaleriaVideosRoute = GaleriaVideosRouteImport.update({
+  id: '/galeria-videos',
+  path: '/galeria-videos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IgrejaRoute = IgrejaRouteImport.update({
@@ -273,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
   '/galeria': typeof GaleriaRoute
+  '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/lideranca': typeof LiderancaRoute
@@ -315,6 +322,7 @@ export interface FileRoutesByTo {
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
   '/galeria': typeof GaleriaRoute
+  '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/lideranca': typeof LiderancaRoute
@@ -359,6 +367,7 @@ export interface FileRoutesById {
   '/ebooks': typeof EbooksRoute
   '/estudos-biblicos': typeof EstudosBiblicosRoute
   '/galeria': typeof GaleriaRoute
+  '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
   '/israel-e-festas-biblicas': typeof IsraelEFestasBiblicasRoute
   '/lideranca': typeof LiderancaRoute
@@ -403,6 +412,7 @@ export interface FileRouteTypes {
     | '/ebooks'
     | '/estudos-biblicos'
     | '/galeria'
+    | '/galeria-videos'
     | '/igreja'
     | '/israel-e-festas-biblicas'
     | '/lideranca'
@@ -445,6 +455,7 @@ export interface FileRouteTypes {
     | '/ebooks'
     | '/estudos-biblicos'
     | '/galeria'
+    | '/galeria-videos'
     | '/igreja'
     | '/israel-e-festas-biblicas'
     | '/lideranca'
@@ -488,6 +499,7 @@ export interface FileRouteTypes {
     | '/ebooks'
     | '/estudos-biblicos'
     | '/galeria'
+    | '/galeria-videos'
     | '/igreja'
     | '/israel-e-festas-biblicas'
     | '/lideranca'
@@ -532,6 +544,7 @@ export interface RootRouteChildren {
   EbooksRoute: typeof EbooksRoute
   EstudosBiblicosRoute: typeof EstudosBiblicosRoute
   GaleriaRoute: typeof GaleriaRoute
+  GaleriaVideosRoute: typeof GaleriaVideosRoute
   IgrejaRoute: typeof IgrejaRoute
   IsraelEFestasBiblicasRoute: typeof IsraelEFestasBiblicasRoute
   LiderancaRoute: typeof LiderancaRoute
@@ -656,6 +669,13 @@ declare module '@tanstack/react-router' {
       path: '/galeria'
       fullPath: '/galeria'
       preLoaderRoute: typeof GaleriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galeria-videos': {
+      id: '/galeria-videos'
+      path: '/galeria-videos'
+      fullPath: '/galeria-videos'
+      preLoaderRoute: typeof GaleriaVideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/igreja': {
@@ -880,6 +900,7 @@ const rootRouteChildren: RootRouteChildren = {
   EbooksRoute: EbooksRoute,
   EstudosBiblicosRoute: EstudosBiblicosRoute,
   GaleriaRoute: GaleriaRoute,
+  GaleriaVideosRoute: GaleriaVideosRoute,
   IgrejaRoute: IgrejaRoute,
   IsraelEFestasBiblicasRoute: IsraelEFestasBiblicasRoute,
   LiderancaRoute: LiderancaRoute,

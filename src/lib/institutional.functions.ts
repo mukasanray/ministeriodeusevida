@@ -3,6 +3,7 @@ import { setResponseHeader } from '@tanstack/react-start/server';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import { contentSchema, institutionalSchema, testimonySchema } from './institutional';
+import {cleanupEditorialMedia} from './editorial-cleanup.server';
 
 export const saveInstitution=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>institutionalSchema.parse(v)).handler(async({context,data})=>{
   setResponseHeader('Cache-Control','no-store');
@@ -11,10 +12,14 @@ export const saveInstitution=createServerFn({method:'POST'}).middleware([require
 });
 export const saveInstitutionalContent=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>contentSchema.parse(v)).handler(async({context,data})=>{
   setResponseHeader('Cache-Control','no-store');const access=await context.supabase.rpc('is_pastor');if(access.error||!access.data)throw new Error('Acesso pastoral com duas etapas necessário.');
-  const {id,...values}=data;const r=id?await context.supabase.from('content_items').update({...values,updated_at:new Date().toISOString()}).eq('id',id).select('id').single():await context.supabase.from('content_items').insert(values).select('id').single();if(r.error)throw new Error('Não foi possível salvar o conteúdo.');return {id:r.data.id};
+  const {id,...values}=data;
+  const before=id?await context.supabase.from('content_items').select('image_url,media_url').eq('id',id).single():null;
+  if(before?.error)throw new Error('Não foi possível carregar o conteúdo para atualização.');
+  const r=id?await context.supabase.from('content_items').update({...values,updated_at:new Date().toISOString()}).eq('id',id).select('id').single():await context.supabase.from('content_items').insert(values).select('id').single();if(r.error)throw new Error('Não foi possível salvar o conteúdo.');
+  const cleaned=await cleanupEditorialMedia(context.supabase,[before?.data?.image_url??'',before?.data?.media_url??'']);return {id:r.data.id,cleaned};
 });
 export const deleteInstitutionalContent=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid()}).parse(v)).handler(async({context,data})=>{
- setResponseHeader('Cache-Control','no-store');const access=await context.supabase.rpc('is_pastor');if(access.error||!access.data)throw new Error('Acesso pastoral com duas etapas necessário.');const r=await context.supabase.from('content_items').delete().eq('id',data.id).select('id').single();if(r.error)throw new Error('Não foi possível excluir o conteúdo.');return {success:true};
+ setResponseHeader('Cache-Control','no-store');const access=await context.supabase.rpc('is_pastor');if(access.error||!access.data)throw new Error('Acesso pastoral com duas etapas necessário.');const r=await context.supabase.from('content_items').delete().eq('id',data.id).select('id,image_url,media_url').single();if(r.error)throw new Error('Não foi possível excluir o conteúdo.');const cleaned=await cleanupEditorialMedia(context.supabase,[r.data.image_url,r.data.media_url]);return {success:true,cleaned};
 });
 export const getTestimoniesForReview=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
  setResponseHeader('Cache-Control','no-store');const access=await context.supabase.rpc('is_pastor');if(access.error||!access.data)throw new Error('Acesso pastoral com duas etapas necessário.');const r=await context.supabase.from('testimony_submissions').select('*').order('created_at',{ascending:false}).limit(100);if(r.error)throw new Error('Não foi possível carregar os relatos.');return r.data;
