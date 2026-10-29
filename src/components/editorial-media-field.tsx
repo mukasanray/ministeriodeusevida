@@ -4,7 +4,7 @@ import {uploadEditorial} from '@/lib/editorial-upload';
 import {previewEditorialMedia,discardEditorialMedia} from '@/lib/editorial-media.functions';
 import {Button} from './ui/button';
 import {Upload,Trash2,X} from 'lucide-react';
-export function EditorialMediaField({name,label,initial='',kind}:{name:string;label:string;initial?:string;kind:'image'|'video'}) {
+export function EditorialMediaField({name,label,initial='',kind}:{name:string;label:string;initial?:string|undefined;kind:'image'|'video'}) {
  const [url,setUrl]=useState(initial),[preview,setPreview]=useState(''),[status,setStatus]=useState(''),[busy,setBusy]=useState(false),[percent,setPercent]=useState(0);
  const controller=useRef<AbortController|null>(null),pending=useRef<string[]>([]);const signed=useServerFn(previewEditorialMedia),discard=useServerFn(discardEditorialMedia);
  useEffect(()=>{let alive=true;if(!url){setPreview('');return;}void signed({data:{url}}).then(r=>{if(alive)setPreview(r.url);}).catch(()=>{if(alive)setPreview(url);});return()=>{alive=false;};},[url,signed]);
