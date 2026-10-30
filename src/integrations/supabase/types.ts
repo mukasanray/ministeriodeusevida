@@ -145,6 +145,7 @@ export type Database = {
           id: string
           image_url: string
           kind: string
+          location: string
           media_type: string
           media_url: string
           publication_authorized: boolean
@@ -172,6 +173,7 @@ export type Database = {
           id?: string
           image_url?: string
           kind: string
+          location?: string
           media_type?: string
           media_url?: string
           publication_authorized?: boolean
@@ -199,6 +201,7 @@ export type Database = {
           id?: string
           image_url?: string
           kind?: string
+          location?: string
           media_type?: string
           media_url?: string
           publication_authorized?: boolean
