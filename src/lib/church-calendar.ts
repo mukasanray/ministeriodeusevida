@@ -8,7 +8,7 @@ export function recurringEvents(year:number,month:number,address:string):ChurchE
   {id:`ceia-${year}-${month}`,title:'Santa Ceia',description:'Todo segundo domingo do mês. Campanha do Alimento na reunião mais importante do mês.',category:'Celebrações',date:nthSunday(year,month,2),location:address,recurrence:'RRULE:FREQ=MONTHLY;BYDAY=2SU'},
   {id:`cafe-${year}-${month}`,title:'Café com Jesus',description:'Todo terceiro domingo do mês.',category:'Comunhão',date:nthSunday(year,month,3),location:address,recurrence:'RRULE:FREQ=MONTHLY;BYDAY=3SU'},
 ];}
-export const preparingEvents:ChurchEvent[]=['Festa dos Jovens','Encontro de Casais','Encontro de Varões','Encontro de Mulheres — Adoradoras Fortes e Vencedoras'].map((title,i)=>({id:`preparing-${i}`,title,description:i===3?'Comunhão, ensino bíblico e cuidado entre mulheres. Data e horário serão divulgados pela liderança.':'Programação em preparação. Data e horário serão divulgados pela liderança.',category:'Encontros',date:null,location:''}));
+export const preparingEvents:ChurchEvent[]=['Festa dos Jovens','Encontro de Casais','Encontro de Mulheres — Adoradoras Fortes e Vencedoras'].map((title,i)=>({id:`preparing-${i}`,title,description:i===2?'Comunhão, ensino bíblico e cuidado entre mulheres. Data e horário serão divulgados pela liderança.':'Programação em preparação. Data e horário serão divulgados pela liderança.',category:'Encontros',date:null,location:''}));
 export function eventCalendarUrl(event:ChurchEvent):string|null{
   if(!event.date)return null;
   const allDay=event.date.length===10;

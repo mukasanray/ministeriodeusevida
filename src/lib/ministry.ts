@@ -28,8 +28,8 @@ export const navigation: NavigationItem[] = [
     { label: 'Pedidos de Oração', href: '/oracao' }, { label: 'Galeria de Fotos', href: '/galeria' }, { label: 'Galeria de Vídeos', href: '/galeria-videos' },
   ] },
   { label: 'Conteúdo', items: [
-    {label:'Pão Diário',href:'/pao-diario'}, { label: 'Estudos Bíblicos', href: '/estudos-biblicos' }, { label: 'Devocionais', href: '/devocionais' },
-    { label: 'Leituras Cristãs', href: '/ebooks' }, { label: 'Louvores', href: '/playlists' },
+    {label:'Pão Diário',href:'/pao-diario'}, { label: 'Devocionais', href: '/devocionais' },
+    { label: 'Leituras Cristãs', href: '/ebooks' },
     { label: 'Planos YouVersion', href: '/planos-biblicos' }, { label: 'Canal YouTube', href: '/mensagens' },
     { label: 'Israel e as Festas Bíblicas', items: [
       { label: 'Israel e as Festas Bíblicas', href: '/israel-e-festas-biblicas' },
