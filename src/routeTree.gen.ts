@@ -21,7 +21,6 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as EbooksRouteImport } from './routes/ebooks'
-import { Route as EstudosBiblicosRouteImport } from './routes/estudos-biblicos'
 import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as GaleriaVideosRouteImport } from './routes/galeria-videos'
 import { Route as IgrejaRouteImport } from './routes/igreja'
@@ -34,7 +33,6 @@ import { Route as NovoConvertidoRouteImport } from './routes/novo-convertido'
 import { Route as OracaoRouteImport } from './routes/oracao'
 import { Route as PaoDiarioRouteImport } from './routes/pao-diario'
 import { Route as PlanosBiblicosRouteImport } from './routes/planos-biblicos'
-import { Route as PlaylistsRouteImport } from './routes/playlists'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProgramacaoRouteImport } from './routes/programacao'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
@@ -111,11 +109,6 @@ const EbooksRoute = EbooksRouteImport.update({
   path: '/ebooks',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EstudosBiblicosRoute = EstudosBiblicosRouteImport.update({
-  id: '/estudos-biblicos',
-  path: '/estudos-biblicos',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GaleriaRoute = GaleriaRouteImport.update({
   id: '/galeria',
   path: '/galeria',
@@ -174,11 +167,6 @@ const PaoDiarioRoute = PaoDiarioRouteImport.update({
 const PlanosBiblicosRoute = PlanosBiblicosRouteImport.update({
   id: '/planos-biblicos',
   path: '/planos-biblicos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlaylistsRoute = PlaylistsRouteImport.update({
-  id: '/playlists',
-  path: '/playlists',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -277,7 +265,6 @@ export interface FileRoutesByFullPath {
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
-  '/estudos-biblicos': typeof EstudosBiblicosRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
@@ -290,7 +277,6 @@ export interface FileRoutesByFullPath {
   '/oracao': typeof OracaoRoute
   '/pao-diario': typeof PaoDiarioRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
-  '/playlists': typeof PlaylistsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
@@ -320,7 +306,6 @@ export interface FileRoutesByTo {
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
-  '/estudos-biblicos': typeof EstudosBiblicosRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
@@ -333,7 +318,6 @@ export interface FileRoutesByTo {
   '/oracao': typeof OracaoRoute
   '/pao-diario': typeof PaoDiarioRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
-  '/playlists': typeof PlaylistsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
@@ -365,7 +349,6 @@ export interface FileRoutesById {
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/ebooks': typeof EbooksRoute
-  '/estudos-biblicos': typeof EstudosBiblicosRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
@@ -378,7 +361,6 @@ export interface FileRoutesById {
   '/oracao': typeof OracaoRoute
   '/pao-diario': typeof PaoDiarioRoute
   '/planos-biblicos': typeof PlanosBiblicosRoute
-  '/playlists': typeof PlaylistsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
@@ -410,7 +392,6 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
-    | '/estudos-biblicos'
     | '/galeria'
     | '/galeria-videos'
     | '/igreja'
@@ -423,7 +404,6 @@ export interface FileRouteTypes {
     | '/oracao'
     | '/pao-diario'
     | '/planos-biblicos'
-    | '/playlists'
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
@@ -453,7 +433,6 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
-    | '/estudos-biblicos'
     | '/galeria'
     | '/galeria-videos'
     | '/igreja'
@@ -466,7 +445,6 @@ export interface FileRouteTypes {
     | '/oracao'
     | '/pao-diario'
     | '/planos-biblicos'
-    | '/playlists'
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
@@ -497,7 +475,6 @@ export interface FileRouteTypes {
     | '/devocionais'
     | '/dizimos-e-ofertas'
     | '/ebooks'
-    | '/estudos-biblicos'
     | '/galeria'
     | '/galeria-videos'
     | '/igreja'
@@ -510,7 +487,6 @@ export interface FileRouteTypes {
     | '/oracao'
     | '/pao-diario'
     | '/planos-biblicos'
-    | '/playlists'
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
@@ -542,7 +518,6 @@ export interface RootRouteChildren {
   DevocionaisRoute: typeof DevocionaisRoute
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
   EbooksRoute: typeof EbooksRoute
-  EstudosBiblicosRoute: typeof EstudosBiblicosRoute
   GaleriaRoute: typeof GaleriaRoute
   GaleriaVideosRoute: typeof GaleriaVideosRoute
   IgrejaRoute: typeof IgrejaRoute
@@ -555,7 +530,6 @@ export interface RootRouteChildren {
   OracaoRoute: typeof OracaoRoute
   PaoDiarioRoute: typeof PaoDiarioRoute
   PlanosBiblicosRoute: typeof PlanosBiblicosRoute
-  PlaylistsRoute: typeof PlaylistsRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ProgramacaoRoute: typeof ProgramacaoRoute
   QuemSomosRoute: typeof QuemSomosRoute
@@ -657,13 +631,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EbooksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/estudos-biblicos': {
-      id: '/estudos-biblicos'
-      path: '/estudos-biblicos'
-      fullPath: '/estudos-biblicos'
-      preLoaderRoute: typeof EstudosBiblicosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/galeria': {
       id: '/galeria'
       path: '/galeria'
@@ -746,13 +713,6 @@ declare module '@tanstack/react-router' {
       path: '/planos-biblicos'
       fullPath: '/planos-biblicos'
       preLoaderRoute: typeof PlanosBiblicosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/playlists': {
-      id: '/playlists'
-      path: '/playlists'
-      fullPath: '/playlists'
-      preLoaderRoute: typeof PlaylistsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -898,7 +858,6 @@ const rootRouteChildren: RootRouteChildren = {
   DevocionaisRoute: DevocionaisRoute,
   DizimosEOfertasRoute: DizimosEOfertasRoute,
   EbooksRoute: EbooksRoute,
-  EstudosBiblicosRoute: EstudosBiblicosRoute,
   GaleriaRoute: GaleriaRoute,
   GaleriaVideosRoute: GaleriaVideosRoute,
   IgrejaRoute: IgrejaRoute,
@@ -911,7 +870,6 @@ const rootRouteChildren: RootRouteChildren = {
   OracaoRoute: OracaoRoute,
   PaoDiarioRoute: PaoDiarioRoute,
   PlanosBiblicosRoute: PlanosBiblicosRoute,
-  PlaylistsRoute: PlaylistsRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ProgramacaoRoute: ProgramacaoRoute,
   QuemSomosRoute: QuemSomosRoute,
