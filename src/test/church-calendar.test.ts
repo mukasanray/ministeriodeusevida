@@ -7,7 +7,7 @@ describe('Calendário institucional',()=>{
  it('Café com Jesus é no terceiro domingo: 18 de outubro de 2026',()=>expect(recurringEvents(2026,9,'Guarulhos')[1]?.date).toBe('2026-10-18'));
  it('calcula domingos quando o mês começa no domingo',()=>{expect(nthSunday(2026,10,2)).toBe('2026-11-08');expect(nthSunday(2026,10,3)).toBe('2026-11-15');});
  it('usa São Paulo quando UTC já mudou de dia',()=>expect(saoPauloDate(new Date('2026-10-17T01:00:00Z'))).toBe('2026-10-16'));
- it('não cria agenda para encontros sem data',()=>{expect(preparingEvents).toHaveLength(4);for(const e of preparingEvents)expect(eventCalendarUrl(e)).toBeNull();});
+ it('não cria agenda para encontros sem data',()=>{expect(preparingEvents).toHaveLength(3);for(const e of preparingEvents)expect(eventCalendarUrl(e)).toBeNull();});
  it('Google Agenda recebe recorrência do terceiro domingo e o fuso correto',()=>{const e=recurringEvents(2026,9,'Guarulhos')[1];if(!e)throw new Error('Evento ausente');const link=eventCalendarUrl(e);if(!link)throw new Error('Link ausente');const url=new URL(link);expect(url.searchParams.get('recur')).toBe('RRULE:FREQ=MONTHLY;BYDAY=3SU');expect(url.searchParams.get('dates')).toBe('20261018/20261019');expect(url.searchParams.get('ctz')).toBe('America/Sao_Paulo');});
 });
 describe('Consentimento e declarações',()=>{

@@ -8,7 +8,7 @@ import { recurringEvents, preparingEvents, saoPauloDate, eventCalendarUrl, nthSu
 export function ChurchCalendar(){
  const {data}=useSuspenseQuery(publicMinistryOptions);const institution=readInstitution(data.settings.find(x=>x.key==='institution')?.value);
  const [month,setMonth]=useState(()=>saoPauloDate().slice(0,7)),[category,setCategory]=useState('Todas');const [year,m]=month.split('-').map(Number);const y=year??2026,mon=(m??1)-1;
- const stored:ChurchEvent[]=data.content.filter(x=>x.kind==='evento').map(x=>({id:x.id,title:x.title,description:x.description,category:x.category||'Encontros',date:x.recurrence?nthSunday(y,mon,x.recurrence==='second-sunday'?2:3):x.event_at,location:institution.address,end:x.end_at,recurrence:x.recurrence?`RRULE:FREQ=MONTHLY;BYDAY=${x.recurrence==='second-sunday'?2:3}SU`:''}));
+ const stored:ChurchEvent[]=data.content.filter(x=>x.kind==='evento').map(x=>({id:x.id,title:x.title,description:x.description,category:x.category||'Encontros',date:x.recurrence?nthSunday(y,mon,x.recurrence==='second-sunday'?2:3):x.event_at,location:x.location||institution.address,end:x.end_at,recurrence:x.recurrence?`RRULE:FREQ=MONTHLY;BYDAY=${x.recurrence==='second-sunday'?2:3}SU`:''}));
  const base=recurringEvents(y,mon,institution.address).filter(x=>!stored.some(s=>s.title===x.title));const upcoming=[...base,...stored.filter(x=>!x.date||x.date.slice(0,7)===month),...preparingEvents.filter(x=>!stored.some(s=>s.title===x.title))].filter(x=>category==='Todas'||x.category===category);
  const monthDate=new Date(Date.UTC(y,mon,1)),days=new Date(Date.UTC(y,mon+1,0)).getUTCDate(),offset=monthDate.getUTCDay();
  function move(delta:number){const d=new Date(Date.UTC(y,mon+delta,1));setMonth(d.toISOString().slice(0,7));}

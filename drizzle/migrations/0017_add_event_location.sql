@@ -1,0 +1,2 @@
+ALTER TABLE public.content_items ADD COLUMN IF NOT EXISTS location text NOT NULL DEFAULT '';
+COMMENT ON COLUMN public.content_items.location IS 'Local do evento; vazio usa o endereço oficial da instituição.';
