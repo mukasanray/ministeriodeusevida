@@ -1,5 +1,11 @@
 # Ministério Deus é Vida
 
+## Conteúdo e eventos — 30/10/2026
+- [x] Remover Estudos Bíblicos da navegação, do rodapé, da página inicial e da página Igreja; rota /estudos-biblicos retirada (sem conteúdos cadastrados nesse tipo).
+- [x] Remover Encontro de Varões da agenda; os demais encontros em preparação permanecem.
+- [x] Remover a seção Louvores: item de navegação, página /playlists e pesquisa de louvores retirados; Leituras Cristãs (/ebooks) preservada (sem conteúdos cadastrados em playlist).
+- [x] Painel administrativo de eventos: campo Categoria passa a sugerir Apresentação de Natal, Festa do Chocolate, Festa do Milho e Festa Tropical (com liberdade para digitar outros), e novo campo Local do evento, salvo no banco e usado pela agenda; título, descrição, imagem, data, horário, edição, publicação e exclusão já existentes foram preservados.
+
 ## Cadastro e mídia — 28/10/2026
 - [x] Conta da imagem já existe e está confirmada; logs históricos não revelaram a causa anterior. Mensagens seguras distinguem erros de acesso, limites e confirmação; campos preservados em falha.
 - [x] Controles de envio privado, prévia, substituição, remoção, exclusão múltipla, ordem e publicação integrados ao editor existente; nova Galeria de Vídeos separada da galeria de fotos. Arquivos privados só recebem leitura assinada após publicação autorizada.
