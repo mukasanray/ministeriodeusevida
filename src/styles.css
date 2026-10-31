@@ -367,8 +367,6 @@
 .calendar-event-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .search-row { display:flex; gap:12px; max-width:800px; }
 .search-row input { flex:1; min-width:0; }
-.discovery-heading { display:flex; gap:18px; align-items:start; }
-.discovery-heading > svg { flex-shrink:0; margin-top:8px; }
 .embedded-reader iframe { width:100%; aspect-ratio:16/9; border:0; }
 .history-layout { display:grid; grid-template-columns:1.25fr .75fr; gap:60px; align-items:start; }
 .history-photo { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; margin-top:32px; }
