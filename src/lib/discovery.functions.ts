@@ -1,7 +1,0 @@
-import { createServerFn } from '@tanstack/react-start';
-import { z } from 'zod';
-const searchSchema=z.object({query:z.string().trim().min(2).max(160)});
-type BookItem={id?:string;volumeInfo?:{title?:string;authors?:string[];description?:string;infoLink?:string;previewLink?:string};accessInfo?:{viewability?:string;webReaderLink?:string;publicDomain?:boolean}};
-export const searchBooks=createServerFn({method:'GET'}).inputValidator((v:unknown)=>searchSchema.parse(v)).handler(async({data})=>{
- try {const url=new URL('https://www.googleapis.com/books/v1/volumes');url.searchParams.set('q',`${data.query} subject:Religion`);url.searchParams.set('maxResults','12');url.searchParams.set('printType','books');const r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)return {items:[],error:'A consulta está indisponível. Tente novamente ou consulte o Google Books.'};const body=await r.json() as {items?:BookItem[]};return {items:(body.items??[]).map(b=>({id:b.id??'',title:b.volumeInfo?.title??'Título não informado',authors:b.volumeInfo?.authors?.join(', ')??'Autor não informado',description:(b.volumeInfo?.description??'').replace(/<[^>]*>/g,'').slice(0,650),url:b.volumeInfo?.infoLink??'',preview:b.volumeInfo?.previewLink??'',reader:b.accessInfo?.webReaderLink??'',full:b.accessInfo?.viewability==='ALL_PAGES',publicDomain:Boolean(b.accessInfo?.publicDomain)})),error:''};}catch{return {items:[],error:'Não foi possível consultar o catálogo. Confira sua conexão e tente novamente.'};}
-});
