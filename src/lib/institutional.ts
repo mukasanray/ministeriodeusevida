@@ -27,9 +27,10 @@ export function readInstitution(value: unknown): Institution {
 export function mapsFor(address: string) {
   return { maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, embed: `https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=16&output=embed` };
 }
-export const contentKinds = ['estudo','devocional','ebook','playlist','plano','pregacao','evento','ministerio','projeto','banner','historia','lideranca','social','aviso','galeria','pao-diario','versiculo','campanha'] as const;
+export const contentKinds = ['devocional','ebook','plano','pregacao','evento','ministerio','projeto','banner','historia','lideranca','social','aviso','galeria','pao-diario','versiculo','campanha'] as const;
+export const eventCategoryOptions = ['Apresentação de Natal','Festa do Chocolate','Festa do Milho','Festa Tropical'] as const;
 export const contentSchema = z.object({
-  id: z.string().uuid().optional(), kind: z.enum(contentKinds), title: z.string().trim().min(3).max(180), description: z.string().max(1500), body: z.string().max(30000), category: z.string().max(100), author: z.string().max(180),
+  id: z.string().uuid().optional(), kind: z.enum(contentKinds), title: z.string().trim().min(3).max(180), description: z.string().max(1500), body: z.string().max(30000), category: z.string().max(100), location: z.string().max(200).default(''), author: z.string().max(180),
   url: z.string().max(500).refine(v => !v || v.startsWith('https://') || /^\/[a-z0-9/-]*$/.test(v)), image_url: publicUrl,
   event_at: z.string().datetime().nullable(), end_at: z.string().datetime().nullable(), publish_at: z.string().datetime().nullable(),
   capacity: z.number().int().positive().nullable(), published: z.boolean(), archived: z.boolean(), display_order: z.number().int().min(0).max(999), department: z.string().max(80), recurrence: z.enum(['','second-sunday','third-sunday']),
