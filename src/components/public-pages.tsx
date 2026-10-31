@@ -54,7 +54,7 @@ const pageInfo: Record<string,{ title: string; description: string }> = {
   'batismos': { title: 'Um passo de fé. Uma nova vida.', description: 'Conheça o significado bíblico do batismo e prepare-se para essa caminhada.' },
   'ministerios': { title: 'Nossos Departamentos', description: 'Dons, talentos e pessoas a serviço da igreja e do próximo.' },
   'mensagens': { title: 'A Palavra onde você estiver.', description: 'Pregações, cultos e louvores do canal oficial Ministério Deus é Vida.' },
-  'estudos-biblicos': { title: 'Conheça a Palavra. Fortaleça sua fé.', description: 'Reflexões, referências e estudos para aprofundar sua caminhada com Deus.' },
+  'devocionais': { title: 'Um tempo diário com Deus.', description: 'Momentos de oração e reflexão para o seu dia.' },
   'devocionais': { title: 'Um encontro diário com Deus.', description: 'Separe um momento para a Palavra, a reflexão e a oração.' },
   'ebooks': { title: 'Leituras para a sua caminhada.', description: 'Livros e materiais bíblicos com acesso autorizado.' },
   'playlists': { title: 'Louvor que acompanha a vida.', description: 'Música, adoração e momentos de comunhão.' },
