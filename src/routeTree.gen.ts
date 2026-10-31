@@ -20,7 +20,6 @@ import { Route as ConstrucaoRouteImport } from './routes/construcao'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DevocionaisRouteImport } from './routes/devocionais'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
-import { Route as EbooksRouteImport } from './routes/ebooks'
 import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as GaleriaVideosRouteImport } from './routes/galeria-videos'
 import { Route as IgrejaRouteImport } from './routes/igreja'
@@ -102,11 +101,6 @@ const DevocionaisRoute = DevocionaisRouteImport.update({
 const DizimosEOfertasRoute = DizimosEOfertasRouteImport.update({
   id: '/dizimos-e-ofertas',
   path: '/dizimos-e-ofertas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EbooksRoute = EbooksRouteImport.update({
-  id: '/ebooks',
-  path: '/ebooks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GaleriaRoute = GaleriaRouteImport.update({
@@ -264,7 +258,6 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
-  '/ebooks': typeof EbooksRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
@@ -305,7 +298,6 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
-  '/ebooks': typeof EbooksRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
@@ -348,7 +340,6 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/devocionais': typeof DevocionaisRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
-  '/ebooks': typeof EbooksRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
   '/igreja': typeof IgrejaRoute
@@ -391,7 +382,6 @@ export interface FileRouteTypes {
     | '/contato'
     | '/devocionais'
     | '/dizimos-e-ofertas'
-    | '/ebooks'
     | '/galeria'
     | '/galeria-videos'
     | '/igreja'
@@ -432,7 +422,6 @@ export interface FileRouteTypes {
     | '/contato'
     | '/devocionais'
     | '/dizimos-e-ofertas'
-    | '/ebooks'
     | '/galeria'
     | '/galeria-videos'
     | '/igreja'
@@ -474,7 +463,6 @@ export interface FileRouteTypes {
     | '/contato'
     | '/devocionais'
     | '/dizimos-e-ofertas'
-    | '/ebooks'
     | '/galeria'
     | '/galeria-videos'
     | '/igreja'
@@ -517,7 +505,6 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   DevocionaisRoute: typeof DevocionaisRoute
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
-  EbooksRoute: typeof EbooksRoute
   GaleriaRoute: typeof GaleriaRoute
   GaleriaVideosRoute: typeof GaleriaVideosRoute
   IgrejaRoute: typeof IgrejaRoute
@@ -622,13 +609,6 @@ declare module '@tanstack/react-router' {
       path: '/dizimos-e-ofertas'
       fullPath: '/dizimos-e-ofertas'
       preLoaderRoute: typeof DizimosEOfertasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ebooks': {
-      id: '/ebooks'
-      path: '/ebooks'
-      fullPath: '/ebooks'
-      preLoaderRoute: typeof EbooksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/galeria': {
@@ -857,7 +837,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   DevocionaisRoute: DevocionaisRoute,
   DizimosEOfertasRoute: DizimosEOfertasRoute,
-  EbooksRoute: EbooksRoute,
   GaleriaRoute: GaleriaRoute,
   GaleriaVideosRoute: GaleriaVideosRoute,
   IgrejaRoute: IgrejaRoute,
