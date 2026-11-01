@@ -12,3 +12,11 @@ describe('diagnóstico seguro de acesso', () => {
     expect(authFailureMessage({code:'weak_password'},'signup')).toContain('12 caracteres');
   });
 });
+describe('senha vazada no cadastro', () => {
+  it('explica que senhas vazadas não podem ser usadas', () => {
+    expect(authFailureMessage({ code: 'weak_password', reasons: ['pwned'] }, 'signup')).toContain('senhas vazadas');
+  });
+  it('mantém a mensagem geral para outras senhas fracas', () => {
+    expect(authFailureMessage({ code: 'weak_password', reasons: ['length'] }, 'signup')).toContain('12 caracteres');
+  });
+});

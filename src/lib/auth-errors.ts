@@ -1,5 +1,6 @@
-type AuthFailure = { code?: string | undefined; status?: number | undefined };
+type AuthFailure = { code?: string | undefined; status?: number | undefined; reasons?: string[] | undefined };
 export function authFailureMessage(error: AuthFailure, action: 'signup' | 'login' | 'reset'): string {
+  if (error.code === 'weak_password' && error.reasons?.includes('pwned')) return 'Esta senha aparece em listas públicas de senhas vazadas e não pode ser usada. Crie uma senha diferente, com pelo menos 12 caracteres, misturando palavras, números e símbolos.';
   if (error.code === 'weak_password') return 'Esta senha não atende aos requisitos de segurança. Escolha uma senha mais forte com pelo menos 12 caracteres.';
   if (error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit' || error.status === 429) return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos antes de tentar novamente.';
   if (error.code === 'email_not_confirmed') return 'Confirme seu e-mail pelo link recebido antes de entrar. Confira também a pasta de spam.';

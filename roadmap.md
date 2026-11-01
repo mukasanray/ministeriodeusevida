@@ -135,3 +135,7 @@
 - [x] Preservar o logotipo enviado e melhorar nitidez e brilho.
 - [x] Acrescentar gráficos reais de crescimento, diminuição de membros e ganhos.
 - [x] Criar plano de ação com sugestões e projeções de culto no lar através de células, separadas de dados reais.
+## Ajustes de 31/10/2026
+- [x] Remover Leituras Cristãs do menu Conteúdo e do site.
+- [x] Corrigir cadastro: senhas vazadas e e-mail já cadastrado agora têm aviso claro; cadastro, confirmação e entrada testados com conta temporária (apagada).
+- [ ] Liberar Gestão pastoral para sauloft1@gmail.com — aguarda o pastor criar e confirmar a conta; a liberação é automática.
