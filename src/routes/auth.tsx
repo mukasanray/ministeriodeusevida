@@ -53,6 +53,7 @@ function AuthPage() {
         const fields = signupSchema.parse({ name: String(form.get('name') ?? ''), email, password, confirmation: String(form.get('confirmation') ?? ''), consent: form.get('consent') === 'on' });
         const { data, error } = await supabase.auth.signUp({ email: fields.email, password: fields.password, options: { emailRedirectTo: window.location.origin + '/auth', data: { full_name: fields.name } } });
         if (error) throw new Error(authFailureMessage(error, 'signup'));
+        if (data.user && data.user.identities?.length === 0) throw new Error(authFailureMessage({ code: 'user_already_exists' }, 'signup'));
         if (data.session) await continueAfterLogin();
         else setStatus('Cadastro enviado. Confira seu e-mail para confirmar a conta antes de entrar.');
       } else {
