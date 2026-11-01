@@ -12,7 +12,7 @@ import minhaFamilia from '@/assets/banner-minha-familia-1.jpeg.asset.json';
 import santaCeia from '@/assets/banner-santa-ceia.jpeg.asset.json';
 import agenda from '@/assets/banner-agenda.jpeg.asset.json';
 import alimento from '@/assets/banner-alimento.jpeg.asset.json';
-import batismo from '@/assets/banner-batismo.jpeg.asset.json';
+import batismo from '@/assets/banner-batismo-2.jpeg.asset.json';
 import semanaAmor from '@/assets/banner-semana-amor.jpeg.asset.json';
 import bencaos from '@/assets/banner-bencaos.jpeg.asset.json';
 import doacaoPix from '@/assets/banner-doacao-pix.jpeg.asset.json';
@@ -32,7 +32,7 @@ export function HomeHighlights(){
   {image:santaCeia.url,title:'Santa Ceia do Senhor — cartaz original de 13/09'},
   {image:agenda.url,title:'Agenda e recados do Ministério Deus é Vida'},
   {image:alimento.url,title:'Campanha do Alimento — compartilhar é um ato de amor'},
-  {image:batismo.url,title:'Batismo nas águas — cartaz original de 13/09'},
+  {image:batismo.url,title:'Batismo nas águas — uma nova vida em Cristo, 2 Coríntios 5:17'},
   {image:semanaAmor.url,title:'Uma semana de amor, fé e esperança — doação de alimentos'},
   {image:bencaos.url,title:'Mensagem de bênçãos para a semana'},
   {image:doacaoPix.url,title:'Doação — QR Code e chave PIX oficiais da Igreja'},
