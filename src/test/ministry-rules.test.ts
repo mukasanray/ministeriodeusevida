@@ -8,7 +8,9 @@ describe('Regras do ministério', () => {
   it('exige consentimento para pedidos sensíveis', () => expect(requestSchema.safeParse({ ...prayer, consent: false }).success).toBe(false));
   it('exige nome para pedido identificado', () => expect(requestSchema.safeParse({ ...prayer, anonymous: false }).success).toBe(false));
   it('exige contato para solicitação de batismo', () => expect(requestSchema.safeParse({ ...prayer, kind: 'batismo', name: 'Samuel', anonymous: false }).success).toBe(false));
-  it('aceita senha de 12 caracteres', () => expect(passwordSchema.safeParse('SenhaLonga123').success).toBe(true));
-  it('rejeita senha com menos de 12 caracteres', () => expect(passwordSchema.safeParse('Senha123').success).toBe(false));
+  it('rejeita senha com 7 caracteres', () => expect(passwordSchema.safeParse('Senha12').success).toBe(false));
+  it('aceita senha com exatamente 8 caracteres', () => expect(passwordSchema.safeParse('Senha123').success).toBe(true));
+  it('aceita senha com exatamente 12 caracteres', () => expect(passwordSchema.safeParse('SenhaLonga12').success).toBe(true));
+  it('rejeita senha com 13 caracteres', () => expect(passwordSchema.safeParse('SenhaLonga123').success).toBe(false));
   it('bloqueia campo de proteção preenchido', () => expect(requestSchema.safeParse({ ...prayer, website: 'spam' }).success).toBe(false));
 });
