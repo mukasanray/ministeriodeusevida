@@ -9,7 +9,7 @@ import ceia from '@/assets/sermon-ceia.asset.json';
 import {isPublicDestination} from '@/lib/public-paths';
 import {useNavigate} from '@tanstack/react-router';
 import minhaFamilia from '@/assets/banner-minha-familia-1.jpeg.asset.json';
-import santaCeia from '@/assets/banner-santa-ceia.jpeg.asset.json';
+import santaCeia from '@/assets/culto-especial-santa-ceia.jpeg.asset.json';
 import agenda from '@/assets/banner-agenda.jpeg.asset.json';
 import alimento from '@/assets/banner-alimento.jpeg.asset.json';
 import batismo from '@/assets/banner-batismo-2.jpeg.asset.json';
@@ -29,7 +29,7 @@ export function HomeHighlights(){
  const slides=[
    {image:principal?.image_url??minhaFamilia.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
    {image:aniversarioPastor.url,title:'Aniversário do Pastor Saulo Ramos — 01 de novembro de 2026 às 9h, com café da manhã'},
-  {image:santaCeia.url,title:'Santa Ceia do Senhor — cartaz original de 13/09'},
+  {image:santaCeia.url,title:'Culto especial de Santa Ceia'},
   {image:agenda.url,title:'Agenda e recados do Ministério Deus é Vida'},
   {image:alimento.url,title:'Campanha do Alimento — compartilhar é um ato de amor'},
   {image:batismo.url,title:'Batismo nas águas — uma nova vida em Cristo, 2 Coríntios 5:17'},
