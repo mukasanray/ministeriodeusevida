@@ -29,7 +29,7 @@ export function HomeHighlights(){
  const slides=[
    {image:principal?.image_url??minhaFamilia.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
    {image:aniversarioPastor.url,title:'Aniversário do Pastor Saulo Ramos — 01 de novembro de 2026 às 9h, com café da manhã'},
-  {image:santaCeia.url,title:'Culto especial de Santa Ceia'},
+  {image:santaCeia.url,title:'Culto especial de Santa Ceia do Senhor — domingo 08/11 às 9h, 1 Coríntios 11:26'},
   {image:agenda.url,title:'Agenda e recados do Ministério Deus é Vida'},
   {image:alimento.url,title:'Campanha do Alimento — compartilhar é um ato de amor'},
   {image:batismo.url,title:'Batismo nas águas — uma nova vida em Cristo, 2 Coríntios 5:17'},
