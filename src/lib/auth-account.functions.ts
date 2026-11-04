@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { newPasswordSchema, signupSchema } from './auth-flow';
 
-type AuthResult = { ok: boolean; code?: string; status?: number; reasons?: string[] };
+type AuthResult = { ok: boolean; code?: string | undefined; status?: number | undefined; reasons?: string[] | undefined };
 
 function authEnv() {
   const url = process.env['SUPABASE_URL'];
