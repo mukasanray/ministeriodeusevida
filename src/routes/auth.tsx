@@ -8,6 +8,9 @@ import { PageBanner } from '@/components/public-pages';
 import { pageHead } from '@/lib/ministry';
 import { authReturnKey, emailSchema, privateDestination, recoveryKey, signupSchema } from '@/lib/auth-flow';
 import { authFailureMessage } from '@/lib/auth-errors';
+import { registerAccount } from '@/lib/auth-account.functions';
+import { passwordHint } from '@/lib/validation';
+import { PasswordField } from '@/components/password-field';
 
 export const Route = createFileRoute('/auth')({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } => search['redirect'] ? { redirect: privateDestination(search['redirect']) } : {},
@@ -51,10 +54,10 @@ function AuthPage() {
         await continueAfterLogin();
       } else if (mode === 'signup') {
         const fields = signupSchema.parse({ name: String(form.get('name') ?? ''), email, password, confirmation: String(form.get('confirmation') ?? ''), consent: form.get('consent') === 'on' });
-        const { data, error } = await supabase.auth.signUp({ email: fields.email, password: fields.password, options: { emailRedirectTo: window.location.origin + '/auth', data: { full_name: fields.name } } });
-        if (error) throw new Error(authFailureMessage(error, 'signup'));
-        if (data.user && data.user.identities?.length === 0) throw new Error(authFailureMessage({ code: 'user_already_exists' }, 'signup'));
-        if (data.session) await continueAfterLogin();
+        const result = await registerAccount({ data: { fields, redirectTo: window.location.origin + '/auth' } });
+        if (!result.ok) throw new Error(authFailureMessage(result, 'signup'));
+        if (result.alreadyExists) throw new Error(authFailureMessage({ code: 'user_already_exists' }, 'signup'));
+        if (result.session) { const { error } = await supabase.auth.setSession(result.session); if (error) throw new Error(authFailureMessage(error, 'login')); await continueAfterLogin(); }
         else setStatus('Cadastro enviado. Confira seu e-mail para confirmar a conta antes de entrar.');
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/reset-password' });
@@ -78,8 +81,8 @@ function AuthPage() {
     <h2>{mode === 'reset' ? 'Recuperar acesso' : mode === 'signup' ? 'Faça parte desta família' : 'Seja muito bem-vindo'}</h2>
     {mode === 'signup' && <div className="form-field"><label htmlFor="auth-name">Nome completo</label><input className="field-input" id="auth-name" name="name" required minLength={3} maxLength={120} autoComplete="name" /></div>}
     <div className="form-field"><label htmlFor="auth-email">E-mail</label><input className="field-input" type="email" id="auth-email" name="email" required maxLength={255} autoComplete="email" /></div>
-    {mode !== 'reset' && <div className="form-field"><label htmlFor="auth-password">Senha {mode === 'signup' ? '(mínimo de 12 caracteres)' : ''}</label><input className="field-input" type="password" id="auth-password" name="password" required minLength={mode === 'signup' ? 12 : 1} maxLength={128} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></div>}
-    {mode === 'signup' && <><div className="form-field"><label htmlFor="auth-confirmation">Confirmar senha</label><input className="field-input" id="auth-confirmation" name="confirmation" type="password" required maxLength={128} autoComplete="new-password" /></div><label className="form-check"><input type="checkbox" name="consent" required /><span>Li e aceito os <Link to="/termos">termos de uso</Link> e a <Link to="/privacidade">política de privacidade</Link>.</span></label></>}
+    {mode === 'login' && <PasswordField id="auth-password" name="password" label="Senha" autoComplete="current-password" maxLength={128} />}
+    {mode === 'signup' && <><PasswordField id="auth-password" name="password" label="Senha" hint={passwordHint} autoComplete="new-password" minLength={8} maxLength={12} /><PasswordField id="auth-confirmation" name="confirmation" label="Confirmar senha" autoComplete="new-password" minLength={8} maxLength={12} /><label className="form-check"><input type="checkbox" name="consent" required /><span>Li e aceito os <Link to="/termos">termos de uso</Link> e a <Link to="/privacidade">política de privacidade</Link>.</span></label></>}
     {status && <div className="form-status" role="status">{status}</div>}
     <Button type="submit" className="w-full mt-6" disabled={busy}>{busy ? 'Aguarde...' : mode === 'reset' ? 'Enviar instruções' : mode === 'signup' ? 'Criar conta' : 'Entrar'}</Button>
     {mode === 'login' && <Button variant="link" type="button" className="w-full mt-2" onClick={() => { setMode('reset'); setStatus(''); }}>Esqueci minha senha</Button>}
