@@ -13,10 +13,12 @@ export const emailSchema = z.string().trim().email('Informe um e-mail válido.')
 export const signupSchema = z.object({
   name: z.string().trim().min(3, 'Informe seu nome completo.').max(120),
   email: emailSchema,
-  password: passwordSchema.max(128),
+  password: passwordSchema,
   confirmation: z.string(),
   consent: z.literal(true, { errorMap: () => ({ message: 'Aceite os termos e a política de privacidade.' }) }),
 }).refine(value => value.password === value.confirmation, { path: ['confirmation'], message: 'As senhas devem ser iguais.' });
+export const newPasswordSchema = z.object({ password: passwordSchema, confirmation: z.string() })
+  .refine(value => value.password === value.confirmation, { path: ['confirmation'], message: 'As senhas devem ser iguais.' });
 export const authReturnKey = 'ministry-auth-return';
 export const installAfterAuthKey = 'ministry-install-after-auth';
 export const recoveryKey = 'ministry-password-recovery';
