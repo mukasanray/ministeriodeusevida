@@ -1,5 +1,9 @@
 # Ministério Deus é Vida
 
+## Auditoria de formulários — 05/11/2026
+- [x] Mensagem única "Dados salvos com sucesso!" só após confirmação do servidor; campos de novos registros limpos apenas no sucesso e mantidos em falha; bloqueio de cliques repetidos (pedidos, testemunhos, registros pastorais, financeiro, planos, conteúdo, contatos, contribuição). Meus dados testado no navegador: limpa, mostra mensagem e dados voltam após atualizar. 112 testes aprovados.
+- [ ] Testar formulários da liderança com conta pastoral AAL2 — nenhuma conta pastoral provisionada.
+
 ## Conteúdo e eventos — 30/10/2026
 - [x] Remover Estudos Bíblicos da navegação, do rodapé, da página inicial e da página Igreja; rota /estudos-biblicos retirada (sem conteúdos cadastrados nesse tipo).
 - [x] Remover Encontro de Varões da agenda; os demais encontros em preparação permanecem.
