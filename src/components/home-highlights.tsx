@@ -26,13 +26,12 @@ export function HomeHighlights(){
  const [resetting,setResetting]=useState(false);
   const started=useRef(false);
  const slides=[
-   {image:principal?.image_url??minhaFamilia.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
-   {image:aniversarioPastor.url,title:'Aniversário do Pastor Saulo Ramos — 01 de novembro de 2026 às 9h, com café da manhã'},
+  {image:principal?.image_url??minhaFamilia.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
   {image:santaCeia.url,title:'Culto especial de Santa Ceia do Senhor — domingo 08/11 às 9h, 1 Coríntios 11:26'},
   {image:agenda.url,title:'Agenda e recados do Ministério Deus é Vida'},
-  {image:alimento.url,title:'Campanha do Alimento — compartilhar é um ato de amor'},
+  {image:alimento.url,title:'Campanha do Alimento — neste domingo, doe 1 quilo de alimento não perecível'},
   {image:batismo.url,title:'Batismo nas águas — uma nova vida em Cristo, 2 Coríntios 5:17'},
-  {image:semanaAmor.url,title:'Uma semana de amor, fé e esperança — doação de alimentos'},
+  {image:santaCeiaAlimento.url,title:'Culto especial de Santa Ceia do Senhor e Campanha do Alimento — abençoe o próximo'},
   {image:bencaos.url,title:'Mensagem de bênçãos para a semana'},
   {image:doacaoPix.url,title:'Doação — QR Code e chave PIX oficiais da Igreja'},
   {image:possoOrar.url,title:'Posso orar por você? — Orai uns pelos outros, Tiago 5:16'},
