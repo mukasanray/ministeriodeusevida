@@ -1,3 +1,4 @@
+import { SAVE_SUCCESS } from '@/lib/forms';
 import { useState, type FormEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -25,7 +26,7 @@ export function MemberSheetForm() {
     const bool = (name: string) => f.get(name) === 'sim' ? true : f.get(name) === 'nao' ? false : null;
     try {
       const value = memberSheetSchema.parse({ conversion_months: f.get('conversion_months') ? Number(f.get('conversion_months')) : null, conversion_other: String(f.get('conversion_other')??''), baptized: bool('baptized'), serves_now: bool('serves_now'), wants_to_serve: bool('wants_to_serve'), served_before: bool('served_before'), current_departments: f.getAll('current_departments'), previous_departments: f.getAll('previous_departments'), functions: f.getAll('functions'), other_function: String(f.get('other_function')??''), consent: f.get('consent')==='on' });
-      const result=await save({ data: value }); if(!result.success)throw new Error('Salvamento não confirmado.'); await qc.invalidateQueries({queryKey:['member-sheet']}); setStatus('Sua ficha foi salva. Você pode voltar e completar ou corrigir quando quiser.');
+      const result=await save({ data: value }); if(!result.success)throw new Error('Salvamento não confirmado.'); await qc.invalidateQueries({queryKey:['member-sheet']}); setStatus(`${SAVE_SUCCESS} Você pode voltar e completar ou corrigir sua ficha quando quiser.`);
     } catch { setStatus('Não foi possível salvar. Confira os campos e a autorização, e tente novamente.'); } finally { setBusy(false); }
   }
   if (query.isPending) return <p role="status">Carregando sua ficha...</p>;
