@@ -11,12 +11,11 @@ import {useNavigate} from '@tanstack/react-router';
 import minhaFamilia from '@/assets/banner-minha-familia-1.jpeg.asset.json';
 import santaCeia from '@/assets/culto-especial-santa-ceia.jpeg.asset.json';
 import agenda from '@/assets/banner-agenda.jpeg.asset.json';
-import alimento from '@/assets/banner-alimento.jpeg.asset.json';
+import alimento from '@/assets/banner-alimento-compartilhe-amor.jpeg.asset.json';
 import batismo from '@/assets/banner-batismo-2.jpeg.asset.json';
-import semanaAmor from '@/assets/banner-semana-amor.jpeg.asset.json';
+import santaCeiaAlimento from '@/assets/banner-santa-ceia-alimento.jpeg.asset.json';
 import bencaos from '@/assets/banner-bencaos.jpeg.asset.json';
 import doacaoPix from '@/assets/banner-doacao-pix.jpeg.asset.json';
-import aniversarioPastor from '@/assets/banner-aniversario-pastor.jpeg.asset.json';
 import possoOrar from '@/assets/banner-posso-orar-por-voce.jpeg.asset.json';
 export function HomeHighlights(){
  const {data}=useSuspenseQuery(publicMinistryOptions);
