@@ -9,7 +9,7 @@ vi.mock('@tanstack/react-router', () => ({ Link: ({ children }: { children: Reac
 
 import { RequestForm } from '@/components/request-form';
 
-beforeEach(() => send.mockReset());
+beforeEach(() => { send.mockReset(); });
 afterEach(cleanup);
 
 function fill() {
