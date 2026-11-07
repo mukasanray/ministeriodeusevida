@@ -52,7 +52,7 @@ function readLocalScores(): LocalScore[] {
 function QuizGame() {
   const questions = useMemo(() => questionsByLevel(QUIZ_QUESTIONS), []);
   const [stage, setStage] = useState<QuizStage>('form');
-  const [participant, setParticipant] = useState<Participant>({ name: '', ageGroup: AGE_GROUPS[2] });
+  const [participant, setParticipant] = useState<Participant>({ name: '', ageGroup: AGE_GROUPS[2]! });
   const [current, setCurrent] = useState(0);
   const [score, setScore] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -61,6 +61,7 @@ function QuizGame() {
   useEffect(() => { setScores(readLocalScores()); }, [stage]);
 
   const question = questions[current];
+  if (!question) return null;
   const answered = picked !== null;
   const correct = answered && picked === question.answer;
 
@@ -241,7 +242,7 @@ function BiblePuzzle() {
     if (selected === null) { setSelected(i); return; }
     if (selected === i) { setSelected(null); return; }
     const next = [...tiles];
-    [next[selected], next[i]] = [next[i], next[selected]];
+    [next[selected], next[i]] = [next[i]!, next[selected]!];
     setTiles(next);
     setSelected(null);
   };
@@ -289,7 +290,7 @@ const COLOR_REGIONS = [
 
 function BibleColoring() {
   const [mode, setMode] = useState<'livre' | 'numeros'>('livre');
-  const [color, setColor] = useState(PAINT_BY_NUMBER[0].color);
+  const [color, setColor] = useState(PAINT_BY_NUMBER[0]!.color);
   const [fills, setFills] = useState<Record<string, string>>({});
   const FREE_COLORS = ['#f4c542', '#4a90d9', '#7bc47f', '#e8865a', '#d96a8b', '#9b7bd9', '#ffffff', '#8a6d4b'];
 
@@ -324,15 +325,15 @@ function BibleColoring() {
         </div>
       )}
       <svg viewBox="0 0 400 260" className="coloring-sheet" role="img" aria-label="Desenho para colorir: barco no mar com sol e peixe">
-        <rect x="0" y="0" width="400" height="150" fill={fills.ceu ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('ceu', 2)} />
-        <circle cx="330" cy="50" r="32" fill={fills.sol ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('sol', 1)} />
-        <rect x="0" y="150" width="400" height="110" fill={fills.mar ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('mar', 2)} />
-        <path d="M 60 200 Q 90 175 120 200 Q 90 225 60 200 Z M 120 200 L 140 188 L 140 212 Z" fill={fills.peixe ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('peixe', 4)} />
-        <path d="M 180 150 L 300 150 L 280 195 L 200 195 Z" fill={fills.barco ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('barco', 3)} />
-        <path d="M 240 150 L 240 70 L 290 140 Z" fill={fills.vela ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('vela', 1)} />
+        <rect x="0" y="0" width="400" height="150" fill={fills['ceu'] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('ceu', 2)} />
+        <circle cx="330" cy="50" r="32" fill={fills['sol'] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('sol', 1)} />
+        <rect x="0" y="150" width="400" height="110" fill={fills['mar'] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('mar', 2)} />
+        <path d="M 60 200 Q 90 175 120 200 Q 90 225 60 200 Z M 120 200 L 140 188 L 140 212 Z" fill={fills['peixe'] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('peixe', 4)} />
+        <path d="M 180 150 L 300 150 L 280 195 L 200 195 Z" fill={fills['barco'] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('barco', 3)} />
+        <path d="M 240 150 L 240 70 L 290 140 Z" fill={fills['vela'] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" onClick={() => paint('vela', 1)} />
         {mode === 'numeros' && COLOR_REGIONS.map(r => {
           const pos: Record<string, [number, number]> = { ceu: [60, 40], sol: [330, 50], mar: [350, 210], peixe: [92, 200], barco: [240, 172], vela: [258, 115] };
-          const [x, y] = pos[r.id];
+          const [x, y] = pos[r.id] ?? [0, 0];
           return <text key={r.id} x={x} y={y} textAnchor="middle" fontSize="18" fontWeight="bold" fill="#1a1a1a" pointerEvents="none">{fills[r.id] ? '' : r.number}</text>;
         })}
       </svg>

@@ -24,7 +24,7 @@ export const LEVEL_POINTS: Record<QuizLevel, number> = {
 };
 
 // Pontuação necessária para ganhar o presente: acertar tudo.
-export const PRIZE_SCORE = 150;
+export const PRIZE_SCORE = 240;
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // Fácil
@@ -156,7 +156,7 @@ export interface MazeState {
 
 export function mazeStart(grid: string[]): MazeState {
   for (let r = 0; r < grid.length; r++) {
-    const c = grid[r].indexOf('S');
+    const c = grid[r]?.indexOf('S') ?? -1;
     if (c >= 0) return { row: r, col: c, won: false };
   }
   return { row: 1, col: 1, won: false };
@@ -200,10 +200,10 @@ export function shufflePuzzle(size: number, seed: number): number[] {
   for (let i = tiles.length - 1; i > 0; i--) {
     s = (s * 9301 + 49297) % 233280;
     const j = s % (i + 1);
-    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+    [tiles[i], tiles[j]] = [tiles[j]!, tiles[i]!];
   }
   // Garante que não comece resolvido.
-  if (tiles.every((t, i) => t === i)) [tiles[0], tiles[1]] = [tiles[1], tiles[0]];
+  if (tiles.every((t, i) => t === i)) [tiles[0], tiles[1]] = [tiles[1]!, tiles[0]!];
   return tiles;
 }
 
