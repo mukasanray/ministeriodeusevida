@@ -686,6 +686,39 @@ export type Database = {
           },
         ]
       }
+      quiz_results: {
+        Row: {
+          age_group: string
+          correct_count: number
+          created_at: string
+          duration_seconds: number
+          id: string
+          is_public: boolean
+          nickname: string
+          score: number
+        }
+        Insert: {
+          age_group: string
+          correct_count: number
+          created_at?: string
+          duration_seconds: number
+          id?: string
+          is_public?: boolean
+          nickname: string
+          score: number
+        }
+        Update: {
+          age_group?: string
+          correct_count?: number
+          created_at?: string
+          duration_seconds?: number
+          id?: string
+          is_public?: boolean
+          nickname?: string
+          score?: number
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           key: string

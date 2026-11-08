@@ -127,6 +127,13 @@
       "when": 1793331511552,
       "tag": "0017_add_event_location",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794110208076,
+      "tag": "0018_create_quiz_results",
+      "breakpoints": true
     }
   ]
 }
