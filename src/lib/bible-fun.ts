@@ -159,10 +159,10 @@ export const MAZES: MazeDef[] = [
     hint: 'Noé soltou a pomba. Guie a pomba 🕊️ de volta à arca 🚪.',
     grid: [
       '#########',
-      '#S#.....#',
+      '#S......#',
       '#.#.###.#',
       '#.#.#...#',
-      '#.#.#.###',
+      '#.#.#...#',
       '#.#...#.#',
       '#.###.#.#',
       '#.....#E#',

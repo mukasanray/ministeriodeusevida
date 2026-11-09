@@ -1,0 +1,712 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Puzzle, Palette, Search, Flag, Brain, Ship, Shield, Layers, Music, Play, Pause, Volume2, VolumeX,
+  RotateCcw, Undo2, Sparkles,
+} from 'lucide-react';
+import { Button } from './ui/button';
+import {
+  MAZES, mazeStart, mazeMove, type MazeState,
+  DIFFERENCE_SETS, differencesOf, differencesProgress,
+  PUZZLE_SCENES, shufflePuzzle, puzzleSolved,
+  COLORING_SHEETS, PAINT_BY_NUMBER, FREE_COLORS, type ColoringSheet,
+  dealMemory, dealNoah,
+  ARMOR_PIECES, ARMOR_ZONES,
+} from '@/lib/bible-fun';
+import {
+  dealGame, drawFromStock, moveCards, isWin, autoFoundation,
+  rankLabel, suitColor, SUIT_SYMBOLS, SUIT_NAMES,
+  type SolitaireState, type Card, type PileRef,
+} from '@/lib/solitaire';
+import { KidsMusic } from '@/lib/kids-music';
+
+type KidGame = 'puzzle' | 'colorir' | 'erros' | 'labirinto' | 'memoria' | 'arca' | 'armadura' | 'paciencia';
+
+const GAMES: { id: KidGame; label: string; icon: typeof Puzzle }[] = [
+  { id: 'puzzle', label: 'Quebra-cabeça', icon: Puzzle },
+  { id: 'colorir', label: 'Colorir', icon: Palette },
+  { id: 'erros', label: 'Sete erros', icon: Search },
+  { id: 'labirinto', label: 'Labirinto', icon: Flag },
+  { id: 'memoria', label: 'Memória', icon: Brain },
+  { id: 'arca', label: 'Arca de Noé', icon: Ship },
+  { id: 'armadura', label: 'Armadura de Deus', icon: Shield },
+  { id: 'paciencia', label: 'Paciência', icon: Layers },
+];
+
+export function KidsZone() {
+  const [game, setGame] = useState<KidGame>('puzzle');
+  return (
+    <div className="kids-zone">
+      <MusicControl />
+      <div className="kids-games" role="tablist" aria-label="Jogos do Espaço Kids">
+        {GAMES.map(g => (
+          <button key={g.id} role="tab" aria-selected={game === g.id} className="kids-game-tab" data-active={game === g.id} onClick={() => setGame(g.id)}>
+            <g.icon />{g.label}
+          </button>
+        ))}
+      </div>
+      {game === 'puzzle' && <BiblePuzzle />}
+      {game === 'colorir' && <BibleColoring />}
+      {game === 'erros' && <SevenErrors />}
+      {game === 'labirinto' && <BibleMaze />}
+      {game === 'memoria' && <MemoryGame />}
+      {game === 'arca' && <NoahArk />}
+      {game === 'armadura' && <ArmorOfGod />}
+      {game === 'paciencia' && <BibleSolitaire />}
+    </div>
+  );
+}
+
+// ---------------- Música ----------------
+
+function MusicControl() {
+  const musicRef = useRef<KidsMusic | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.5);
+
+  useEffect(() => {
+    musicRef.current = new KidsMusic();
+    return () => musicRef.current?.pause();
+  }, []);
+
+  const toggle = () => {
+    const music = musicRef.current;
+    if (!music) return;
+    if (playing) { music.pause(); setPlaying(false); }
+    else { music.setVolume(volume); music.play(); setPlaying(true); }
+  };
+
+  return (
+    <div className="kids-music" role="group" aria-label="Música de fundo">
+      <span className="kids-music-label"><Music />Música suave</span>
+      <Button variant="outline" size="sm" onClick={toggle} aria-label={playing ? 'Pausar música' : 'Tocar música'}>
+        {playing ? <Pause /> : <Play />}{playing ? 'Pausar' : 'Tocar'}
+      </Button>
+      <span className="kids-music-vol">
+        {playing ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
+        <input
+          type="range" min={0} max={100} value={Math.round(volume * 100)}
+          aria-label="Volume da música"
+          onChange={e => {
+            const v = Number(e.target.value) / 100;
+            setVolume(v);
+            musicRef.current?.setVolume(v);
+          }}
+        />
+      </span>
+      <span className="kids-music-bars" data-on={playing} aria-hidden="true"><i /><i /><i /><i /></span>
+      <span className="sr-only" aria-live="polite">{playing ? 'Música tocando' : 'Música parada'}</span>
+    </div>
+  );
+}
+
+// ---------------- Quebra-cabeça ----------------
+
+function BiblePuzzle() {
+  const [sceneId, setSceneId] = useState(PUZZLE_SCENES[0]!.id);
+  const [size, setSize] = useState(3);
+  const [tiles, setTiles] = useState<number[]>(() => shufflePuzzle(3, Date.now() % 100000));
+  const [selected, setSelected] = useState<number | null>(null);
+  const scene = PUZZLE_SCENES.find(s => s.id === sceneId) ?? PUZZLE_SCENES[0]!;
+  const solved = puzzleSolved(tiles);
+  const sceneTiles = size === 3 ? scene.tiles9 : scene.tiles16;
+
+  const restart = (newScene = sceneId, newSize = size) => {
+    setSceneId(newScene);
+    setSize(newSize);
+    setTiles(shufflePuzzle(newSize, Date.now() % 100000));
+    setSelected(null);
+  };
+
+  const tap = (i: number) => {
+    if (solved) return;
+    if (selected === null) { setSelected(i); return; }
+    if (selected === i) { setSelected(null); return; }
+    const next = [...tiles];
+    [next[selected], next[i]] = [next[i]!, next[selected]!];
+    setTiles(next);
+    setSelected(null);
+  };
+
+  return (
+    <div className="kid-card">
+      <h3><Puzzle />Quebra-cabeça bíblico — {scene.title}</h3>
+      <p className="quiz-hint">Toque em duas peças para trocá-las de lugar e montar a cena igual à referência.</p>
+      <div className="scene-picker" role="group" aria-label="Escolha a cena">
+        {PUZZLE_SCENES.map(s => (
+          <button key={s.id} className="scene-chip" data-active={sceneId === s.id} onClick={() => restart(s.id)}>{s.title}</button>
+        ))}
+      </div>
+      <div className="puzzle-levels">
+        <Button variant={size === 3 ? 'ink' : 'outline'} size="sm" onClick={() => restart(sceneId, 3)}>Fácil (9 peças)</Button>
+        <Button variant={size === 4 ? 'ink' : 'outline'} size="sm" onClick={() => restart(sceneId, 4)}>Desafio (16 peças)</Button>
+      </div>
+      <div className="puzzle-area">
+        <div className="puzzle-ref">
+          <span>Referência</span>
+          <div className="puzzle-grid" data-size={size} aria-hidden="true">
+            {sceneTiles.map((e, i) => <div key={i} className="puzzle-tile ref">{e}</div>)}
+          </div>
+        </div>
+        <div className="puzzle-grid" data-size={size} role="group" aria-label="Peças do quebra-cabeça">
+          {tiles.map((t, i) => (
+            <button key={i} className="puzzle-tile" data-selected={selected === i} data-correct={t === i} onClick={() => tap(i)} aria-label={`Peça ${i + 1}`}>
+              {sceneTiles[t]}
+            </button>
+          ))}
+        </div>
+      </div>
+      {solved
+        ? <p className="kid-win">🎉 Parabéns! Você montou o quebra-cabeça! Escolha outra cena para continuar.</p>
+        : <p className="quiz-hint">Toque em uma peça e depois em outra para trocar.</p>}
+      <Button variant="outline" size="sm" onClick={() => restart()}><RotateCcw />Embaralhar de novo</Button>
+    </div>
+  );
+}
+
+// ---------------- Colorir ----------------
+
+function BibleColoring() {
+  const [sheetId, setSheetId] = useState(COLORING_SHEETS[0]!.id);
+  const [mode, setMode] = useState<'livre' | 'numeros'>('livre');
+  const [color, setColor] = useState(FREE_COLORS[0]!);
+  const [fills, setFills] = useState<Record<string, string>>({});
+  const [history, setHistory] = useState<Record<string, string>[]>([]);
+  const sheet: ColoringSheet = COLORING_SHEETS.find(s => s.id === sheetId) ?? COLORING_SHEETS[0]!;
+
+  const paint = (regionId: string, number: number) => {
+    if (mode === 'numeros') {
+      const expected = PAINT_BY_NUMBER.find(p => p.n === number);
+      if (!expected || color !== expected.color) return;
+      setHistory(h => [...h, fills]);
+      setFills(f => ({ ...f, [regionId]: expected.color }));
+    } else {
+      setHistory(h => [...h, fills]);
+      setFills(f => ({ ...f, [regionId]: color }));
+    }
+  };
+
+  const undo = () => {
+    setHistory(h => {
+      const prev = h[h.length - 1];
+      if (prev) setFills(prev);
+      return h.slice(0, -1);
+    });
+  };
+
+  const clear = () => { setHistory(h => [...h, fills]); setFills({}); };
+  const pickSheet = (id: string) => { setSheetId(id); setFills({}); setHistory([]); };
+
+  const done = mode === 'numeros' && sheet.regions.every(r => fills[r.id] === PAINT_BY_NUMBER.find(p => p.n === r.number)?.color);
+  const palette = mode === 'livre' ? FREE_COLORS : PAINT_BY_NUMBER.map(p => p.color);
+
+  return (
+    <div className="kid-card">
+      <h3><Palette />Colorir — {sheet.title}</h3>
+      <p className="quiz-hint">Escolha uma cor e toque nas partes do desenho para pintar. No modo por números, cada parte tem um número e uma cor da legenda.</p>
+      <div className="scene-picker" role="group" aria-label="Escolha o desenho">
+        {COLORING_SHEETS.map(s => (
+          <button key={s.id} className="scene-chip" data-active={sheetId === s.id} onClick={() => pickSheet(s.id)}>{s.title}</button>
+        ))}
+      </div>
+      <div className="puzzle-levels">
+        <Button variant={mode === 'livre' ? 'ink' : 'outline'} size="sm" onClick={() => setMode('livre')}>Pintura livre</Button>
+        <Button variant={mode === 'numeros' ? 'ink' : 'outline'} size="sm" onClick={() => { setMode('numeros'); setColor(PAINT_BY_NUMBER[0]!.color); }}>Pintura por números</Button>
+      </div>
+      <div className="color-palette" role="group" aria-label="Cores">
+        {palette.map(c => (
+          <button key={c} className="color-dot" data-active={color === c} style={{ background: c }} onClick={() => setColor(c)} aria-label={`Cor ${c}`} />
+        ))}
+      </div>
+      {mode === 'numeros' && (
+        <div className="paint-legend">
+          {PAINT_BY_NUMBER.map(p => <span key={p.n}><i style={{ background: p.color }} />{p.n} = {p.name}</span>)}
+        </div>
+      )}
+      <svg viewBox="0 0 400 260" className="coloring-sheet" role="img" aria-label={`Desenho para colorir: ${sheet.title}`}>
+        {sheet.regions.map(r => (
+          <g key={r.id} onClick={() => paint(r.id, r.number)} style={{ cursor: 'pointer' }}>
+            {r.shape.kind === 'rect' && <rect x={r.shape.x} y={r.shape.y} width={r.shape.w} height={r.shape.h} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
+            {r.shape.kind === 'circle' && <circle cx={r.shape.cx} cy={r.shape.cy} r={r.shape.r} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
+            {r.shape.kind === 'ellipse' && <ellipse cx={r.shape.cx} cy={r.shape.cy} rx={r.shape.rx} ry={r.shape.ry} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
+            {r.shape.kind === 'path' && <path d={r.shape.d} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
+            <title>{r.label}</title>
+          </g>
+        ))}
+        {mode === 'numeros' && sheet.regions.map(r => (
+          <text key={r.id} x={r.labelX} y={r.labelY} textAnchor="middle" fontSize="20" fontWeight="bold" fill="#1a1a1a" stroke="#fdfaf3" strokeWidth="3" paintOrder="stroke" pointerEvents="none">
+            {fills[r.id] ? '' : r.number}
+          </text>
+        ))}
+      </svg>
+      {done && <p className="kid-win">🎉 Ficou lindo! Você completou a pintura por números!</p>}
+      <div className="puzzle-levels">
+        <Button variant="outline" size="sm" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
+        <Button variant="outline" size="sm" onClick={clear}><RotateCcw />Limpar desenho</Button>
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Jogo dos sete erros ----------------
+
+function SevenErrors() {
+  const [setId, setSetId] = useState(DIFFERENCE_SETS[0]!.id);
+  const [found, setFound] = useState<string[]>([]);
+  const set = DIFFERENCE_SETS.find(s => s.id === setId) ?? DIFFERENCE_SETS[0]!;
+  const diffs = differencesOf(set);
+  const complete = found.length === diffs.length;
+  const mark = (id: string) => { if (!found.includes(id)) setFound(f => [...f, id]); };
+
+  const scene = (variant: 'a' | 'b') => (
+    <div className="errors-scene" style={{ background: set.background }} role="img" aria-label={variant === 'a' ? 'Cena original' : 'Cena com diferenças — toque onde encontrar uma diferença'}>
+      <div className="errors-ground" style={{ background: set.ground }} />
+      {set.elements.filter(e => variant === 'a' || !e.diff).map(e => (
+        <span key={e.id} className="errors-emoji" style={{ left: `${e.x}%`, top: `${e.y}%`, fontSize: e.size }}>{e.emoji}</span>
+      ))}
+      {variant === 'b' && diffs.map(d => {
+        const isFound = found.includes(d.id);
+        return (
+          <button key={d.id} className="errors-spot" data-found={isFound}
+            style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.size + 18, height: d.size + 18 }}
+            onClick={() => mark(d.id)} aria-label={`Diferença: ${d.id}${isFound ? ' (encontrada)' : ''}`} />
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <div className="kid-card">
+      <h3><Search />Jogo dos sete erros — {set.title}</h3>
+      <p className="quiz-hint">Compare as duas cenas e toque, na imagem da direita, nos lugares onde algo sumiu ou mudou.</p>
+      <div className="scene-picker" role="group" aria-label="Escolha o cenário">
+        {DIFFERENCE_SETS.map(s => (
+          <button key={s.id} className="scene-chip" data-active={setId === s.id} onClick={() => { setSetId(s.id); setFound([]); }}>{s.title}</button>
+        ))}
+      </div>
+      <p className="errors-progress" aria-live="polite">{differencesProgress(set, found)}</p>
+      <div className="errors-pair">{scene('a')}{scene('b')}</div>
+      {complete && <p className="kid-win">🎉 Incrível! Você encontrou todas as diferenças! Escolha outro cenário para continuar.</p>}
+      <Button variant="outline" size="sm" onClick={() => setFound([])}><RotateCcw />Começar de novo</Button>
+    </div>
+  );
+}
+
+// ---------------- Labirinto ----------------
+
+function BibleMaze() {
+  const [mazeId, setMazeId] = useState(MAZES[0]!.id);
+  const maze = MAZES.find(m => m.id === mazeId) ?? MAZES[0]!;
+  const [state, setState] = useState<MazeState>(() => mazeStart(MAZES[0]!.grid));
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { ref.current?.focus(); }, [mazeId]);
+
+  const pick = (id: string) => {
+    const m = MAZES.find(x => x.id === id) ?? MAZES[0]!;
+    setMazeId(id);
+    setState(mazeStart(m.grid));
+  };
+
+  const move = (dr: number, dc: number) => setState(s => mazeMove(s, maze.grid, dr, dc));
+  const onKey = (e: React.KeyboardEvent) => {
+    const map: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+    const d = map[e.key];
+    if (d) { e.preventDefault(); move(d[0], d[1]); }
+  };
+
+  return (
+    <div className="kid-card">
+      <h3><Flag />Labirinto bíblico — {maze.title}</h3>
+      <p className="quiz-hint">{maze.hint} Use as setas do teclado ou os botões grandes abaixo.</p>
+      <div className="scene-picker" role="group" aria-label="Escolha o labirinto">
+        {MAZES.map(m => (
+          <button key={m.id} className="scene-chip" data-active={mazeId === m.id} onClick={() => pick(m.id)}>{m.hero} {m.title}</button>
+        ))}
+      </div>
+      <div className="maze" role="application" aria-label={`Labirinto: ${maze.title}`} tabIndex={0} onKeyDown={onKey} ref={ref}>
+        {maze.grid.map((row, r) => row.split('').map((cell, c) => {
+          const here = state.row === r && state.col === c;
+          return (
+            <div key={`${r}-${c}`} className="maze-cell" data-wall={cell === '#'} data-exit={cell === 'E'}>
+              {here
+                ? <span className="maze-hero" data-facing={state.facing}>{maze.hero}</span>
+                : cell === 'E' ? maze.goal : cell === 'S' ? <span className="maze-start" aria-hidden="true">•</span> : ''}
+            </div>
+          );
+        }))}
+      </div>
+      <div className="maze-controls" aria-label="Controles de direção">
+        <span />
+        <Button variant="outline" size="icon" onClick={() => move(-1, 0)} aria-label="Para cima">⬆️</Button>
+        <span />
+        <Button variant="outline" size="icon" onClick={() => move(0, -1)} aria-label="Para a esquerda">⬅️</Button>
+        <Button variant="outline" size="icon" onClick={() => move(1, 0)} aria-label="Para baixo">⬇️</Button>
+        <Button variant="outline" size="icon" onClick={() => move(0, 1)} aria-label="Para a direita">➡️</Button>
+      </div>
+      {state.won && <p className="kid-win">🎉 Muito bem! Você chegou ao destino!</p>}
+      <Button variant="outline" size="sm" onClick={() => setState(mazeStart(maze.grid))}><RotateCcw />Reiniciar labirinto</Button>
+    </div>
+  );
+}
+
+// ---------------- Jogo da memória ----------------
+
+function MemoryGame() {
+  const [pairs, setPairs] = useState(6);
+  const [cards, setCards] = useState(() => dealMemory(6, Date.now() % 100000));
+  const [flipped, setFlipped] = useState<number[]>([]);
+  const [matched, setMatched] = useState<string[]>([]);
+  const [attempts, setAttempts] = useState(0);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  const won = matched.length === pairs && pairs > 0;
+
+  useEffect(() => {
+    if (won && startedAt) setElapsed(Math.round((Date.now() - startedAt) / 1000));
+  }, [won, startedAt]);
+
+  const restart = (newPairs = pairs) => {
+    setPairs(newPairs);
+    setCards(dealMemory(newPairs, Date.now() % 100000));
+    setFlipped([]); setMatched([]); setAttempts(0); setStartedAt(null); setElapsed(0);
+  };
+
+  const flip = (key: number) => {
+    const card = cards.find(c => c.key === key);
+    if (!card || flipped.includes(key) || matched.includes(card.symbolId) || flipped.length === 2) return;
+    if (startedAt === null) setStartedAt(Date.now());
+    const next = [...flipped, key];
+    setFlipped(next);
+    if (next.length === 2) {
+      setAttempts(a => a + 1);
+      const [a, b] = next.map(k => cards.find(c => c.key === k)!);
+      if (a.symbolId === b.symbolId) {
+        setMatched(m => [...m, a.symbolId]);
+        setFlipped([]);
+      } else {
+        setTimeout(() => setFlipped([]), 900);
+      }
+    }
+  };
+
+  return (
+    <div className="kid-card">
+      <h3><Brain />Jogo da memória — símbolos da fé</h3>
+      <p className="quiz-hint">Encontre os pares iguais. Toque em duas cartas para virá-las.</p>
+      <div className="puzzle-levels">
+        {[6, 8, 12].map(n => (
+          <Button key={n} variant={pairs === n ? 'ink' : 'outline'} size="sm" onClick={() => restart(n)}>{n} pares</Button>
+        ))}
+      </div>
+      <p className="errors-progress" aria-live="polite">Tentativas: {attempts} · Pares encontrados: {matched.length} de {pairs}</p>
+      <div className="memory-grid" data-pairs={pairs}>
+        {cards.map(c => {
+          const isUp = flipped.includes(c.key) || matched.includes(c.symbolId);
+          return (
+            <button key={c.key} className="memory-card" data-up={isUp} data-matched={matched.includes(c.symbolId)}
+              onClick={() => flip(c.key)} aria-label={isUp ? `Carta ${c.name}` : 'Carta virada para baixo'}>
+              <span className="memory-face memory-back" aria-hidden="true">✦</span>
+              <span className="memory-face memory-front" aria-hidden="true">{c.emoji}</span>
+            </button>
+          );
+        })}
+      </div>
+      {won && <p className="kid-win">🎉 Parabéns! Você encontrou todos os pares em {attempts} tentativas e {elapsed} segundos!</p>}
+      <Button variant="outline" size="sm" onClick={() => restart()}><RotateCcw />Embaralhar e recomeçar</Button>
+    </div>
+  );
+}
+
+// ---------------- Arca de Noé ----------------
+
+function NoahArk() {
+  const [pairs, setPairs] = useState(3);
+  const [cards, setCards] = useState(() => dealNoah(3, Date.now() % 100000));
+  const [selected, setSelected] = useState<number | null>(null);
+  const [boarded, setBoarded] = useState<string[]>([]);
+  const [message, setMessage] = useState('');
+  const [wrong, setWrong] = useState<number[]>([]);
+  const won = boarded.length === pairs && pairs > 0;
+
+  const restart = (newPairs = pairs) => {
+    setPairs(newPairs);
+    setCards(dealNoah(newPairs, Date.now() % 100000));
+    setSelected(null); setBoarded([]); setMessage(''); setWrong([]);
+  };
+
+  const tap = (key: number) => {
+    const card = cards.find(c => c.key === key);
+    if (!card || boarded.includes(card.animalId) || wrong.length > 0) return;
+    if (selected === null) { setSelected(key); return; }
+    if (selected === key) { setSelected(null); return; }
+    const first = cards.find(c => c.key === selected)!;
+    if (first.animalId === card.animalId) {
+      setBoarded(b => [...b, card.animalId]);
+      setMessage(`🎉 O par de ${card.name.toLowerCase()}s entrou na arca!`);
+      setSelected(null);
+    } else {
+      setWrong([selected, key]);
+      setSelected(null);
+      setTimeout(() => setWrong([]), 700);
+    }
+  };
+
+  return (
+    <div className="kid-card">
+      <h3><Ship />A arca de Noé — conduza os pares</h3>
+      <p className="quiz-hint">Os animais entraram na arca de dois em dois. Toque em dois animais iguais para conduzi-los até a arca.</p>
+      <div className="puzzle-levels">
+        {[{ n: 3, label: 'Fácil (3 pares)' }, { n: 4, label: 'Comum (4 pares)' }, { n: 6, label: 'Desafio (6 pares)' }].map(l => (
+          <Button key={l.n} variant={pairs === l.n ? 'ink' : 'outline'} size="sm" onClick={() => restart(l.n)}>{l.label}</Button>
+        ))}
+      </div>
+      <div className="ark-area" aria-label={`Arca com ${boarded.length} de ${pairs} pares`}>
+        <span className="ark-icon" aria-hidden="true">🚢</span>
+        <div className="ark-animals">
+          {boarded.map(id => {
+            const a = cards.find(c => c.animalId === id)!;
+            return <span key={id} className="ark-pair">{a.emoji}{a.emoji}</span>;
+          })}
+          {boarded.length === 0 && <span className="ark-empty">A arca está esperando os pares…</span>}
+        </div>
+      </div>
+      <div className="noah-grid" data-pairs={pairs}>
+        {cards.map(c => {
+          const isBoarded = boarded.includes(c.animalId);
+          return (
+            <button key={c.key} className="noah-card" data-selected={selected === c.key} data-boarded={isBoarded} data-wrong={wrong.includes(c.key)}
+              onClick={() => tap(c.key)} disabled={isBoarded} aria-label={`Animal: ${c.name}`}>
+              {c.emoji}
+            </button>
+          );
+        })}
+      </div>
+      {message && !won && <p className="kid-win" aria-live="polite">{message}</p>}
+      {won && <p className="kid-win">🎉 Aleluia! Todos os pares entraram na arca, como Deus mandou (Gênesis 7)!</p>}
+      <Button variant="outline" size="sm" onClick={() => restart()}><RotateCcw />Nova rodada</Button>
+    </div>
+  );
+}
+
+// ---------------- Armadura de Deus ----------------
+
+function ArmorOfGod() {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [placed, setPlaced] = useState<Record<string, string>>({}); // zoneId -> pieceId
+  const [lastPlaced, setLastPlaced] = useState<string | null>(null);
+  const [hint, setHint] = useState('');
+  const complete = Object.keys(placed).length === ARMOR_PIECES.length;
+
+  const tapPiece = (id: string) => {
+    if (Object.values(placed).includes(id)) return;
+    setSelected(s => (s === id ? null : id));
+    setHint('');
+  };
+
+  const tapZone = (zoneId: string) => {
+    if (!selected) { setHint('Primeiro toque em uma peça da armadura.'); return; }
+    const piece = ARMOR_PIECES.find(p => p.id === selected)!;
+    if (piece.zone === zoneId) {
+      setPlaced(p => ({ ...p, [zoneId]: selected }));
+      setLastPlaced(selected);
+      setSelected(null);
+      setHint('');
+    } else {
+      setHint(`Hmm… a peça "${piece.name}" vai em outra parte do corpo. Tente de novo!`);
+    }
+  };
+
+  const restart = () => { setPlaced({}); setSelected(null); setLastPlaced(null); setHint(''); };
+  const lastPiece = ARMOR_PIECES.find(p => p.id === lastPlaced);
+
+  return (
+    <div className="kid-card">
+      <h3><Shield />A armadura de Deus</h3>
+      <p className="quiz-hint">Vista o menino com a armadura completa de Deus (Efésios 6:10–18). Toque em uma peça e depois no lugar certo do corpo.</p>
+      <div className="armor-layout">
+        <div className="armor-figure" role="img" aria-label="Menino vestido, pronto para receber as peças da armadura">
+          <svg viewBox="0 0 200 260" aria-hidden="true">
+            {/* cabeça */}
+            <circle cx="100" cy="32" r="20" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 82 26 Q 100 6 118 26 Q 100 16 82 26 Z" fill="#4a3520" />
+            <circle cx="93" cy="32" r="2" fill="#1a1a1a" /><circle cx="107" cy="32" r="2" fill="#1a1a1a" />
+            <path d="M 94 40 Q 100 44 106 40" stroke="#1a1a1a" strokeWidth="1.5" fill="none" />
+            {/* túnica (roupa-base opaca) */}
+            <path d="M 78 56 L 122 56 L 132 130 L 68 130 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
+            {/* braços */}
+            <path d="M 78 58 L 56 96 L 64 102 L 84 70 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 122 58 L 144 96 L 136 102 L 116 70 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
+            <circle cx="60" cy="100" r="7" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            <circle cx="140" cy="100" r="7" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            {/* pernas e pés */}
+            <path d="M 80 130 L 80 200 L 94 200 L 96 130 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 104 130 L 106 200 L 120 200 L 120 130 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
+            <ellipse cx="85" cy="208" rx="12" ry="6" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
+            <ellipse cx="115" cy="208" rx="12" ry="6" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
+          </svg>
+          {ARMOR_ZONES.map(z => {
+            const pieceId = placed[z.id];
+            const piece = ARMOR_PIECES.find(p => p.id === pieceId);
+            return (
+              <button key={z.id} className="armor-zone" data-filled={!!piece} data-target={selected !== null && !piece}
+                style={{ left: `${z.x}%`, top: `${z.y}%` }} onClick={() => tapZone(z.id)}
+                aria-label={piece ? `${z.label}: ${piece.name} colocada` : `${z.label}: toque para colocar a peça selecionada`}>
+                {piece ? piece.emoji : <span className="armor-zone-plus">+</span>}
+              </button>
+            );
+          })}
+        </div>
+        <div className="armor-side">
+          <div className="armor-pieces" role="group" aria-label="Peças da armadura">
+            {ARMOR_PIECES.map(p => {
+              const isPlaced = Object.values(placed).includes(p.id);
+              return (
+                <button key={p.id} className="armor-piece" data-selected={selected === p.id} data-placed={isPlaced}
+                  onClick={() => tapPiece(p.id)} disabled={isPlaced} aria-label={`Peça: ${p.name}`}>
+                  <span aria-hidden="true">{p.emoji}</span>{p.name}
+                </button>
+              );
+            })}
+          </div>
+          {lastPiece && (
+            <div className="armor-explain" aria-live="polite">
+              <strong>{lastPiece.emoji} {lastPiece.name}</strong>
+              <p>{lastPiece.explanation}</p>
+              <span className="armor-ref">{lastPiece.reference}</span>
+            </div>
+          )}
+          {hint && <p className="quiz-hint" aria-live="polite">{hint}</p>}
+        </div>
+      </div>
+      {complete && <p className="kid-win">🎉 Você vestiu toda a armadura de Deus! "Fortalecei-vos no Senhor e na força do seu poder." (Efésios 6:10)</p>}
+      <Button variant="outline" size="sm" onClick={restart}><RotateCcw />Recomeçar</Button>
+    </div>
+  );
+}
+
+// ---------------- Paciência bíblica ----------------
+
+interface SolSelection { from: PileRef; count: number; }
+
+function BibleSolitaire() {
+  const [state, setState] = useState<SolitaireState>(() => dealGame(Date.now() % 100000));
+  const [history, setHistory] = useState<SolitaireState[]>([]);
+  const [selected, setSelected] = useState<SolSelection | null>(null);
+  const [challenge, setChallenge] = useState(false);
+  const [moves, setMoves] = useState(0);
+  const won = isWin(state);
+
+  const apply = (next: SolitaireState | null) => {
+    if (!next) { setSelected(null); return; }
+    setHistory(h => [...h, state]);
+    setState(next);
+    setMoves(m => m + 1);
+    setSelected(null);
+  };
+
+  const restart = (hard = challenge) => {
+    setChallenge(hard);
+    setState(dealGame(Date.now() % 100000));
+    setHistory([]); setSelected(null); setMoves(0);
+  };
+
+  const undo = () => {
+    setHistory(h => {
+      const prev = h[h.length - 1];
+      if (prev) { setState(prev); setSelected(null); }
+      return h.slice(0, -1);
+    });
+  };
+
+  const clickPile = (ref: PileRef) => {
+    if (selected) {
+      apply(moveCards(state, selected.from, ref, selected.count));
+      return;
+    }
+    // Selecionar origem
+    if (ref.type === 'waste' && state.waste.length > 0) setSelected({ from: ref, count: 1 });
+    else if (ref.type === 'foundation' && state.foundations[ref.index]!.length > 0) setSelected({ from: ref, count: 1 });
+  };
+
+  const clickTableauCard = (col: number, cardIndex: number) => {
+    const pile = state.tableau[col]!;
+    const card = pile[cardIndex]!;
+    if (selected) {
+      apply(moveCards(state, selected.from, { type: 'tableau', index: col }, selected.count));
+      return;
+    }
+    if (!card.faceUp) return;
+    setSelected({ from: { type: 'tableau', index: col }, count: pile.length - cardIndex });
+  };
+
+  const clickTableauEmpty = (col: number) => {
+    if (selected) apply(moveCards(state, selected.from, { type: 'tableau', index: col }, selected.count));
+  };
+
+  const renderCard = (card: Card, opts: { onClick?: () => void; selected?: boolean; small?: boolean } = {}) => (
+    <button key={`${card.suit}-${card.rank}`} className="sol-card" data-color={suitColor(card.suit)} data-selected={opts.selected ?? false}
+      onClick={opts.onClick} aria-label={`${rankLabel(card.rank)} de ${SUIT_NAMES[card.suit]}`}>
+      <span className="sol-rank">{rankLabel(card.rank)}</span>
+      <span className="sol-suit">{SUIT_SYMBOLS[card.suit]}</span>
+    </button>
+  );
+
+  const isSelected = (ref: PileRef, count: number) =>
+    selected !== null && selected.from.type === ref.type &&
+    (ref.type === 'waste' || (selected.from as { index?: number }).index === (ref as { index?: number }).index) &&
+    selected.count === count;
+
+  return (
+    <div className="kid-card kid-card-wide">
+      <h3><Layers />Paciência bíblica</h3>
+      <p className="quiz-hint">Ordene as cartas nas quatro fundações, do Ás ao Rei, com o mesmo símbolo. Nas colunas, coloque em ordem decrescente alternando os símbolos claros e escuros. Toque em uma carta e depois no destino.</p>
+      <div className="puzzle-levels">
+        <Button variant={!challenge ? 'ink' : 'outline'} size="sm" onClick={() => restart(false)}>Versão simples</Button>
+        <Button variant={challenge ? 'ink' : 'outline'} size="sm" onClick={() => restart(true)}>Desafio</Button>
+        <Button variant="outline" size="sm" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
+        <Button variant="outline" size="sm" onClick={() => restart()}><RotateCcw />Reiniciar</Button>
+        <Button variant="outline" size="sm" onClick={() => apply(autoFoundation(state))}><Sparkles />Enviar à fundação</Button>
+      </div>
+      <p className="errors-progress" aria-live="polite">Movimentos: {moves}{challenge ? ' · Modo desafio: sem reciclar o monte' : ''}</p>
+      <div className="sol-table">
+        <div className="sol-top">
+          <button className="sol-card sol-stock" onClick={() => {
+            if (challenge && state.stock.length === 0) return; // desafio: sem reciclagem
+            apply(drawFromStock(state));
+          }} aria-label={state.stock.length > 0 ? `Virar carta do monte (${state.stock.length} restantes)` : 'Monte vazio'}>
+            {state.stock.length > 0 ? <span className="sol-back" aria-hidden="true">✦</span> : <span className="sol-empty" aria-hidden="true">↺</span>}
+          </button>
+          <div className="sol-waste">
+            {state.waste.length > 0
+              ? renderCard(state.waste[state.waste.length - 1]!, { onClick: () => clickPile({ type: 'waste' }), selected: isSelected({ type: 'waste' }, 1) })
+              : <div className="sol-slot" aria-label="Descarte vazio" />}
+          </div>
+          <div className="sol-foundations">
+            {state.foundations.map((f, i) => (
+              <div key={i} className="sol-foundation">
+                {f.length > 0
+                  ? renderCard(f[f.length - 1]!, { onClick: () => clickPile({ type: 'foundation', index: i }), selected: isSelected({ type: 'foundation', index: i }, 1) })
+                  : <button className="sol-slot" onClick={() => clickPile({ type: 'foundation', index: i })} aria-label={`Fundação ${i + 1} vazia`}>A</button>}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="sol-tableau">
+          {state.tableau.map((pile, col) => (
+            <div key={col} className="sol-column">
+              {pile.length === 0 && <button className="sol-slot" onClick={() => clickTableauEmpty(col)} aria-label={`Coluna ${col + 1} vazia`} />}
+              {pile.map((card, ci) => (
+                <div key={`${card.suit}-${card.rank}`} className="sol-stacked">
+                  {card.faceUp
+                    ? renderCard(card, { onClick: () => clickTableauCard(col, ci), selected: selected?.from.type === 'tableau' && (selected.from as { index: number }).index === col && ci >= pile.length - selected.count })
+                    : <div className="sol-card sol-facedown" aria-label="Carta virada"><span className="sol-back" aria-hidden="true">✦</span></div>}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      {won && <p className="kid-win">🎉 Parabéns! Você completou a paciência em {moves} movimentos!</p>}
+    </div>
+  );
+}
