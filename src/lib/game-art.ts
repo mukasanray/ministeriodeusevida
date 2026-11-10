@@ -24,6 +24,7 @@ import artEspada from "@/assets/art-espada.png";
 import artEstrela from "@/assets/art-estrela.png";
 import artFlor from "@/assets/art-flor.png";
 import artGirafa from "@/assets/art-girafa.png";
+import artGolias from "@/assets/art-golias.png";
 import artLeao from "@/assets/art-leao.png";
 import artPao from "@/assets/art-pao.png";
 import artPato from "@/assets/art-pato.png";
@@ -64,6 +65,7 @@ export type GameArtId =
   | "estrela"
   | "flor"
   | "girafa"
+  | "golias"
   | "leao"
   | "pao"
   | "pato"
@@ -97,6 +99,7 @@ export const GAME_ART: Record<GameArtId, string> = {
   estrela: artEstrela,
   flor: artFlor,
   girafa: artGirafa,
+  golias: artGolias,
   leao: artLeao,
   pao: artPao,
   pato: artPato,

@@ -150,9 +150,9 @@ export const MAZES: MazeDef[] = [
     hero: '🧒',
     goal: '🛡️',
     heroArt: 'cajado',
-    goalArt: 'escudo',
+    goalArt: 'golias',
     bgImage: 'davi',
-    hint: 'Davi confiou em Deus. Guie o menino 🧒 até o gigante 🛡️ com coragem.',
+    hint: 'Davi confiou em Deus. Guie o cajado de Davi 🧒 até o gigante Golias 🛡️ com coragem.',
     grid: [
       '#########',
       '#S..#...#',
@@ -415,11 +415,43 @@ export const PUZZLE_SCENES: PuzzleScene[] = [
     tiles9: ['⭐', '✨', '🌙', '🐑', '👶', '🐫', '🕯️', '😇', '🔔'],
     tiles16: ['⭐', '✨', '🌙', '✨', '🐑', '👶', '🐫', '🐑', '🕯️', '😇', '🔔', '🕯️', '✨', '🌟', '✨', '🌙'],
   },
+  {
+    id: 'mar',
+    title: 'Moisés abre o mar Vermelho',
+    tiles9: ['🌊', '🙏', '🌊', '🐟', '🚶', '🐟', '🌊', '✨', '🌊'],
+    tiles16: ['🌊', '🙏', '🌊', '🐟', '🚶', '🚶‍♀️', '🐟', '🌊', '🌊', '✨', '🌊', '🐠', '🚶', '🐟', '🌊', '✨'],
+  },
+  {
+    id: 'paes',
+    title: 'Os cinco pães e dois peixinhos',
+    tiles9: ['🍞', '🐟', '🧺', '👦', '🙏', '🍞', '🐟', '🍞', '🧺'],
+    tiles16: ['🍞', '🐟', '🧺', '👦', '🙏', '🍞', '🐟', '🍞', '🧺', '👨‍👩‍👧', '🍞', '🐟', '🍞', '🧺', '🙏', '✨'],
+  },
+];
+
+// Níveis de dificuldade do quebra-cabeça (grade retangular linhas × colunas).
+export interface PuzzleLevel {
+  pieces: number;
+  rows: number;
+  cols: number;
+  label: string;
+}
+
+export const PUZZLE_LEVELS: PuzzleLevel[] = [
+  { pieces: 6, rows: 2, cols: 3, label: '6 peças' },
+  { pieces: 12, rows: 3, cols: 4, label: '12 peças' },
+  { pieces: 20, rows: 4, cols: 5, label: '20 peças' },
+  { pieces: 26, rows: 2, cols: 13, label: '26 peças' },
 ];
 
 // Embaralhamento determinístico para testes.
 export function shufflePuzzle(size: number, seed: number): number[] {
-  const tiles = Array.from({ length: size * size }, (_, i) => i);
+  return shufflePuzzleGrid(size * size, seed);
+}
+
+// Embaralha um total qualquer de peças (grades retangulares).
+export function shufflePuzzleGrid(total: number, seed: number): number[] {
+  const tiles = Array.from({ length: total }, (_, i) => i);
   let s = Math.abs(Math.floor(seed)) || 1;
   for (let i = tiles.length - 1; i > 0; i--) {
     s = (s * 9301 + 49297) % 233280;
@@ -448,8 +480,10 @@ export const PAINT_BY_NUMBER: { n: number; color: string; name: string }[] = [
 ];
 
 export const FREE_COLORS: string[] = [
-  '#f4c542', '#d9a417', '#7ec3f0', '#2b6cb0', '#7bc47f', '#3d8b4f',
-  '#e8865a', '#d96a8b', '#9b7bd9', '#8a6d4b', '#ffffff', '#1a1a1a',
+  '#f4c542', '#d9a417', '#f7e08a', '#7ec3f0', '#2b6cb0', '#1a3d6e',
+  '#7bc47f', '#3d8b4f', '#1f5c33', '#e8865a', '#c2543a', '#f2b8a0',
+  '#d96a8b', '#9b7bd9', '#6b4fa8', '#8a6d4b', '#5c4326', '#d9c9a3',
+  '#f2c9a0', '#e8e8e8', '#8c8c8c', '#ffffff', '#1a1a1a',
 ];
 
 export type ColoringShape =
@@ -574,6 +608,32 @@ export const COLORING_SHEETS: ColoringSheet[] = [
     ],
   },
   {
+    id: 'davi', title: 'Davi, o pequeno pastor',
+    regions: [
+      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 150 }, labelX: 40, labelY: 30 },
+      { id: 'sol', label: 'Sol', number: 1, shape: { kind: 'circle', cx: 340, cy: 42, r: 26 }, labelX: 340, labelY: 47 },
+      { id: 'campo', label: 'Campo', number: 4, shape: { kind: 'rect', x: 0, y: 150, w: 400, h: 110 }, labelX: 360, labelY: 240 },
+      { id: 'tunica', label: 'Túnica de Davi', number: 5, shape: { kind: 'path', d: 'M 175 95 L 225 95 L 238 185 L 162 185 Z' }, labelX: 200, labelY: 145 },
+      { id: 'cabeca', label: 'Rosto de Davi', number: 6, shape: { kind: 'circle', cx: 200, cy: 72, r: 24 }, labelX: 200, labelY: 77 },
+      { id: 'cajado', label: 'Cajado', number: 6, shape: { kind: 'path', d: 'M 246 60 Q 262 48 262 66 L 256 72 L 252 190 L 244 190 L 248 72 Q 240 68 246 60 Z' }, labelX: 252, labelY: 130 },
+      { id: 'ovelha', label: 'Ovelhinha', number: 6, shape: { kind: 'ellipse', cx: 90, cy: 210, rx: 38, ry: 24 }, labelX: 90, labelY: 215 },
+      { id: 'ovelha-cabeca', label: 'Cabeça da ovelha', number: 3, shape: { kind: 'circle', cx: 128, cy: 200, r: 14 }, labelX: 128, labelY: 205 },
+    ],
+  },
+  {
+    id: 'moises-mar', title: 'Moisés abre o mar',
+    regions: [
+      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 120 }, labelX: 40, labelY: 30 },
+      { id: 'mar-esq', label: 'Mar (lado esquerdo)', number: 3, shape: { kind: 'path', d: 'M 0 120 L 150 120 Q 130 190 150 260 L 0 260 Z' }, labelX: 60, labelY: 190 },
+      { id: 'mar-dir', label: 'Mar (lado direito)', number: 3, shape: { kind: 'path', d: 'M 250 120 L 400 120 L 400 260 L 250 260 Q 270 190 250 120 Z' }, labelX: 340, labelY: 190 },
+      { id: 'caminho', label: 'Caminho seco', number: 6, shape: { kind: 'path', d: 'M 150 120 Q 130 190 150 260 L 250 260 Q 270 190 250 120 Z' }, labelX: 200, labelY: 230 },
+      { id: 'tunica', label: 'Túnica de Moisés', number: 5, shape: { kind: 'path', d: 'M 182 90 L 218 90 L 230 165 L 170 165 Z' }, labelX: 200, labelY: 130 },
+      { id: 'cabeca', label: 'Rosto de Moisés', number: 6, shape: { kind: 'circle', cx: 200, cy: 70, r: 20 }, labelX: 200, labelY: 75 },
+      { id: 'vara', label: 'Vara de Moisés', number: 1, shape: { kind: 'path', d: 'M 226 40 L 234 40 L 228 120 L 220 120 Z' }, labelX: 227, labelY: 80 },
+      { id: 'peixe', label: 'Peixinho', number: 4, shape: { kind: 'path', d: 'M 60 150 Q 82 134 104 150 Q 82 166 60 150 Z M 104 150 L 118 141 L 118 159 Z' }, labelX: 84, labelY: 155 },
+    ],
+  },
+  {
     id: 'jonas-mar', title: 'Jonas e o grande peixe',
     regions: [
       { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 110 }, labelX: 40, labelY: 30 },
@@ -638,7 +698,22 @@ export const NOAH_ANIMALS: { id: string; emoji: string; art?: string; name: stri
   { id: 'cavalo', emoji: '🐴', art: 'cavalo', name: 'Cavalo' },
   { id: 'porco', emoji: '🐷', name: 'Porquinho' },
   { id: 'coelho', emoji: '🐰', name: 'Coelho' },
+  { id: 'ovelha', emoji: '🐑', art: 'cordeiro', name: 'Ovelha' },
+  { id: 'pomba', emoji: '🕊️', art: 'pomba', name: 'Pomba' },
+  { id: 'peixe', emoji: '🐟', art: 'peixinho', name: 'Peixinho' },
+  { id: 'vaca', emoji: '🐮', name: 'Vaquinha' },
+  { id: 'galinha', emoji: '🐔', name: 'Galinha' },
+  { id: 'sapo', emoji: '🐸', name: 'Sapo' },
+  { id: 'borboleta', emoji: '🦋', name: 'Borboleta' },
+  { id: 'abelha', emoji: '🐝', name: 'Abelha' },
+  { id: 'carneiro', emoji: '🐏', name: 'Carneiro' },
+  { id: 'zebra', emoji: '🦓', name: 'Zebra' },
+  { id: 'macaco', emoji: '🐒', name: 'Macaco' },
+  { id: 'gato', emoji: '🐱', name: 'Gatinho' },
 ];
+
+// Opções de dificuldade da Arca de Noé (quantidade de pares).
+export const NOAH_PAIR_OPTIONS = [8, 10, 12, 14, 16, 18, 20];
 
 export interface NoahCard {
   key: number;

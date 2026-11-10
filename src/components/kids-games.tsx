@@ -7,9 +7,9 @@ import { Button } from './ui/button';
 import {
   MAZES, mazeStart, mazeMove, type MazeState,
   DIFFERENCE_SETS, differencesOf, differencesProgress,
-  PUZZLE_SCENES, shufflePuzzle, puzzleSolved,
+  PUZZLE_SCENES, PUZZLE_LEVELS, shufflePuzzleGrid, puzzleSolved,
   COLORING_SHEETS, PAINT_BY_NUMBER, FREE_COLORS, type ColoringSheet,
-  dealMemory, dealNoah,
+  dealMemory, dealNoah, NOAH_PAIR_OPTIONS,
   ARMOR_PIECES, ARMOR_ZONES,
 } from '@/lib/bible-fun';
 import {
@@ -24,11 +24,15 @@ import { JigsawPuzzle } from './jigsaw-puzzle';
 import sceneJonas from '@/assets/scene-jonas.jpg';
 import sceneArca from '@/assets/scene-arca.jpg';
 import sceneNatal from '@/assets/scene-natal.jpg';
+import sceneMar from '@/assets/scene-mar-vermelho.jpg';
+import scenePaes from '@/assets/scene-paes.jpg';
 
 const PUZZLE_IMAGES: Record<string, string> = {
   jonas: sceneJonas,
   arca: sceneArca,
   natal: sceneNatal,
+  mar: sceneMar,
+  paes: scenePaes,
 };
 
 /** Ilustração 3D de um elemento de jogo; retorna null quando não há arte. */
@@ -179,16 +183,16 @@ function SoundControl() {
 
 function BiblePuzzle() {
   const [sceneId, setSceneId] = useState(PUZZLE_SCENES[0]!.id);
-  const [size, setSize] = useState(3);
-  const [tiles, setTiles] = useState<number[]>(() => shufflePuzzle(3, Date.now() % 100000));
+  const [level, setLevel] = useState(PUZZLE_LEVELS[0]!);
+  const [tiles, setTiles] = useState<number[]>(() => shufflePuzzleGrid(PUZZLE_LEVELS[0]!.pieces, Date.now() % 100000));
   const [selected, setSelected] = useState<number | null>(null);
   const scene = PUZZLE_SCENES.find(s => s.id === sceneId) ?? PUZZLE_SCENES[0]!;
   const solved = puzzleSolved(tiles);
 
-  const restart = (newScene = sceneId, newSize = size) => {
+  const restart = (newScene = sceneId, newLevel = level) => {
     setSceneId(newScene);
-    setSize(newSize);
-    setTiles(shufflePuzzle(newSize, Date.now() % 100000));
+    setLevel(newLevel);
+    setTiles(shufflePuzzleGrid(newLevel.pieces, Date.now() % 100000));
     setSelected(null);
   };
 
@@ -213,18 +217,19 @@ function BiblePuzzle() {
         ))}
       </div>
       <div className="puzzle-levels">
-        <Button variant={size === 3 ? 'ink' : 'outline'} size="sm" onClick={() => restart(sceneId, 3)}>Fácil (9 peças)</Button>
-        <Button variant={size === 4 ? 'ink' : 'outline'} size="sm" onClick={() => restart(sceneId, 4)}>Desafio (16 peças)</Button>
+        {PUZZLE_LEVELS.map(l => (
+          <Button key={l.pieces} variant={level.pieces === l.pieces ? 'ink' : 'outline'} size="sm" onClick={() => restart(sceneId, l)}>{l.label}</Button>
+        ))}
       </div>
       <div className="puzzle-area">
         <div className="puzzle-ref">
           <span>Referência</span>
           <img className="puzzle-ref-img" src={PUZZLE_IMAGES[scene.id]} alt={`Cena de referência: ${scene.title}`} width={1536} height={1024} loading="lazy" />
         </div>
-        <div className="puzzle-grid" data-size={size} role="group" aria-label="Peças do quebra-cabeça">
+        <div className="puzzle-grid" data-cols={level.cols} role="group" aria-label="Peças do quebra-cabeça">
           {tiles.map((t, i) => {
-            const col = t % size;
-            const row = Math.floor(t / size);
+            const col = t % level.cols;
+            const row = Math.floor(t / level.cols);
             return (
               <button
                 key={i}
@@ -234,9 +239,10 @@ function BiblePuzzle() {
                 onClick={() => tap(i)}
                 aria-label={`Peça ${i + 1}`}
                 style={{
+                  aspectRatio: `${3 * level.rows} / ${2 * level.cols}`,
                   backgroundImage: `url(${PUZZLE_IMAGES[scene.id]})`,
-                  backgroundSize: `${size * 100}% ${size * 100}%`,
-                  backgroundPosition: `${(col / (size - 1)) * 100}% ${(row / (size - 1)) * 100}%`,
+                  backgroundSize: `${level.cols * 100}% ${level.rows * 100}%`,
+                  backgroundPosition: `${(col / (level.cols - 1)) * 100}% ${(row / (level.rows - 1)) * 100}%`,
                 }}
               />
             );
@@ -508,7 +514,7 @@ function MemoryGame() {
       <h3><Brain />Jogo da memória — símbolos da fé</h3>
       <p className="quiz-hint">Encontre os pares iguais. Toque em duas cartas para virá-las.</p>
       <div className="puzzle-levels">
-        {[6, 8, 12].map(n => (
+        {[4, 6, 8, 12].map(n => (
           <Button key={n} variant={pairs === n ? 'ink' : 'outline'} size="sm" onClick={() => restart(n)}>{n} pares</Button>
         ))}
       </div>
@@ -534,8 +540,8 @@ function MemoryGame() {
 // ---------------- Arca de Noé ----------------
 
 function NoahArk() {
-  const [pairs, setPairs] = useState(3);
-  const [cards, setCards] = useState(() => dealNoah(3, Date.now() % 100000));
+  const [pairs, setPairs] = useState(8);
+  const [cards, setCards] = useState(() => dealNoah(8, Date.now() % 100000));
   const [selected, setSelected] = useState<number | null>(null);
   const [boarded, setBoarded] = useState<string[]>([]);
   const [message, setMessage] = useState('');
@@ -571,12 +577,13 @@ function NoahArk() {
   return (
     <div className="kid-card">
       <h3><Ship />A arca de Noé — conduza os pares</h3>
-      <p className="quiz-hint">Os animais entraram na arca de dois em dois. Toque em dois animais iguais para conduzi-los até a arca.</p>
-      <div className="puzzle-levels">
-        {[{ n: 3, label: 'Fácil (3 pares)' }, { n: 4, label: 'Comum (4 pares)' }, { n: 6, label: 'Desafio (6 pares)' }].map(l => (
-          <Button key={l.n} variant={pairs === l.n ? 'ink' : 'outline'} size="sm" onClick={() => restart(l.n)}>{l.label}</Button>
+      <p className="quiz-hint">Os animais entraram na arca de dois em dois. Escolha quantos pares você quer conduzir e toque em dois animais iguais para levá-los até a arca.</p>
+      <div className="puzzle-levels" role="group" aria-label="Quantidade de pares de animais">
+        {NOAH_PAIR_OPTIONS.map(n => (
+          <Button key={n} variant={pairs === n ? 'ink' : 'outline'} size="sm" onClick={() => restart(n)}>{n} pares</Button>
         ))}
       </div>
+      <p className="errors-progress" aria-live="polite">Pares na arca: {boarded.length} de {pairs}</p>
       <div className="ark-area" aria-label={`Arca com ${boarded.length} de ${pairs} pares`}>
         <span className="ark-icon" aria-hidden="true"><ArtImg art="arca" className="ark-icon-art" /></span>
         <div className="ark-animals">
@@ -651,23 +658,45 @@ function ArmorOfGod() {
       <div className="armor-layout">
         <div className="armor-figure" role="img" aria-label="Menino vestido, pronto para receber as peças da armadura">
           <svg viewBox="0 0 200 260" aria-hidden="true">
-            {/* cabeça */}
-            <circle cx="100" cy="32" r="20" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
-            <path d="M 82 26 Q 100 6 118 26 Q 100 16 82 26 Z" fill="#4a3520" />
-            <circle cx="93" cy="32" r="2" fill="#1a1a1a" /><circle cx="107" cy="32" r="2" fill="#1a1a1a" />
-            <path d="M 94 40 Q 100 44 106 40" stroke="#1a1a1a" strokeWidth="1.5" fill="none" />
-            {/* túnica (roupa-base opaca) */}
-            <path d="M 78 56 L 122 56 L 132 130 L 68 130 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
-            {/* braços */}
-            <path d="M 78 58 L 56 96 L 64 102 L 84 70 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
-            <path d="M 122 58 L 144 96 L 136 102 L 116 70 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
-            <circle cx="60" cy="100" r="7" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
-            <circle cx="140" cy="100" r="7" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
-            {/* pernas e pés */}
-            <path d="M 80 130 L 80 200 L 94 200 L 96 130 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
-            <path d="M 104 130 L 106 200 L 120 200 L 120 130 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
-            <ellipse cx="85" cy="208" rx="12" ry="6" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
-            <ellipse cx="115" cy="208" rx="12" ry="6" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
+            {/* cabelo atrás */}
+            <path d="M 78 34 Q 76 10 100 8 Q 124 10 122 34 Q 124 20 100 18 Q 76 20 78 34 Z" fill="#4a3520" />
+            {/* rosto */}
+            <circle cx="100" cy="34" r="21" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            {/* cabelo franja */}
+            <path d="M 80 30 Q 82 14 100 13 Q 118 14 120 30 Q 112 20 100 20 Q 88 20 80 30 Z" fill="#4a3520" />
+            {/* sobrancelhas, olhos, nariz e sorriso */}
+            <path d="M 88 28 Q 93 26 97 28" stroke="#4a3520" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            <path d="M 103 28 Q 107 26 112 28" stroke="#4a3520" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            <circle cx="93" cy="33" r="2.4" fill="#1a1a1a" /><circle cx="107" cy="33" r="2.4" fill="#1a1a1a" />
+            <circle cx="94" cy="32" r="0.8" fill="#ffffff" /><circle cx="108" cy="32" r="0.8" fill="#ffffff" />
+            <path d="M 99 36 Q 100 38 101 36" stroke="#c98f5f" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+            <path d="M 93 42 Q 100 47 107 42" stroke="#1a1a1a" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            {/* bochechas rosadas */}
+            <circle cx="86" cy="40" r="3" fill="#f2b8a0" opacity="0.7" />
+            <circle cx="114" cy="40" r="3" fill="#f2b8a0" opacity="0.7" />
+            {/* pescoço */}
+            <rect x="94" y="52" width="12" height="8" rx="3" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="1.5" />
+            {/* túnica (roupa-base opaca) com gola, pregas e barra */}
+            <path d="M 78 60 L 122 60 L 133 132 Q 100 140 67 132 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 90 60 Q 100 68 110 60" fill="none" stroke="#1a1a1a" strokeWidth="1.6" />
+            <path d="M 88 78 L 86 126 M 100 80 L 100 130 M 112 78 L 114 126" stroke="#5aa3d8" strokeWidth="1.6" fill="none" />
+            <path d="M 67 132 Q 100 140 133 132" fill="none" stroke="#2b6cb0" strokeWidth="2.4" />
+            {/* faixa da cintura da túnica */}
+            <path d="M 74 100 Q 100 106 126 100 L 126 108 Q 100 114 74 108 Z" fill="#d9a417" stroke="#1a1a1a" strokeWidth="1.6" />
+            {/* braços com mangas */}
+            <path d="M 78 62 L 54 98 L 63 105 L 85 72 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 122 62 L 146 98 L 137 105 L 115 72 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 54 98 L 63 105 M 146 98 L 137 105" stroke="#2b6cb0" strokeWidth="2" />
+            {/* mãos */}
+            <circle cx="59" cy="104" r="7.5" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            <circle cx="141" cy="104" r="7.5" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            {/* pernas (calça da túnica) */}
+            <path d="M 80 134 L 79 198 L 94 198 L 96 136 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 104 136 L 106 198 L 121 198 L 120 134 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
+            {/* sandálias com tiras */}
+            <path d="M 76 198 L 97 198 L 97 210 Q 86 214 76 210 Z" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 103 198 L 124 198 L 124 210 Q 114 214 103 210 Z" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 79 202 L 94 202 M 106 202 L 121 202" stroke="#5c4326" strokeWidth="1.6" />
           </svg>
           {ARMOR_ZONES.map(z => {
             const pieceId = placed[z.id];

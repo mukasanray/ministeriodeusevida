@@ -562,12 +562,12 @@
 .puzzle-levels { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
 .puzzle-area { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; margin-bottom:14px; }
 .puzzle-ref { display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted-foreground); text-transform:uppercase; letter-spacing:0.06em; }
-.puzzle-grid { display:grid; gap:4px; }
-.puzzle-grid[data-size="3"] { grid-template-columns:repeat(3,64px); }
-.puzzle-grid[data-size="4"] { grid-template-columns:repeat(4,52px); }
-.puzzle-ref .puzzle-grid[data-size="3"] { grid-template-columns:repeat(3,28px); }
-.puzzle-ref .puzzle-grid[data-size="4"] { grid-template-columns:repeat(4,22px); }
-.puzzle-tile { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:26px; border-radius:10px; border:2px solid var(--border); background:var(--muted); cursor:pointer; padding:0; }
+.puzzle-grid { display:grid; gap:4px; width:min(100%,560px); }
+.puzzle-grid[data-cols="3"] { grid-template-columns:repeat(3,1fr); }
+.puzzle-grid[data-cols="4"] { grid-template-columns:repeat(4,1fr); }
+.puzzle-grid[data-cols="5"] { grid-template-columns:repeat(5,1fr); }
+.puzzle-grid[data-cols="13"] { grid-template-columns:repeat(13,1fr); width:100%; max-width:720px; }
+.puzzle-tile { display:flex; align-items:center; justify-content:center; font-size:26px; border-radius:10px; border:2px solid var(--border); background:var(--muted); cursor:pointer; padding:0; min-width:0; }
 .puzzle-ref .puzzle-tile { font-size:14px; cursor:default; border-width:1px; }
 .puzzle-tile[data-selected="true"] { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 40%,transparent); }
 .puzzle-tile.img { background-repeat:no-repeat; background-color:var(--muted); }
@@ -619,8 +619,8 @@
 @media (max-width:640px) {
   .bible-fun { padding:40px 0 48px; }
   .quiz-card, .kid-card { padding:20px; }
-  .puzzle-grid[data-size="3"] { grid-template-columns:repeat(3,56px); }
-  .puzzle-grid[data-size="4"] { grid-template-columns:repeat(4,44px); }
+  .puzzle-grid { gap:3px; }
+  .puzzle-tile { border-radius:7px; }
   .errors-pair { grid-template-columns:1fr; }
 }
 
@@ -674,6 +674,7 @@
 .maze-start { color:var(--gold-deep); font-size:10px; }
 
 .memory-grid { display:grid; gap:8px; margin-bottom:14px; }
+.memory-grid[data-pairs="4"] { grid-template-columns:repeat(4,1fr); }
 .memory-grid[data-pairs="6"] { grid-template-columns:repeat(4,1fr); }
 .memory-grid[data-pairs="8"] { grid-template-columns:repeat(4,1fr); }
 .memory-grid[data-pairs="12"] { grid-template-columns:repeat(6,1fr); }
@@ -692,10 +693,8 @@
 .ark-pair { font-size:24px; animation:ark-pop 0.4s ease; }
 .ark-empty { font-size:13px; color:#33506b; }
 @keyframes ark-pop { from { transform:scale(0.4); opacity:0; } to { transform:scale(1); opacity:1; } }
-.noah-grid { display:grid; gap:8px; margin-bottom:14px; }
-.noah-grid[data-pairs="3"] { grid-template-columns:repeat(3,1fr); }
-.noah-grid[data-pairs="4"] { grid-template-columns:repeat(4,1fr); }
-.noah-grid[data-pairs="6"] { grid-template-columns:repeat(4,1fr); }
+.noah-grid { display:grid; gap:8px; margin-bottom:14px; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); }
+@media (max-width:640px) { .noah-grid { grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:6px; } }
 .noah-card { aspect-ratio:1; font-size:30px; border-radius:14px; border:2px solid var(--border); background:var(--background); cursor:pointer; padding:0; }
 .noah-card[data-selected="true"] { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 40%,transparent); }
 .noah-card[data-boarded="true"] { opacity:0.25; cursor:default; }
@@ -736,8 +735,11 @@
 .sol-back { color:var(--gold-deep); font-size:20px; }
 
 /* ---- Ilustrações 3D dos jogos (Espaço Kids) ---- */
-.errors-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
-.errors-art { width:1.9em; height:1.9em; object-fit:contain; display:block; filter:drop-shadow(0 2px 3px rgb(0 0 0 / 0.25)); }
+.errors-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none; }
+/* Camada sutil de contraste entre o fundo ilustrado e os elementos da cena. */
+.errors-scene::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.14)); pointer-events:none; }
+.errors-emoji { filter:drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); }
+.errors-art { width:1.9em; height:1.9em; object-fit:contain; display:block; filter:drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)); }
 .maze-art { width:1.6em; height:1.6em; object-fit:contain; display:block; }
 .memory-art { width:72%; height:72%; object-fit:contain; }
 .card-back-art { width:78%; height:78%; object-fit:contain; border-radius:6px; }

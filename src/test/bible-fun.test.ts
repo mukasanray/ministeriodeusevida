@@ -4,9 +4,9 @@ import {
   questionsByLevel, scoreForAnswer, maxScore, wonPrize, medalForScore,
   MAZES, mazeStart, mazeMove,
   DIFFERENCE_SETS, differencesOf, differencesProgress,
-  PUZZLE_SCENES, shufflePuzzle, puzzleSolved,
+  PUZZLE_SCENES, PUZZLE_LEVELS, shufflePuzzle, shufflePuzzleGrid, puzzleSolved,
   COLORING_SHEETS, PAINT_BY_NUMBER,
-  MEMORY_SYMBOLS, dealMemory, NOAH_ANIMALS, dealNoah,
+  MEMORY_SYMBOLS, dealMemory, NOAH_ANIMALS, dealNoah, NOAH_PAIR_OPTIONS,
   ARMOR_PIECES, ARMOR_ZONES,
 } from '@/lib/bible-fun';
 
@@ -75,6 +75,13 @@ describe('Labirintos bíblicos', () => {
     expect(heroes.size).toBe(MAZES.length);
   });
 
+  it('tem o cenário de Davi e Golias com os dois representados', () => {
+    const davi = MAZES.find(m => m.id === 'davi');
+    expect(davi).toBeTruthy();
+    expect(davi!.heroArt).toBe('cajado');
+    expect(davi!.goalArt).toBe('golias');
+  });
+
   it('começa no ponto S e não atravessa paredes', () => {
     for (const maze of MAZES) {
       const start = mazeStart(maze.grid);
@@ -135,6 +142,24 @@ describe('Quebra-cabeças', () => {
     expect(puzzleSolved(tiles)).toBe(false);
     expect(puzzleSolved([0, 1, 2, 3, 4, 5, 6, 7, 8])).toBe(true);
   });
+
+  it('oferece os níveis de 6, 12, 20 e 26 peças em grades exatas', () => {
+    expect(PUZZLE_LEVELS.map(l => l.pieces)).toEqual([6, 12, 20, 26]);
+    for (const l of PUZZLE_LEVELS) {
+      expect(l.rows * l.cols).toBe(l.pieces);
+      const tiles = shufflePuzzleGrid(l.pieces, 7);
+      expect(tiles).toHaveLength(l.pieces);
+      expect([...tiles].sort((a, b) => a - b)).toEqual(Array.from({ length: l.pieces }, (_, i) => i));
+      expect(puzzleSolved(tiles)).toBe(false);
+    }
+  });
+
+  it('inclui Moisés abrindo o mar e a multiplicação dos pães e peixes', () => {
+    const ids = PUZZLE_SCENES.map(s => s.id);
+    expect(ids).toContain('mar');
+    expect(ids).toContain('paes');
+    expect(ids).toContain('natal'); // cena de Jesus preservada
+  });
 });
 
 describe('Colorir', () => {
@@ -166,6 +191,12 @@ describe('Jogo da memória', () => {
   it('tem símbolos suficientes para o nível maior', () => {
     expect(MEMORY_SYMBOLS.length).toBeGreaterThanOrEqual(12);
   });
+
+  it('aceita a opção de 4 pares', () => {
+    const cards = dealMemory(4, 5);
+    expect(cards).toHaveLength(8);
+    expect(new Set(cards.map(c => c.symbolId)).size).toBe(4);
+  });
 });
 
 describe('Arca de Noé', () => {
@@ -176,8 +207,15 @@ describe('Arca de Noé', () => {
     expect(ids.size).toBe(4);
   });
 
-  it('tem animais suficientes para o desafio', () => {
-    expect(NOAH_ANIMALS.length).toBeGreaterThanOrEqual(6);
+  it('oferece as dificuldades de 8 a 20 pares, com animais suficientes', () => {
+    expect(NOAH_PAIR_OPTIONS).toEqual([8, 10, 12, 14, 16, 18, 20]);
+    expect(NOAH_ANIMALS.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(NOAH_ANIMALS.map(a => a.id)).size).toBe(NOAH_ANIMALS.length);
+    for (const n of NOAH_PAIR_OPTIONS) {
+      const cards = dealNoah(n, 11);
+      expect(cards).toHaveLength(n * 2);
+      expect(new Set(cards.map(c => c.animalId)).size).toBe(n);
+    }
   });
 });
 
