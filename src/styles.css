@@ -642,6 +642,7 @@
 .quiz-level[data-level="dificil"] { background:var(--primary); color:var(--primary-foreground); }
 
 .kids-music { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin:0 auto 18px; padding:10px 16px; border-radius:9999px; border:1px solid var(--border); background:var(--background); max-width:560px; }
+.kids-sound { display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; padding-top:8px; border-top:1px dashed var(--border); flex-basis:100%; }
 .kids-music-label { display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:14px; }
 .kids-music-label svg { width:16px; height:16px; color:var(--gold-deep); }
 .kids-music-vol { display:inline-flex; align-items:center; gap:6px; color:var(--muted-foreground); }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { gameSounds } from '@/lib/game-sounds';
 import { Shapes, RotateCcw, Lightbulb, ZoomIn, Volume2, VolumeX, PartyPopper } from 'lucide-react';
 import { Button } from './ui/button';
 import { Confetti } from './bible-fun';
@@ -39,35 +40,15 @@ function trayHeight(level: JigsawLevel): number {
   return trayRows(level, BOARD_W) * (cellH * 1.15 + 4) + 16;
 }
 
-// Efeitos sonoros suaves e opcionais via WebAudio.
+// Efeitos sonoros do sistema compartilhado de identidade sonora dos jogos.
 function useJigsawSound() {
-  const ctxRef = useRef<AudioContext | null>(null);
-  const [enabled, setEnabled] = useState(true);
-  const ctx = () => {
-    if (!ctxRef.current) {
-      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (AC) ctxRef.current = new AC();
-    }
-    return ctxRef.current;
-  };
-  const tone = (freq: number, start: number, dur: number, gain = 0.08) => {
-    const c = ctx();
-    if (!c) return;
-    const osc = c.createOscillator();
-    const g = c.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    g.gain.setValueAtTime(gain, c.currentTime + start);
-    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + start + dur);
-    osc.connect(g).connect(c.destination);
-    osc.start(c.currentTime + start);
-    osc.stop(c.currentTime + start + dur);
-  };
-  const click = useCallback(() => { if (enabled) tone(660, 0, 0.12); }, [enabled]);
-  const fanfare = useCallback(() => {
-    if (!enabled) return;
-    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.14, 0.3, 0.1));
-  }, [enabled]);
+  const [enabled, setEnabledState] = useState(() => gameSounds.enabled);
+  const setEnabled = useCallback((on: boolean) => {
+    gameSounds.setEnabled(on);
+    setEnabledState(on);
+  }, []);
+  const click = useCallback(() => gameSounds.play('encaixe', 'success'), []);
+  const fanfare = useCallback(() => gameSounds.play('encaixe', 'win'), []);
   return { enabled, setEnabled, click, fanfare };
 }
 

@@ -18,6 +18,7 @@ import {
   type SolitaireState, type Card, type PileRef,
 } from '@/lib/solitaire';
 import { KidsMusic } from '@/lib/kids-music';
+import { gameSounds } from '@/lib/game-sounds';
 import { JigsawPuzzle } from './jigsaw-puzzle';
 import sceneJonas from '@/assets/scene-jonas.jpg';
 import sceneArca from '@/assets/scene-arca.jpg';
@@ -107,7 +108,42 @@ function MusicControl() {
       </span>
       <span className="kids-music-bars" data-on={playing} aria-hidden="true"><i /><i /><i /><i /></span>
       <span className="sr-only" aria-live="polite">{playing ? 'Música tocando' : 'Música parada'}</span>
+      <SoundControl />
     </div>
+  );
+}
+
+// ---------------- Efeitos sonoros ----------------
+
+function SoundControl() {
+  const [enabled, setEnabled] = useState(() => gameSounds.enabled);
+  const [volume, setVolume] = useState(() => gameSounds.volume);
+
+  const toggle = () => {
+    const next = !enabled;
+    gameSounds.setEnabled(next);
+    setEnabled(next);
+    if (next) gameSounds.play('colorir', 'select'); // confirmação sonora ao religar
+  };
+
+  return (
+    <span className="kids-sound" role="group" aria-label="Efeitos sonoros dos jogos">
+      <span className="kids-music-label"><Sparkles />Sons dos jogos</span>
+      <Button variant="outline" size="sm" onClick={toggle} aria-label={enabled ? 'Desligar efeitos sonoros' : 'Ligar efeitos sonoros'}>
+        {enabled ? <Volume2 /> : <VolumeX />}{enabled ? 'Ligados' : 'Mudos'}
+      </Button>
+      <span className="kids-music-vol">
+        <input
+          type="range" min={0} max={100} value={Math.round(volume * 100)}
+          aria-label="Volume dos efeitos sonoros"
+          onChange={e => {
+            const v = Number(e.target.value) / 100;
+            setVolume(v);
+            gameSounds.setVolume(v);
+          }}
+        />
+      </span>
+    </span>
   );
 }
 
@@ -130,12 +166,13 @@ function BiblePuzzle() {
 
   const tap = (i: number) => {
     if (solved) return;
-    if (selected === null) { setSelected(i); return; }
+    if (selected === null) { setSelected(i); gameSounds.play('puzzle', 'select'); return; }
     if (selected === i) { setSelected(null); return; }
     const next = [...tiles];
     [next[selected], next[i]] = [next[i]!, next[selected]!];
     setTiles(next);
     setSelected(null);
+    gameSounds.play('puzzle', puzzleSolved(next) ? 'win' : 'success');
   };
 
   return (
@@ -199,12 +236,16 @@ function BibleColoring() {
   const paint = (regionId: string, number: number) => {
     if (mode === 'numeros') {
       const expected = PAINT_BY_NUMBER.find(p => p.n === number);
-      if (!expected || color !== expected.color) return;
+      if (!expected || color !== expected.color) { gameSounds.play('colorir', 'error'); return; }
+      const next = { ...fills, [regionId]: expected.color };
       setHistory(h => [...h, fills]);
-      setFills(f => ({ ...f, [regionId]: expected.color }));
+      setFills(next);
+      const finished = sheet.regions.every(r => next[r.id] === PAINT_BY_NUMBER.find(p => p.n === r.number)?.color);
+      gameSounds.play('colorir', finished ? 'win' : 'success');
     } else {
       setHistory(h => [...h, fills]);
       setFills(f => ({ ...f, [regionId]: color }));
+      gameSounds.play('colorir', 'success');
     }
   };
 
@@ -237,7 +278,7 @@ function BibleColoring() {
       </div>
       <div className="color-palette" role="group" aria-label="Cores">
         {palette.map(c => (
-          <button key={c} className="color-dot" data-active={color === c} style={{ background: c }} onClick={() => setColor(c)} aria-label={`Cor ${c}`} />
+          <button key={c} className="color-dot" data-active={color === c} style={{ background: c }} onClick={() => { setColor(c); gameSounds.play('colorir', 'select'); }} aria-label={`Cor ${c}`} />
         ))}
       </div>
       {mode === 'numeros' && (
@@ -278,7 +319,12 @@ function SevenErrors() {
   const set = DIFFERENCE_SETS.find(s => s.id === setId) ?? DIFFERENCE_SETS[0]!;
   const diffs = differencesOf(set);
   const complete = found.length === diffs.length;
-  const mark = (id: string) => { if (!found.includes(id)) setFound(f => [...f, id]); };
+  const mark = (id: string) => {
+    if (found.includes(id)) return;
+    const next = [...found, id];
+    setFound(next);
+    gameSounds.play('erros', next.length === diffs.length ? 'win' : 'success');
+  };
 
   const scene = (variant: 'a' | 'b') => (
     <div className="errors-scene" style={{ background: set.background }} role="img" aria-label={variant === 'a' ? 'Cena original' : 'Cena com diferenças — toque onde encontrar uma diferença'}>
@@ -330,7 +376,12 @@ function BibleMaze() {
     setState(mazeStart(m.grid));
   };
 
-  const move = (dr: number, dc: number) => setState(s => mazeMove(s, maze.grid, dr, dc));
+  const move = (dr: number, dc: number) => setState(s => {
+    const next = mazeMove(s, maze.grid, dr, dc);
+    if (next.won && !s.won) gameSounds.play('labirinto', 'win');
+    else if (next.row !== s.row || next.col !== s.col) gameSounds.play('labirinto', 'select');
+    return next;
+  });
   const onKey = (e: React.KeyboardEvent) => {
     const map: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
     const d = map[e.key];
@@ -398,6 +449,7 @@ function MemoryGame() {
     const card = cards.find(c => c.key === key);
     if (!card || flipped.includes(key) || matched.includes(card.symbolId) || flipped.length === 2) return;
     if (startedAt === null) setStartedAt(Date.now());
+    gameSounds.play('memoria', 'select');
     const next = [...flipped, key];
     setFlipped(next);
     if (next.length === 2) {
@@ -405,9 +457,12 @@ function MemoryGame() {
       const first = cards.find(c => c.key === next[0]!);
       const second = cards.find(c => c.key === next[1]!);
       if (first && second && first.symbolId === second.symbolId) {
-        setMatched(m => [...m, first.symbolId]);
+        const newMatched = [...matched, first.symbolId];
+        setMatched(newMatched);
         setFlipped([]);
+        gameSounds.play('memoria', newMatched.length === pairs ? 'win' : 'success');
       } else {
+        gameSounds.play('memoria', 'error');
         setTimeout(() => setFlipped([]), 900);
       }
     }
@@ -461,16 +516,19 @@ function NoahArk() {
   const tap = (key: number) => {
     const card = cards.find(c => c.key === key);
     if (!card || boarded.includes(card.animalId) || wrong.length > 0) return;
-    if (selected === null) { setSelected(key); return; }
+    if (selected === null) { setSelected(key); gameSounds.play('arca', 'select'); return; }
     if (selected === key) { setSelected(null); return; }
     const first = cards.find(c => c.key === selected)!;
     if (first.animalId === card.animalId) {
-      setBoarded(b => [...b, card.animalId]);
+      const newBoarded = [...boarded, card.animalId];
+      setBoarded(newBoarded);
       setMessage(`🎉 O par de ${card.name.toLowerCase()}s entrou na arca!`);
       setSelected(null);
+      gameSounds.play('arca', newBoarded.length === pairs ? 'win' : 'success');
     } else {
       setWrong([selected, key]);
       setSelected(null);
+      gameSounds.play('arca', 'error');
       setTimeout(() => setWrong([]), 700);
     }
   };
@@ -525,18 +583,22 @@ function ArmorOfGod() {
     if (Object.values(placed).includes(id)) return;
     setSelected(s => (s === id ? null : id));
     setHint('');
+    gameSounds.play('armadura', 'select');
   };
 
   const tapZone = (zoneId: string) => {
     if (!selected) { setHint('Primeiro toque em uma peça da armadura.'); return; }
     const piece = ARMOR_PIECES.find(p => p.id === selected)!;
     if (piece.zone === zoneId) {
-      setPlaced(p => ({ ...p, [zoneId]: selected }));
+      const next = { ...placed, [zoneId]: selected };
+      setPlaced(next);
       setLastPlaced(selected);
       setSelected(null);
       setHint('');
+      gameSounds.play('armadura', Object.keys(next).length === ARMOR_PIECES.length ? 'win' : 'success');
     } else {
       setHint(`Hmm… a peça "${piece.name}" vai em outra parte do corpo. Tente de novo!`);
+      gameSounds.play('armadura', 'error');
     }
   };
 
@@ -621,11 +683,12 @@ function BibleSolitaire() {
   const won = isWin(state);
 
   const apply = (next: SolitaireState | null) => {
-    if (!next) { setSelected(null); return; }
+    if (!next) { setSelected(null); gameSounds.play('paciencia', 'error'); return; }
     setHistory(h => [...h, state]);
     setState(next);
     setMoves(m => m + 1);
     setSelected(null);
+    gameSounds.play('paciencia', isWin(next) ? 'win' : 'success');
   };
 
   const restart = (hard = challenge) => {
@@ -696,6 +759,7 @@ function BibleSolitaire() {
         <div className="sol-top">
           <button className="sol-card sol-stock" onClick={() => {
             if (challenge && state.stock.length === 0) return; // desafio: sem reciclagem
+            gameSounds.play('paciencia', 'select');
             apply(drawFromStock(state));
           }} aria-label={state.stock.length > 0 ? `Virar carta do monte (${state.stock.length} restantes)` : 'Monte vazio'}>
             {state.stock.length > 0 ? <span className="sol-back" aria-hidden="true">✦</span> : <span className="sol-empty" aria-hidden="true">↺</span>}
