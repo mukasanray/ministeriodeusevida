@@ -469,22 +469,59 @@ export function puzzleSolved(tiles: number[]): boolean {
 
 // ---------- Espaço Kids: colorir ----------
 
-// Paleta da pintura por números (tons variados: azuis para céu e mar, etc.).
+// Paleta da pintura por números (tons próximos: azuis para céu e mar, verdes, pele etc.).
 export const PAINT_BY_NUMBER: { n: number; color: string; name: string }[] = [
-  { n: 1, color: '#f4c542', name: 'Dourado' },
-  { n: 2, color: '#7ec3f0', name: 'Azul do céu' },
+  { n: 1, color: '#f4c542', name: 'Amarelo dourado' },
+  { n: 2, color: '#9fd3f5', name: 'Azul do céu' },
   { n: 3, color: '#2b6cb0', name: 'Azul do mar' },
-  { n: 4, color: '#7bc47f', name: 'Verde do campo' },
-  { n: 5, color: '#e8865a', name: 'Laranja do pôr do sol' },
-  { n: 6, color: '#8a6d4b', name: 'Marrom da madeira' },
+  { n: 4, color: '#8fd18f', name: 'Verde claro' },
+  { n: 5, color: '#e8865a', name: 'Laranja' },
+  { n: 6, color: '#8a5a32', name: 'Marrom da madeira' },
+  { n: 7, color: '#f2c9a0', name: 'Tom de pele' },
+  { n: 8, color: '#2f7a45', name: 'Verde escuro' },
+  { n: 9, color: '#f7f3ea', name: 'Branco nuvem' },
+  { n: 10, color: '#d9534f', name: 'Vermelho' },
+  { n: 11, color: '#1a3d6e', name: 'Azul da noite' },
+  { n: 12, color: '#e7d3a8', name: 'Bege da areia' },
 ];
 
-export const FREE_COLORS: string[] = [
-  '#f4c542', '#d9a417', '#f7e08a', '#7ec3f0', '#2b6cb0', '#1a3d6e',
-  '#7bc47f', '#3d8b4f', '#1f5c33', '#e8865a', '#c2543a', '#f2b8a0',
-  '#d96a8b', '#9b7bd9', '#6b4fa8', '#8a6d4b', '#5c4326', '#d9c9a3',
-  '#f2c9a0', '#e8e8e8', '#8c8c8c', '#ffffff', '#1a1a1a',
+export interface ColorGroup { name: string; colors: { color: string; name: string }[] }
+
+// Paleta livre organizada por famílias de cor.
+export const FREE_COLOR_GROUPS: ColorGroup[] = [
+  { name: 'Azuis', colors: [
+    { color: '#cfeafb', name: 'Azul bem claro' }, { color: '#9fd3f5', name: 'Azul do céu' },
+    { color: '#4a90d9', name: 'Azul médio' }, { color: '#2b6cb0', name: 'Azul do mar' }, { color: '#1a3d6e', name: 'Azul da noite' },
+  ] },
+  { name: 'Verdes', colors: [
+    { color: '#c8ecb0', name: 'Verde bem claro' }, { color: '#8fd18f', name: 'Verde claro' },
+    { color: '#4caf63', name: 'Verde folha' }, { color: '#2f7a45', name: 'Verde escuro' },
+  ] },
+  { name: 'Amarelos e laranjas', colors: [
+    { color: '#fbe9a0', name: 'Amarelo claro' }, { color: '#f4c542', name: 'Amarelo dourado' },
+    { color: '#f0a030', name: 'Laranja claro' }, { color: '#e8865a', name: 'Laranja' },
+  ] },
+  { name: 'Vermelhos e rosas', colors: [
+    { color: '#f6b8c8', name: 'Rosa claro' }, { color: '#e26d8f', name: 'Rosa' },
+    { color: '#d9534f', name: 'Vermelho' }, { color: '#9b2f2f', name: 'Vinho' },
+  ] },
+  { name: 'Roxos', colors: [ { color: '#c9b3ef', name: 'Lilás' }, { color: '#7b55c4', name: 'Roxo' } ] },
+  { name: 'Tons de pele', colors: [
+    { color: '#fde0c8', name: 'Pele clara' }, { color: '#f2c9a0', name: 'Pele média clara' },
+    { color: '#c98e5e', name: 'Pele morena' }, { color: '#8d5a36', name: 'Pele escura' },
+  ] },
+  { name: 'Marrons e neutros', colors: [
+    { color: '#e7d3a8', name: 'Bege da areia' }, { color: '#8a5a32', name: 'Marrom' }, { color: '#5c3b1e', name: 'Marrom escuro' },
+    { color: '#ffffff', name: 'Branco' }, { color: '#b5b5b5', name: 'Cinza' }, { color: '#2a2a2a', name: 'Preto' },
+  ] },
 ];
+
+export const FREE_COLORS: string[] = FREE_COLOR_GROUPS.flatMap(g => g.colors.map(c => c.color));
+
+export function colorName(color: string): string {
+  for (const g of FREE_COLOR_GROUPS) for (const c of g.colors) if (c.color === color) return c.name;
+  return PAINT_BY_NUMBER.find(p => p.color === color)?.name ?? color;
+}
 
 export type ColoringShape =
   | { kind: 'rect'; x: number; y: number; w: number; h: number }
@@ -505,143 +542,205 @@ export interface ColoringSheet {
   id: string;
   title: string;
   regions: ColoringRegion[];
+  /** Traços decorativos (não pintáveis): rostos, tábuas, ondas. */
+  details?: string[];
+  /** Olhos e pontinhos escuros (não pintáveis). */
+  dots?: { cx: number; cy: number; r: number }[];
 }
+
+const p = (d: string): ColoringShape => ({ kind: 'path', d });
+const c = (cx: number, cy: number, r: number): ColoringShape => ({ kind: 'circle', cx, cy, r });
+const e = (cx: number, cy: number, rx: number, ry: number): ColoringShape => ({ kind: 'ellipse', cx, cy, rx, ry });
+const SKY = (h: number) => p(`M0 0 H400 V${h} H0 Z`);
+const CLOUD = (x: number, y: number) => p(`M${x} ${y} q0 -16 18 -16 q6 -14 24 -10 q14 -8 26 6 q18 0 16 20 Z`);
 
 export const COLORING_SHEETS: ColoringSheet[] = [
   {
-    id: 'barco', title: 'O barco no mar da Galileia',
-    regions: [
-      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 150 }, labelX: 60, labelY: 40 },
-      { id: 'sol', label: 'Sol', number: 1, shape: { kind: 'circle', cx: 330, cy: 50, r: 32 }, labelX: 330, labelY: 55 },
-      { id: 'mar', label: 'Mar', number: 3, shape: { kind: 'rect', x: 0, y: 150, w: 400, h: 110 }, labelX: 355, labelY: 215 },
-      { id: 'peixe', label: 'Peixe', number: 5, shape: { kind: 'path', d: 'M 60 200 Q 90 175 120 200 Q 90 225 60 200 Z M 120 200 L 140 188 L 140 212 Z' }, labelX: 92, labelY: 205 },
-      { id: 'barco', label: 'Barco', number: 6, shape: { kind: 'path', d: 'M 180 150 L 300 150 L 280 195 L 200 195 Z' }, labelX: 240, labelY: 178 },
-      { id: 'vela', label: 'Vela do barco', number: 1, shape: { kind: 'path', d: 'M 240 150 L 240 70 L 290 140 Z' }, labelX: 258, labelY: 120 },
-    ],
-  },
-  {
     id: 'arca', title: 'A arca de Noé e o arco-íris',
     regions: [
-      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 160 }, labelX: 340, labelY: 30 },
-      { id: 'arco1', label: 'Arco-íris (faixa de fora)', number: 5, shape: { kind: 'path', d: 'M 40 160 A 160 160 0 0 1 360 160 L 330 160 A 130 130 0 0 0 70 160 Z' }, labelX: 60, labelY: 90 },
-      { id: 'arco2', label: 'Arco-íris (faixa de dentro)', number: 1, shape: { kind: 'path', d: 'M 70 160 A 130 130 0 0 1 330 160 L 300 160 A 100 100 0 0 0 100 160 Z' }, labelX: 95, labelY: 125 },
-      { id: 'mar', label: 'Mar', number: 3, shape: { kind: 'rect', x: 0, y: 160, w: 400, h: 100 }, labelX: 30, labelY: 230 },
-      { id: 'casco', label: 'Casco da arca', number: 6, shape: { kind: 'path', d: 'M 110 160 L 290 160 L 265 215 L 135 215 Z' }, labelX: 200, labelY: 195 },
-      { id: 'cabine', label: 'Cabine da arca', number: 5, shape: { kind: 'rect', x: 160, y: 120, w: 80, h: 40 }, labelX: 200, labelY: 145 },
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'arco1', label: 'Arco-íris (faixa de fora)', number: 10, shape: p('M40 170 A160 140 0 0 1 360 170 L340 170 A140 120 0 0 0 60 170 Z'), labelX: 52, labelY: 120 },
+      { id: 'arco2', label: 'Arco-íris (faixa do meio)', number: 1, shape: p('M60 170 A140 120 0 0 1 340 170 L320 170 A120 100 0 0 0 80 170 Z'), labelX: 76, labelY: 132 },
+      { id: 'arco3', label: 'Arco-íris (faixa de dentro)', number: 4, shape: p('M80 170 A120 100 0 0 1 320 170 L300 170 A100 80 0 0 0 100 170 Z'), labelX: 98, labelY: 146 },
+      { id: 'sol', label: 'Sol', number: 1, shape: c(355, 40, 24), labelX: 355, labelY: 46 },
+      { id: 'nuvem', label: 'Nuvem', number: 9, shape: CLOUD(20, 60), labelX: 55, labelY: 54 },
+      { id: 'mar', label: 'Mar', number: 3, shape: p('M0 205 Q25 192 50 205 T100 205 T150 205 T200 205 T250 205 T300 205 T350 205 T400 205 V260 H0 Z'), labelX: 30, labelY: 240 },
+      { id: 'cabine', label: 'Casinha da arca', number: 12, shape: p('M150 160 V128 H250 V160 Z'), labelX: 175, labelY: 150 },
+      { id: 'telhado', label: 'Telhado', number: 10, shape: p('M140 130 L200 100 L260 130 Z'), labelX: 200, labelY: 124 },
+      { id: 'casco', label: 'Casco da arca', number: 6, shape: p('M95 160 H305 Q300 212 255 215 H145 Q100 212 95 160 Z'), labelX: 200, labelY: 200 },
+      { id: 'girafa', label: 'Girafa', number: 1, shape: p('M228 160 V112 Q228 100 238 98 L250 96 Q258 100 252 106 L242 110 V160 Z'), labelX: 235, labelY: 140 },
+      { id: 'pomba', label: 'Pomba', number: 9, shape: p('M300 80 Q312 68 326 74 Q336 64 344 70 Q336 78 330 84 Q316 92 300 80 Z'), labelX: 322, labelY: 98 },
     ],
+    details: ['M110 175 H290', 'M120 190 H280', 'M168 140 h14 v12 h-14 Z', 'M218 140 h-14 v12 h14 Z', 'M233 120 l4 4 M236 132 l4 -3 M232 148 l5 3'],
+    dots: [{ cx: 247, cy: 101, r: 1.8 }, { cx: 334, cy: 72, r: 1.4 }],
   },
   {
-    id: 'cordeiro', title: 'O cordeirinho no campo',
+    id: 'jonas', title: 'Jonas e o grande peixe',
     regions: [
-      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 140 }, labelX: 50, labelY: 35 },
-      { id: 'sol', label: 'Sol', number: 1, shape: { kind: 'circle', cx: 60, cy: 45, r: 26 }, labelX: 60, labelY: 50 },
-      { id: 'campo', label: 'Campo', number: 4, shape: { kind: 'rect', x: 0, y: 140, w: 400, h: 120 }, labelX: 350, labelY: 230 },
-      { id: 'corpo', label: 'Corpo do cordeiro', number: 6, shape: { kind: 'ellipse', cx: 200, cy: 185, rx: 60, ry: 38 }, labelX: 200, labelY: 190 },
-      { id: 'cabeca', label: 'Cabeça do cordeiro', number: 5, shape: { kind: 'circle', cx: 265, cy: 160, r: 24 }, labelX: 265, labelY: 165 },
-      { id: 'flor', label: 'Flor', number: 1, shape: { kind: 'circle', cx: 110, cy: 215, r: 12 }, labelX: 110, labelY: 220 },
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(130), labelX: 30, labelY: 30 },
+      { id: 'sol', label: 'Sol', number: 1, shape: c(60, 45, 24), labelX: 60, labelY: 51 },
+      { id: 'nuvem', label: 'Nuvem', number: 9, shape: CLOUD(250, 55), labelX: 290, labelY: 50 },
+      { id: 'mar', label: 'Mar', number: 3, shape: p('M0 130 Q25 118 50 130 T100 130 T150 130 T200 130 T250 130 T300 130 T350 130 T400 130 V260 H0 Z'), labelX: 30, labelY: 240 },
+      { id: 'peixe', label: 'Grande peixe', number: 11, shape: p('M90 190 Q100 135 190 140 Q280 145 300 185 Q280 225 190 228 Q105 228 90 190 Z'), labelX: 150, labelY: 165 },
+      { id: 'barriga', label: 'Barriga do peixe', number: 9, shape: p('M110 205 Q190 235 285 196 Q280 222 190 228 Q125 228 110 205 Z'), labelX: 200, labelY: 220 },
+      { id: 'cauda', label: 'Cauda', number: 11, shape: p('M296 182 L345 150 Q338 185 350 222 Z'), labelX: 330, labelY: 186 },
+      { id: 'jato', label: 'Jato de água', number: 2, shape: p('M180 140 Q170 110 150 104 Q172 108 180 120 Q188 100 210 98 Q190 112 186 140 Z'), labelX: 180, labelY: 98 },
+      { id: 'jonas', label: 'Jonas', number: 7, shape: c(125, 182, 11), labelX: 125, labelY: 186 },
+      { id: 'barco', label: 'Barquinho', number: 6, shape: p('M310 120 H380 L368 138 H322 Z'), labelX: 345, labelY: 133 },
+      { id: 'vela', label: 'Vela', number: 9, shape: p('M345 118 V78 L372 114 Z'), labelX: 356, labelY: 108 },
     ],
-  },
-  {
-    id: 'estrela', title: 'A estrela de Belém',
-    regions: [
-      { id: 'ceu', label: 'Céu da noite', number: 3, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 260 }, labelX: 40, labelY: 30 },
-      { id: 'estrela', label: 'Estrela grande', number: 1, shape: { kind: 'path', d: 'M 200 40 L 218 95 L 275 95 L 228 130 L 245 185 L 200 152 L 155 185 L 172 130 L 125 95 L 182 95 Z' }, labelX: 200, labelY: 120 },
-      { id: 'casa', label: 'Casa de Belém', number: 6, shape: { kind: 'rect', x: 40, y: 180, w: 70, h: 55 }, labelX: 75, labelY: 212 },
-      { id: 'telhado', label: 'Telhado', number: 5, shape: { kind: 'path', d: 'M 30 180 L 75 145 L 120 180 Z' }, labelX: 75, labelY: 172 },
-      { id: 'lua', label: 'Lua', number: 2, shape: { kind: 'circle', cx: 335, cy: 55, r: 24 }, labelX: 335, labelY: 60 },
-    ],
-  },
-  {
-    id: 'paes', title: 'Os pães e os peixes',
-    regions: [
-      { id: 'fundo', label: 'Fundo', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 260 }, labelX: 35, labelY: 30 },
-      { id: 'cesta', label: 'Cesta', number: 6, shape: { kind: 'path', d: 'M 120 130 L 280 130 L 260 210 L 140 210 Z' }, labelX: 200, labelY: 195 },
-      { id: 'pao1', label: 'Pão', number: 5, shape: { kind: 'ellipse', cx: 165, cy: 120, rx: 34, ry: 20 }, labelX: 165, labelY: 125 },
-      { id: 'pao2', label: 'Pão', number: 1, shape: { kind: 'ellipse', cx: 235, cy: 118, rx: 34, ry: 20 }, labelX: 235, labelY: 123 },
-      { id: 'peixe1', label: 'Peixe', number: 3, shape: { kind: 'path', d: 'M 60 220 Q 85 200 110 220 Q 85 240 60 220 Z M 110 220 L 126 210 L 126 230 Z' }, labelX: 86, labelY: 225 },
-      { id: 'peixe2', label: 'Peixe', number: 4, shape: { kind: 'path', d: 'M 290 60 Q 315 42 340 60 Q 315 78 290 60 Z M 340 60 L 356 50 L 356 70 Z' }, labelX: 316, labelY: 65 },
-    ],
-  },
-  {
-    id: 'pomba', title: 'A pomba da paz',
-    regions: [
-      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 260 }, labelX: 40, labelY: 30 },
-      { id: 'corpo', label: 'Corpo da pomba', number: 6, shape: { kind: 'ellipse', cx: 200, cy: 140, rx: 55, ry: 35 }, labelX: 200, labelY: 145 },
-      { id: 'asa', label: 'Asa', number: 3, shape: { kind: 'path', d: 'M 190 130 Q 150 60 110 70 Q 150 110 185 145 Z' }, labelX: 150, labelY: 100 },
-      { id: 'cabeca', label: 'Cabeça', number: 5, shape: { kind: 'circle', cx: 255, cy: 115, r: 20 }, labelX: 255, labelY: 120 },
-      { id: 'ramo', label: 'Raminho de oliveira', number: 4, shape: { kind: 'path', d: 'M 272 125 L 310 105 L 318 112 L 280 132 Z' }, labelX: 295, labelY: 125 },
-      { id: 'sol', label: 'Sol', number: 1, shape: { kind: 'circle', cx: 70, cy: 60, r: 26 }, labelX: 70, labelY: 65 },
-    ],
-  },
-  {
-    id: 'coracao', title: 'O amor de Deus',
-    regions: [
-      { id: 'fundo', label: 'Fundo', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 260 }, labelX: 35, labelY: 30 },
-      { id: 'coracao', label: 'Coração', number: 5, shape: { kind: 'path', d: 'M 200 220 C 120 160 90 110 110 75 C 130 42 180 48 200 85 C 220 48 270 42 290 75 C 310 110 280 160 200 220 Z' }, labelX: 200, labelY: 130 },
-      { id: 'cruz', label: 'Cruz', number: 1, shape: { kind: 'path', d: 'M 192 105 L 208 105 L 208 125 L 228 125 L 228 141 L 208 141 L 208 185 L 192 185 L 192 141 L 172 141 L 172 125 L 192 125 Z' }, labelX: 200, labelY: 150 },
-      { id: 'raio1', label: 'Brilho', number: 1, shape: { kind: 'path', d: 'M 90 60 L 120 80 L 112 90 L 82 70 Z' }, labelX: 100, labelY: 80 },
-      { id: 'raio2', label: 'Brilho', number: 1, shape: { kind: 'path', d: 'M 310 60 L 280 80 L 288 90 L 318 70 Z' }, labelX: 300, labelY: 80 },
-    ],
-  },
-  {
-    id: 'candelabro', title: 'O candelabro do templo',
-    regions: [
-      { id: 'fundo', label: 'Fundo', number: 3, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 260 }, labelX: 35, labelY: 30 },
-      { id: 'base', label: 'Base', number: 6, shape: { kind: 'path', d: 'M 150 235 L 250 235 L 235 215 L 165 215 Z' }, labelX: 200, labelY: 230 },
-      { id: 'haste', label: 'Haste central', number: 1, shape: { kind: 'rect', x: 193, y: 120, w: 14, h: 95 }, labelX: 200, labelY: 170 },
-      { id: 'braco1', label: 'Braço', number: 1, shape: { kind: 'path', d: 'M 193 200 Q 140 190 140 130 L 152 130 Q 152 180 193 188 Z' }, labelX: 150, labelY: 170 },
-      { id: 'braco2', label: 'Braço', number: 1, shape: { kind: 'path', d: 'M 207 200 Q 260 190 260 130 L 248 130 Q 248 180 207 188 Z' }, labelX: 250, labelY: 170 },
-      { id: 'chama1', label: 'Chama', number: 5, shape: { kind: 'path', d: 'M 146 128 Q 138 108 146 95 Q 154 108 146 128 Z' }, labelX: 146, labelY: 115 },
-      { id: 'chama2', label: 'Chama', number: 5, shape: { kind: 'path', d: 'M 200 118 Q 192 98 200 85 Q 208 98 200 118 Z' }, labelX: 200, labelY: 105 },
-      { id: 'chama3', label: 'Chama', number: 5, shape: { kind: 'path', d: 'M 254 128 Q 246 108 254 95 Q 262 108 254 128 Z' }, labelX: 254, labelY: 115 },
-    ],
-  },
-  {
-    id: 'harpa', title: 'A harpa de Davi',
-    regions: [
-      { id: 'fundo', label: 'Fundo', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 260 }, labelX: 35, labelY: 30 },
-      { id: 'harpa', label: 'Harpa', number: 1, shape: { kind: 'path', d: 'M 150 220 L 150 60 Q 150 45 165 45 L 250 45 Q 300 45 300 95 Q 300 160 240 220 Z' }, labelX: 200, labelY: 80 },
-      { id: 'cordas', label: 'Cordas', number: 6, shape: { kind: 'rect', x: 165, y: 60, w: 55, h: 145 }, labelX: 192, labelY: 140 },
-      { id: 'nota1', label: 'Nota musical', number: 5, shape: { kind: 'circle', cx: 320, cy: 80, r: 14 }, labelX: 320, labelY: 85 },
-      { id: 'nota2', label: 'Nota musical', number: 4, shape: { kind: 'circle', cx: 80, cy: 120, r: 14 }, labelX: 80, labelY: 125 },
-      { id: 'ovelha', label: 'Ovelha', number: 6, shape: { kind: 'ellipse', cx: 90, cy: 210, rx: 34, ry: 22 }, labelX: 90, labelY: 215 },
-    ],
+    details: ['M118 205 Q160 196 200 204', 'M196 160 q8 10 0 20', 'M120 186 q5 4 10 0'],
+    dots: [{ cx: 120, cy: 179, r: 1.6 }, { cx: 130, cy: 179, r: 1.6 }, { cx: 255, cy: 170, r: 4 }],
   },
   {
     id: 'davi', title: 'Davi, o pequeno pastor',
     regions: [
-      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 150 }, labelX: 40, labelY: 30 },
-      { id: 'sol', label: 'Sol', number: 1, shape: { kind: 'circle', cx: 340, cy: 42, r: 26 }, labelX: 340, labelY: 47 },
-      { id: 'campo', label: 'Campo', number: 4, shape: { kind: 'rect', x: 0, y: 150, w: 400, h: 110 }, labelX: 360, labelY: 240 },
-      { id: 'tunica', label: 'Túnica de Davi', number: 5, shape: { kind: 'path', d: 'M 175 95 L 225 95 L 238 185 L 162 185 Z' }, labelX: 200, labelY: 145 },
-      { id: 'cabeca', label: 'Rosto de Davi', number: 6, shape: { kind: 'circle', cx: 200, cy: 72, r: 24 }, labelX: 200, labelY: 77 },
-      { id: 'cajado', label: 'Cajado', number: 6, shape: { kind: 'path', d: 'M 246 60 Q 262 48 262 66 L 256 72 L 252 190 L 244 190 L 248 72 Q 240 68 246 60 Z' }, labelX: 252, labelY: 130 },
-      { id: 'ovelha', label: 'Ovelhinha', number: 6, shape: { kind: 'ellipse', cx: 90, cy: 210, rx: 38, ry: 24 }, labelX: 90, labelY: 215 },
-      { id: 'ovelha-cabeca', label: 'Cabeça da ovelha', number: 3, shape: { kind: 'circle', cx: 128, cy: 200, r: 14 }, labelX: 128, labelY: 205 },
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'sol', label: 'Sol', number: 1, shape: c(340, 45, 26), labelX: 340, labelY: 51 },
+      { id: 'monte1', label: 'Monte do fundo', number: 8, shape: p('M0 170 Q100 100 220 165 Q300 110 400 160 V260 H0 Z'), labelX: 60, labelY: 160 },
+      { id: 'campo', label: 'Campo', number: 4, shape: p('M0 200 Q200 170 400 200 V260 H0 Z'), labelX: 30, labelY: 245 },
+      { id: 'tunica', label: 'Túnica de Davi', number: 3, shape: p('M95 130 Q110 120 125 130 L140 205 H80 Z'), labelX: 110, labelY: 175 },
+      { id: 'rosto', label: 'Rosto de Davi', number: 7, shape: c(110, 112, 17), labelX: 110, labelY: 118 },
+      { id: 'cabelo', label: 'Cabelo', number: 6, shape: p('M93 108 Q95 88 112 90 Q130 90 127 108 Q120 98 110 100 Q100 98 93 108 Z'), labelX: 110, labelY: 86 },
+      { id: 'cajado', label: 'Cajado', number: 6, shape: p('M150 210 V100 Q150 82 166 84 Q178 88 174 102 L168 100 Q170 92 164 92 Q158 92 158 102 V210 Z'), labelX: 165, labelY: 150 },
+      { id: 'ovelha', label: 'Ovelhinha', number: 9, shape: p('M220 200 q-14 -2 -12 -18 q-6 -16 12 -20 q6 -14 22 -8 q14 -10 26 4 q16 2 12 20 q6 16 -10 20 q-8 10 -24 4 q-14 8 -26 -2 Z'), labelX: 245, labelY: 188 },
+      { id: 'cabecaovelha', label: 'Cabeça da ovelha', number: 7, shape: e(288, 166, 14, 11), labelX: 290, labelY: 172 },
+      { id: 'flor', label: 'Flor', number: 10, shape: c(355, 225, 9), labelX: 355, labelY: 229 },
     ],
+    details: ['M104 120 q6 5 12 0', 'M110 130 V205', 'M228 202 v14 M256 204 v14', 'M355 234 v14'],
+    dots: [{ cx: 104, cy: 110, r: 1.8 }, { cx: 116, cy: 110, r: 1.8 }, { cx: 292, cy: 163, r: 1.6 }],
   },
   {
-    id: 'moises-mar', title: 'Moisés abre o mar',
+    id: 'natal', title: 'O nascimento de Jesus',
     regions: [
-      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 120 }, labelX: 40, labelY: 30 },
-      { id: 'mar-esq', label: 'Mar (lado esquerdo)', number: 3, shape: { kind: 'path', d: 'M 0 120 L 150 120 Q 130 190 150 260 L 0 260 Z' }, labelX: 60, labelY: 190 },
-      { id: 'mar-dir', label: 'Mar (lado direito)', number: 3, shape: { kind: 'path', d: 'M 250 120 L 400 120 L 400 260 L 250 260 Q 270 190 250 120 Z' }, labelX: 340, labelY: 190 },
-      { id: 'caminho', label: 'Caminho seco', number: 6, shape: { kind: 'path', d: 'M 150 120 Q 130 190 150 260 L 250 260 Q 270 190 250 120 Z' }, labelX: 200, labelY: 230 },
-      { id: 'tunica', label: 'Túnica de Moisés', number: 5, shape: { kind: 'path', d: 'M 182 90 L 218 90 L 230 165 L 170 165 Z' }, labelX: 200, labelY: 130 },
-      { id: 'cabeca', label: 'Rosto de Moisés', number: 6, shape: { kind: 'circle', cx: 200, cy: 70, r: 20 }, labelX: 200, labelY: 75 },
-      { id: 'vara', label: 'Vara de Moisés', number: 1, shape: { kind: 'path', d: 'M 226 40 L 234 40 L 228 120 L 220 120 Z' }, labelX: 227, labelY: 80 },
-      { id: 'peixe', label: 'Peixinho', number: 4, shape: { kind: 'path', d: 'M 60 150 Q 82 134 104 150 Q 82 166 60 150 Z M 104 150 L 118 141 L 118 159 Z' }, labelX: 84, labelY: 155 },
+      { id: 'ceu', label: 'Céu da noite', number: 11, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'estrela', label: 'Estrela de Belém', number: 1, shape: p('M200 18 L210 46 L240 46 L216 63 L225 92 L200 75 L175 92 L184 63 L160 46 L190 46 Z'), labelX: 200, labelY: 62 },
+      { id: 'chao', label: 'Chão', number: 12, shape: p('M0 220 Q200 205 400 220 V260 H0 Z'), labelX: 30, labelY: 248 },
+      { id: 'parede', label: 'Estábulo', number: 6, shape: p('M95 140 H305 V225 H95 Z'), labelX: 115, labelY: 165 },
+      { id: 'telhado', label: 'Telhado', number: 5, shape: p('M80 145 L200 98 L320 145 Z'), labelX: 200, labelY: 132 },
+      { id: 'brilho', label: 'Luz ao redor', number: 1, shape: c(200, 182, 34), labelX: 172, labelY: 162 },
+      { id: 'manjedoura', label: 'Manjedoura', number: 12, shape: p('M160 190 H240 L228 222 H172 Z'), labelX: 200, labelY: 214 },
+      { id: 'manta', label: 'Mantinha do bebê', number: 2, shape: p('M170 190 Q200 172 230 190 Z'), labelX: 210, labelY: 187 },
+      { id: 'bebe', label: 'Rostinho de Jesus', number: 7, shape: c(182, 182, 10), labelX: 182, labelY: 186 },
     ],
+    details: ['M120 140 V225 M280 140 V225', 'M178 184 q4 3 8 0', 'M172 222 l-6 6 M228 222 l6 6'],
+    dots: [{ cx: 179, cy: 180, r: 1.3 }, { cx: 185, cy: 180, r: 1.3 }, { cx: 60, cy: 40, r: 2 }, { cx: 330, cy: 30, r: 2 }, { cx: 360, cy: 80, r: 2 }, { cx: 40, cy: 100, r: 2 }],
   },
   {
-    id: 'jonas-mar', title: 'Jonas e o grande peixe',
+    id: 'pomba', title: 'A pomba da paz',
     regions: [
-      { id: 'ceu', label: 'Céu', number: 2, shape: { kind: 'rect', x: 0, y: 0, w: 400, h: 110 }, labelX: 40, labelY: 30 },
-      { id: 'lua', label: 'Lua', number: 1, shape: { kind: 'circle', cx: 335, cy: 42, r: 22 }, labelX: 335, labelY: 47 },
-      { id: 'mar', label: 'Mar', number: 3, shape: { kind: 'rect', x: 0, y: 110, w: 400, h: 150 }, labelX: 360, labelY: 240 },
-      { id: 'peixao', label: 'Grande peixe', number: 6, shape: { kind: 'path', d: 'M 90 190 Q 190 130 290 190 Q 190 250 90 190 Z M 290 190 L 335 165 L 335 215 Z' }, labelX: 190, labelY: 195 },
-      { id: 'barco', label: 'Barco', number: 5, shape: { kind: 'path', d: 'M 40 110 L 110 110 L 98 135 L 52 135 Z' }, labelX: 75, labelY: 128 },
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'sol', label: 'Sol', number: 1, shape: c(70, 60, 28), labelX: 70, labelY: 66 },
+      { id: 'nuvem1', label: 'Nuvem', number: 9, shape: CLOUD(270, 60), labelX: 310, labelY: 55 },
+      { id: 'nuvem2', label: 'Nuvem', number: 9, shape: CLOUD(30, 220), labelX: 70, labelY: 215 },
+      { id: 'asa2', label: 'Asa de trás', number: 2, shape: p('M210 130 Q240 70 290 60 Q270 110 232 140 Z'), labelX: 255, labelY: 95 },
+      { id: 'corpo', label: 'Corpo da pomba', number: 9, shape: p('M120 160 Q140 120 200 125 Q240 128 262 110 Q290 105 292 125 Q285 140 268 150 Q230 185 170 180 L120 200 L135 172 Z'), labelX: 200, labelY: 158 },
+      { id: 'asa', label: 'Asa da frente', number: 9, shape: p('M180 140 Q160 80 110 70 Q120 120 160 160 Z'), labelX: 145, labelY: 110 },
+      { id: 'bico', label: 'Bico', number: 5, shape: p('M291 120 L308 124 L290 130 Z'), labelX: 312, labelY: 140 },
+      { id: 'ramo', label: 'Raminho de oliveira', number: 8, shape: p('M296 128 Q320 140 340 150 L336 154 Q316 146 294 134 Z'), labelX: 325, labelY: 168 },
+      { id: 'folha1', label: 'Folha', number: 4, shape: e(322, 134, 9, 4), labelX: 322, labelY: 128 },
+      { id: 'folha2', label: 'Folha', number: 4, shape: e(334, 162, 9, 4), labelX: 344, labelY: 176 },
     ],
+    details: ['M140 100 q20 10 30 30', 'M128 86 q20 10 36 34', 'M200 160 q20 4 40 -6'],
+    dots: [{ cx: 278, cy: 117, r: 2.2 }],
+  },
+  {
+    id: 'paes', title: 'Os cinco pães e dois peixinhos',
+    regions: [
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(150), labelX: 30, labelY: 30 },
+      { id: 'monte', label: 'Monte', number: 4, shape: p('M0 150 Q200 100 400 150 V260 H0 Z'), labelX: 360, labelY: 160 },
+      { id: 'toalha', label: 'Toalha', number: 9, shape: p('M60 215 L110 165 H290 L340 215 Z'), labelX: 80, labelY: 207 },
+      { id: 'cesta', label: 'Cesta', number: 6, shape: p('M130 150 H270 Q268 200 240 205 H160 Q132 200 130 150 Z'), labelX: 200, labelY: 192 },
+      { id: 'pao1', label: 'Pão', number: 5, shape: e(155, 145, 26, 15), labelX: 155, labelY: 150 },
+      { id: 'pao2', label: 'Pão', number: 1, shape: e(200, 138, 26, 15), labelX: 200, labelY: 143 },
+      { id: 'pao3', label: 'Pão', number: 5, shape: e(245, 145, 26, 15), labelX: 245, labelY: 150 },
+      { id: 'peixe1', label: 'Peixinho', number: 3, shape: p('M70 230 Q95 212 125 230 Q95 248 70 230 Z M125 230 L142 219 L142 241 Z'), labelX: 98, labelY: 235 },
+      { id: 'peixe2', label: 'Peixinho', number: 2, shape: p('M260 232 Q288 214 318 232 Q288 250 260 232 Z M318 232 L336 221 L336 243 Z'), labelX: 290, labelY: 237 },
+      { id: 'sol', label: 'Sol', number: 1, shape: c(340, 45, 24), labelX: 340, labelY: 51 },
+    ],
+    details: ['M140 165 Q200 178 262 165', 'M145 180 Q200 192 255 180', 'M145 140 q10 -6 20 0 M190 133 q10 -6 20 0 M235 140 q10 -6 20 0'],
+    dots: [{ cx: 80, cy: 228, r: 2 }, { cx: 270, cy: 230, r: 2 }],
+  },
+  {
+    id: 'mar-vermelho', title: 'Moisés abre o mar',
+    regions: [
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(260), labelX: 200, labelY: 30 },
+      { id: 'agua1', label: 'Parede de água (esquerda)', number: 3, shape: p('M0 40 Q40 30 70 50 Q100 70 120 60 Q140 150 150 260 H0 Z'), labelX: 50, labelY: 160 },
+      { id: 'agua2', label: 'Parede de água (direita)', number: 3, shape: p('M400 40 Q360 30 330 50 Q300 70 280 60 Q260 150 250 260 H400 Z'), labelX: 350, labelY: 160 },
+      { id: 'espuma1', label: 'Espuma', number: 9, shape: p('M0 40 Q40 30 70 50 Q100 70 120 60 Q100 82 70 66 Q40 46 0 58 Z'), labelX: 30, labelY: 72 },
+      { id: 'espuma2', label: 'Espuma', number: 9, shape: p('M400 40 Q360 30 330 50 Q300 70 280 60 Q300 82 330 66 Q360 46 400 58 Z'), labelX: 370, labelY: 72 },
+      { id: 'caminho', label: 'Caminho de areia', number: 12, shape: p('M120 60 Q200 80 280 60 Q260 150 250 260 H150 Q140 150 120 60 Z'), labelX: 200, labelY: 245 },
+      { id: 'manto', label: 'Manto de Moisés', number: 10, shape: p('M185 150 Q200 140 215 150 L225 225 H175 Z'), labelX: 200, labelY: 200 },
+      { id: 'rosto', label: 'Rosto de Moisés', number: 7, shape: c(200, 132, 14), labelX: 200, labelY: 137 },
+      { id: 'barba', label: 'Barba', number: 9, shape: p('M188 138 Q200 160 212 138 Q206 146 200 146 Q194 146 188 138 Z'), labelX: 228, labelY: 150 },
+      { id: 'cajado', label: 'Cajado', number: 6, shape: p('M228 225 L232 96 L238 96 L236 225 Z'), labelX: 246, labelY: 120 },
+    ],
+    details: ['M30 110 q15 -8 30 0 M40 190 q15 -8 30 0 M330 110 q15 -8 30 0 M330 190 q15 -8 30 0', 'M200 150 V225', 'M215 160 L232 140'],
+    dots: [{ cx: 195, cy: 130, r: 1.6 }, { cx: 205, cy: 130, r: 1.6 }],
+  },
+  {
+    id: 'criacao', title: 'O jardim da criação',
+    regions: [
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'sol', label: 'Sol', number: 1, shape: c(345, 45, 26), labelX: 345, labelY: 51 },
+      { id: 'grama', label: 'Grama', number: 4, shape: p('M0 190 Q200 165 400 190 V260 H0 Z'), labelX: 30, labelY: 245 },
+      { id: 'rio', label: 'Rio', number: 3, shape: p('M240 260 Q250 230 290 215 Q330 200 400 205 V225 Q340 222 305 236 Q280 248 275 260 Z'), labelX: 330, labelY: 222 },
+      { id: 'tronco', label: 'Tronco da árvore', number: 6, shape: p('M95 200 Q105 160 100 120 H130 Q125 160 135 200 Z'), labelX: 116, labelY: 175 },
+      { id: 'copa', label: 'Copa da árvore', number: 8, shape: p('M60 120 Q40 80 75 65 Q85 30 120 38 Q155 25 168 62 Q195 80 172 118 Q150 132 115 125 Q80 135 60 120 Z'), labelX: 116, labelY: 90 },
+      { id: 'fruta1', label: 'Fruta', number: 10, shape: c(88, 98, 8), labelX: 88, labelY: 102 },
+      { id: 'fruta2', label: 'Fruta', number: 10, shape: c(145, 80, 8), labelX: 145, labelY: 84 },
+      { id: 'flor1', label: 'Flor', number: 1, shape: c(200, 215, 11), labelX: 200, labelY: 219 },
+      { id: 'flor2', label: 'Flor', number: 5, shape: c(170, 232, 9), labelX: 170, labelY: 236 },
+      { id: 'borboleta', label: 'Borboleta', number: 5, shape: p('M240 120 Q220 95 230 90 Q242 92 248 118 Q256 92 268 90 Q278 95 256 120 Q270 140 260 145 Q250 140 248 124 Q246 140 236 145 Q226 140 240 120 Z'), labelX: 248, labelY: 160 },
+    ],
+    details: ['M200 226 v20 M170 241 v14', 'M248 100 v30'],
+    dots: [{ cx: 200, cy: 215, r: 3 }, { cx: 170, cy: 232, r: 2.5 }],
+  },
+  {
+    id: 'daniel', title: 'Daniel e o leão manso',
+    regions: [
+      { id: 'parede', label: 'Parede da cova', number: 12, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'luz', label: 'Luz do céu', number: 1, shape: p('M150 0 H250 L300 200 H100 Z'), labelX: 200, labelY: 40 },
+      { id: 'chao', label: 'Chão', number: 6, shape: p('M0 210 Q200 195 400 210 V260 H0 Z'), labelX: 30, labelY: 248 },
+      { id: 'juba', label: 'Juba do leão', number: 5, shape: p('M245 110 q-4 -22 16 -28 q10 -18 30 -8 q22 -6 26 16 q18 12 6 30 q6 22 -16 26 q-12 16 -30 6 q-22 4 -26 -18 q-14 -10 -6 -24 Z'), labelX: 240, labelY: 100 },
+      { id: 'corpoleao', label: 'Corpo do leão', number: 1, shape: p('M260 150 Q300 145 345 165 Q365 185 350 212 H262 Q250 185 260 150 Z'), labelX: 320, labelY: 190 },
+      { id: 'cabecaleao', label: 'Cara do leão', number: 1, shape: c(282, 116, 22), labelX: 282, labelY: 132 },
+      { id: 'tunica', label: 'Túnica de Daniel', number: 3, shape: p('M115 130 Q130 120 145 130 L160 212 H100 Z'), labelX: 130, labelY: 180 },
+      { id: 'rosto', label: 'Rosto de Daniel', number: 7, shape: c(130, 112, 16), labelX: 130, labelY: 118 },
+      { id: 'cabelo', label: 'Cabelo', number: 6, shape: p('M114 108 Q116 90 132 92 Q148 92 146 108 Q140 100 130 101 Q120 100 114 108 Z'), labelX: 108, labelY: 92 },
+    ],
+    details: ['M275 124 q7 6 14 0', 'M282 118 v6', 'M124 120 q6 5 12 0', 'M40 60 h40 v30 h-40 Z M340 40 h40 v30 h-40 Z', 'M352 212 q24 -10 30 -32'],
+    dots: [{ cx: 275, cy: 110, r: 2 }, { cx: 289, cy: 110, r: 2 }, { cx: 124, cy: 110, r: 1.7 }, { cx: 136, cy: 110, r: 1.7 }],
+  },
+  {
+    id: 'biblia', title: 'A Bíblia e a cruz',
+    regions: [
+      { id: 'fundo', label: 'Fundo', number: 2, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'raios', label: 'Raios de luz', number: 1, shape: p('M200 110 L140 0 H170 Z M200 110 L230 0 H260 Z M200 110 L60 20 L80 0 Z M200 110 L320 0 L340 20 Z'), labelX: 155, labelY: 22 },
+      { id: 'cruz', label: 'Cruz', number: 6, shape: p('M190 30 H210 V60 H236 V80 H210 V140 H190 V80 H164 V60 H190 Z'), labelX: 200, labelY: 76 },
+      { id: 'capa', label: 'Capa da Bíblia', number: 11, shape: p('M70 160 Q135 140 200 160 Q265 140 330 160 V235 Q265 215 200 235 Q135 215 70 235 Z'), labelX: 85, labelY: 230 },
+      { id: 'pagina1', label: 'Página da esquerda', number: 9, shape: p('M80 150 Q140 132 198 152 V222 Q140 204 80 222 Z'), labelX: 140, labelY: 190 },
+      { id: 'pagina2', label: 'Página da direita', number: 9, shape: p('M202 152 Q260 132 320 150 V222 Q260 204 202 222 Z'), labelX: 262, labelY: 190 },
+      { id: 'coracao', label: 'Coração', number: 10, shape: p('M200 252 Q180 240 186 232 Q192 226 200 234 Q208 226 214 232 Q220 240 200 252 Z'), labelX: 230, labelY: 252 },
+    ],
+    details: ['M95 165 q45 -12 90 0 M95 180 q45 -12 90 0 M95 195 q45 -12 90 0', 'M215 165 q45 -12 90 0 M215 180 q45 -12 90 0 M215 195 q45 -12 90 0'],
+  },
+  {
+    id: 'igreja', title: 'A igrejinha na colina',
+    regions: [
+      { id: 'ceu', label: 'Céu', number: 2, shape: SKY(260), labelX: 30, labelY: 30 },
+      { id: 'sol', label: 'Sol', number: 1, shape: c(60, 50, 24), labelX: 60, labelY: 56 },
+      { id: 'nuvem', label: 'Nuvem', number: 9, shape: CLOUD(290, 60), labelX: 330, labelY: 55 },
+      { id: 'colina', label: 'Colina', number: 4, shape: p('M0 220 Q200 150 400 220 V260 H0 Z'), labelX: 40, labelY: 245 },
+      { id: 'torre', label: 'Torre', number: 9, shape: p('M180 110 H220 V200 H180 Z'), labelX: 200, labelY: 140 },
+      { id: 'pontatorre', label: 'Telhado da torre', number: 10, shape: p('M174 112 L200 78 L226 112 Z'), labelX: 200, labelY: 106 },
+      { id: 'cruz', label: 'Cruz', number: 1, shape: p('M197 52 H203 V60 H211 V66 H203 V80 H197 V66 H189 V60 H197 Z'), labelX: 222, labelY: 62 },
+      { id: 'nave', label: 'Paredes da igreja', number: 12, shape: p('M140 160 H260 V210 H140 Z'), labelX: 158, labelY: 195 },
+      { id: 'telhado', label: 'Telhado', number: 10, shape: p('M130 162 L160 135 H240 L270 162 Z'), labelX: 250, labelY: 155 },
+      { id: 'porta', label: 'Porta', number: 6, shape: p('M188 210 V185 Q200 172 212 185 V210 Z'), labelX: 200, labelY: 202 },
+      { id: 'janela', label: 'Janela redonda', number: 2, shape: c(200, 125, 8), labelX: 228, labelY: 128 },
+    ],
+    details: ['M155 175 h14 v14 h-14 Z M231 175 h14 v14 h-14 Z', 'M200 185 V210'],
   },
 ];
 

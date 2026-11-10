@@ -2,13 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Puzzle, Palette, Search, Flag, Brain, Ship, Shield, Layers, Music, Play, Pause, Volume2, VolumeX,
   RotateCcw, Undo2, Sparkles, Shapes,
+  Eraser,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import {
   MAZES, mazeStart, mazeMove, type MazeState,
   DIFFERENCE_SETS, differencesOf, differencesProgress,
   PUZZLE_SCENES, PUZZLE_LEVELS, shufflePuzzleGrid, puzzleSolved,
-  COLORING_SHEETS, PAINT_BY_NUMBER, FREE_COLORS, type ColoringSheet,
+  COLORING_SHEETS, PAINT_BY_NUMBER, FREE_COLORS, FREE_COLOR_GROUPS, colorName, type ColoringSheet,
   dealMemory, dealNoah, NOAH_PAIR_OPTIONS,
   ARMOR_PIECES, ARMOR_ZONES,
 } from '@/lib/bible-fun';
@@ -300,7 +301,7 @@ function BibleColoring() {
   return (
     <div className="kid-card">
       <h3><Palette />Colorir — {sheet.title}</h3>
-      <p className="quiz-hint">Escolha uma cor e toque nas partes do desenho para pintar. No modo por números, cada parte tem um número e uma cor da legenda.</p>
+      <p className="quiz-hint">1. Escolha um desenho. 2. Toque numa cor. 3. Toque numa parte do desenho para pintar.</p>
       <div className="scene-picker" role="group" aria-label="Escolha o desenho">
         {COLORING_SHEETS.map(s => (
           <button key={s.id} className="scene-chip" data-active={sheetId === s.id} onClick={() => pickSheet(s.id)}>{s.title}</button>
@@ -310,11 +311,29 @@ function BibleColoring() {
         <Button variant={mode === 'livre' ? 'ink' : 'outline'} size="sm" onClick={() => setMode('livre')}>Pintura livre</Button>
         <Button variant={mode === 'numeros' ? 'ink' : 'outline'} size="sm" onClick={() => { setMode('numeros'); setColor(PAINT_BY_NUMBER[0]!.color); }}>Pintura por números</Button>
       </div>
-      <div className="color-palette" role="group" aria-label="Cores">
-        {palette.map(c => (
-          <button key={c} className="color-dot" data-active={color === c} style={{ background: c }} onClick={() => { setColor(c); gameSounds.play('colorir', 'select'); }} aria-label={`Cor ${c}`} />
-        ))}
+      <div className="color-current" aria-live="polite">
+        <span className="color-current-swatch" style={{ background: color }} />Cor escolhida: <strong>{colorName(color)}</strong>
       </div>
+      {mode === 'livre' ? (
+        <div className="color-groups">
+          {FREE_COLOR_GROUPS.map(g => (
+            <div key={g.name} className="color-group" role="group" aria-label={g.name}>
+              <span className="color-group-name">{g.name}</span>
+              <div className="color-palette">
+                {g.colors.map(cc => (
+                  <button key={cc.color} className="color-dot" data-active={color === cc.color} aria-pressed={color === cc.color} style={{ background: cc.color }} onClick={() => { setColor(cc.color); gameSounds.play('colorir', 'select'); }} aria-label={cc.name} title={cc.name} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="color-palette" role="group" aria-label="Cores numeradas">
+          {PAINT_BY_NUMBER.map(pp => (
+            <button key={pp.n} className="color-dot color-dot-num" data-active={color === pp.color} aria-pressed={color === pp.color} style={{ background: pp.color }} onClick={() => { setColor(pp.color); gameSounds.play('colorir', 'select'); }} aria-label={`${pp.n} — ${pp.name}`} title={pp.name}><span>{pp.n}</span></button>
+          ))}
+        </div>
+      )}
       {mode === 'numeros' && (
         <div className="paint-legend">
           {PAINT_BY_NUMBER.map(p => <span key={p.n}><i style={{ background: p.color }} />{p.n} = {p.name}</span>)}
@@ -323,13 +342,15 @@ function BibleColoring() {
       <svg viewBox="0 0 400 260" className="coloring-sheet" role="img" aria-label={`Desenho para colorir: ${sheet.title}`}>
         {sheet.regions.map(r => (
           <g key={r.id} onClick={() => paint(r.id, r.number)} style={{ cursor: 'pointer' }}>
-            {r.shape.kind === 'rect' && <rect x={r.shape.x} y={r.shape.y} width={r.shape.w} height={r.shape.h} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
-            {r.shape.kind === 'circle' && <circle cx={r.shape.cx} cy={r.shape.cy} r={r.shape.r} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
-            {r.shape.kind === 'ellipse' && <ellipse cx={r.shape.cx} cy={r.shape.cy} rx={r.shape.rx} ry={r.shape.ry} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
-            {r.shape.kind === 'path' && <path d={r.shape.d} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2" />}
+            {r.shape.kind === 'rect' && <rect x={r.shape.x} y={r.shape.y} width={r.shape.w} height={r.shape.h} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
+            {r.shape.kind === 'circle' && <circle cx={r.shape.cx} cy={r.shape.cy} r={r.shape.r} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
+            {r.shape.kind === 'ellipse' && <ellipse cx={r.shape.cx} cy={r.shape.cy} rx={r.shape.rx} ry={r.shape.ry} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
+            {r.shape.kind === 'path' && <path d={r.shape.d} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
             <title>{r.label}</title>
           </g>
         ))}
+        {sheet.details?.map((d, i) => <path key={`d${i}`} d={d} fill="none" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />)}
+        {sheet.dots?.map((d, i) => <circle key={`o${i}`} cx={d.cx} cy={d.cy} r={d.r} fill="#1a1a1a" pointerEvents="none" />)}
         {mode === 'numeros' && sheet.regions.map(r => (
           <text key={r.id} x={r.labelX} y={r.labelY} textAnchor="middle" fontSize="20" fontWeight="bold" fill="#1a1a1a" stroke="#fdfaf3" strokeWidth="3" paintOrder="stroke" pointerEvents="none">
             {fills[r.id] ? '' : r.number}
@@ -338,8 +359,9 @@ function BibleColoring() {
       </svg>
       {done && <p className="kid-win">🎉 Ficou lindo! Você completou a pintura por números!</p>}
       <div className="puzzle-levels">
-        <Button variant="outline" size="sm" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
-        <Button variant="outline" size="sm" onClick={clear}><RotateCcw />Limpar desenho</Button>
+        <Button variant="outline" size="lg" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
+        <Button variant="outline" size="lg" onClick={clear}><Eraser />Limpar desenho</Button>
+        <Button variant="outline" size="lg" onClick={() => { setFills({}); setHistory([]); }}><RotateCcw />Recomeçar</Button>
       </div>
     </div>
   );
@@ -818,7 +840,7 @@ function BibleSolitaire() {
       <div className="puzzle-levels">
         <Button variant={!challenge ? 'ink' : 'outline'} size="sm" onClick={() => restart(false)}>Versão simples</Button>
         <Button variant={challenge ? 'ink' : 'outline'} size="sm" onClick={() => restart(true)}>Desafio</Button>
-        <Button variant="outline" size="sm" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
+        <Button variant="outline" size="lg" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
         <Button variant="outline" size="sm" onClick={() => restart()}><RotateCcw />Reiniciar</Button>
         <Button variant="outline" size="sm" onClick={() => apply(autoFoundation(state))}><Sparkles />Enviar à fundação</Button>
       </div>

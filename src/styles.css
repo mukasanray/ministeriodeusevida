@@ -597,12 +597,19 @@
 .jigsaw-zoom-close { color:#fff; font-size:13px; opacity:0.8; }
 
 .color-palette { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-.color-dot { width:34px; height:34px; border-radius:9999px; border:2px solid var(--border); cursor:pointer; padding:0; }
+.color-dot { width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; border:2px solid var(--border); cursor:pointer; padding:0; }
 .color-dot[data-active="true"] { border-color:var(--foreground); box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 50%,transparent); }
 .paint-legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted-foreground); margin-bottom:12px; }
 .paint-legend span { display:inline-flex; align-items:center; gap:6px; }
 .paint-legend i { width:14px; height:14px; border-radius:4px; display:inline-block; border:1px solid var(--border); }
-.coloring-sheet { width:100%; max-width:420px; display:block; margin:0 auto 14px; border-radius:14px; border:1px solid var(--border); }
+.color-dot-num span { font-weight:800; font-size:14px; color:#1a1a1a; background:rgba(255,255,255,.85); border-radius:9999px; min-width:22px; line-height:22px; }
+.color-dot[data-active="true"] { transform:scale(1.12); border-width:3px; }
+.color-current { display:flex; align-items:center; gap:10px; font-size:15px; margin-bottom:10px; }
+.color-current-swatch { width:30px; height:30px; border-radius:8px; border:2px solid var(--foreground); display:inline-block; }
+.color-groups { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:6px 16px; margin-bottom:12px; }
+.color-group-name { display:block; font-size:12px; font-weight:700; color:var(--muted-foreground); margin-bottom:4px; }
+.color-group .color-palette { margin-bottom:6px; }
+.coloring-sheet { width:100%; max-width:640px; background:#fdfaf3; display:block; margin:0 auto 14px; border-radius:14px; border:1px solid var(--border); }
 .coloring-sheet rect, .coloring-sheet circle, .coloring-sheet path { cursor:pointer; }
 
 .errors-progress { font-weight:700; color:var(--gold-deep); margin:0 0 12px; }
