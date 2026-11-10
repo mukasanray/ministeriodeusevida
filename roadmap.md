@@ -1,5 +1,9 @@
 # Ministério Deus é Vida
 
+## Armadura de Deus — 10/11/2026
+- [x] Guerreiro 3D vestido harmonizado com as peças originais; seis encaixes proporcionais sem deformação, com rosto preservado sob o capacete.
+- [x] Seleção, seis encaixes, conclusão e reinício verificados no navegador em 1280, 768 e 360px, incluindo toque; sem transbordamento ou erros. 32 testes aprovados. Aparelhos físicos não testados.
+
 ## Revisão dos jogos — 10/11/2026
 - [x] Corrigir enquadramento, elementos e seleção das sete diferenças nos dez cenários existentes: fundo inteiro 3:2, sem faixa cobrindo a cena, elementos proporcionais e marcadores sem preenchimento.
 - [x] Revisar na tela os onze desenhos do Colorir, ampliar cores para 48px, permitir ampliar o desenho e corrigir árvores escondidas pelo terreno, sem trocar a coleção.

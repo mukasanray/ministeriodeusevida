@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useId } from 'react';
 import {
   Puzzle, Palette, Search, Flag, Brain, Ship, Shield, Layers, Music, Play, Pause, Volume2, VolumeX,
   RotateCcw, Undo2, Sparkles, Shapes,
@@ -28,6 +29,7 @@ import sceneArca from '@/assets/scene-arca.jpg';
 import sceneNatal from '@/assets/scene-natal.jpg';
 import sceneMar from '@/assets/scene-mar-vermelho.jpg';
 import scenePaes from '@/assets/scene-paes.jpg';
+import armorWarrior from '@/assets/armor-warrior.png';
 
 const PUZZLE_IMAGES: Record<string, string> = {
   jonas: sceneJonas,
@@ -646,7 +648,15 @@ function NoahArk() {
 
 // ---------------- Armadura de Deus ----------------
 
+// Alpha bounds crop only empty margins; the original equipment pixels stay unchanged.
+const ARMOR_ART_BOUNDS: Record<string, string> = {
+  couraca: '69 66 663 688', capacete: '186 37 444 712',
+  calcados: '43 97 730 626', cinto: '39 164 736 467',
+  escudo: '99 66 618 636', espada: '272 25 271 754',
+};
+
 function ArmorOfGod() {
+  const faceClip = useId();
   const [selected, setSelected] = useState<string | null>(null);
   const [placed, setPlaced] = useState<Record<string, string>>({}); // zoneId -> pieceId
   const [lastPlaced, setLastPlaced] = useState<string | null>(null);
@@ -662,7 +672,8 @@ function ArmorOfGod() {
 
   const tapZone = (zoneId: string) => {
     if (!selected) { setHint('Primeiro toque em uma peça da armadura.'); return; }
-    const piece = ARMOR_PIECES.find(p => p.id === selected)!;
+    const piece = ARMOR_PIECES.find(p => p.id === selected);
+    if (!piece) return;
     if (piece.zone === zoneId) {
       const next = { ...placed, [zoneId]: selected };
       setPlaced(next);
@@ -684,57 +695,33 @@ function ArmorOfGod() {
       <h3><Shield />A armadura de Deus</h3>
       <p className="quiz-hint">Vista o menino com a armadura completa de Deus (Efésios 6:10–18). Toque em uma peça e depois no lugar certo do corpo.</p>
       <div className="armor-layout">
-        <div className="armor-figure" role="img" aria-label="Menino vestido, pronto para receber as peças da armadura">
-          <svg viewBox="0 0 200 260" aria-hidden="true">
-            {/* cabelo atrás */}
-            <path d="M 78 34 Q 76 10 100 8 Q 124 10 122 34 Q 124 20 100 18 Q 76 20 78 34 Z" fill="#4a3520" />
-            {/* rosto */}
-            <circle cx="100" cy="34" r="21" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="2" />
-            {/* cabelo franja */}
-            <path d="M 80 30 Q 82 14 100 13 Q 118 14 120 30 Q 112 20 100 20 Q 88 20 80 30 Z" fill="#4a3520" />
-            {/* sobrancelhas, olhos, nariz e sorriso */}
-            <path d="M 88 28 Q 93 26 97 28" stroke="#4a3520" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-            <path d="M 103 28 Q 107 26 112 28" stroke="#4a3520" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-            <circle cx="93" cy="33" r="2.4" fill="var(--coloring-ink)" /><circle cx="107" cy="33" r="2.4" fill="var(--coloring-ink)" />
-            <circle cx="94" cy="32" r="0.8" fill="#ffffff" /><circle cx="108" cy="32" r="0.8" fill="#ffffff" />
-            <path d="M 99 36 Q 100 38 101 36" stroke="#c98f5f" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-            <path d="M 93 42 Q 100 47 107 42" stroke="var(--coloring-ink)" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-            {/* bochechas rosadas */}
-            <circle cx="86" cy="40" r="3" fill="#f2b8a0" opacity="0.7" />
-            <circle cx="114" cy="40" r="3" fill="#f2b8a0" opacity="0.7" />
-            {/* pescoço */}
-            <rect x="94" y="52" width="12" height="8" rx="3" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="1.5" />
-            {/* túnica (roupa-base opaca) com gola, pregas e barra */}
-            <path d="M 78 60 L 122 60 L 133 132 Q 100 140 67 132 Z" fill="#7ec3f0" stroke="var(--coloring-ink)" strokeWidth="2" />
-            <path d="M 90 60 Q 100 68 110 60" fill="none" stroke="var(--coloring-ink)" strokeWidth="1.6" />
-            <path d="M 88 78 L 86 126 M 100 80 L 100 130 M 112 78 L 114 126" stroke="#5aa3d8" strokeWidth="1.6" fill="none" />
-            <path d="M 67 132 Q 100 140 133 132" fill="none" stroke="#2b6cb0" strokeWidth="2.4" />
-            {/* faixa da cintura da túnica */}
-            <path d="M 74 100 Q 100 106 126 100 L 126 108 Q 100 114 74 108 Z" fill="#d9a417" stroke="var(--coloring-ink)" strokeWidth="1.6" />
-            {/* braços com mangas */}
-            <path d="M 78 62 L 54 98 L 63 105 L 85 72 Z" fill="#7ec3f0" stroke="var(--coloring-ink)" strokeWidth="2" />
-            <path d="M 122 62 L 146 98 L 137 105 L 115 72 Z" fill="#7ec3f0" stroke="var(--coloring-ink)" strokeWidth="2" />
-            <path d="M 54 98 L 63 105 M 146 98 L 137 105" stroke="#2b6cb0" strokeWidth="2" />
-            {/* mãos */}
-            <circle cx="59" cy="104" r="7.5" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="2" />
-            <circle cx="141" cy="104" r="7.5" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="2" />
-            {/* pernas (calça da túnica) */}
-            <path d="M 80 134 L 79 198 L 94 198 L 96 136 Z" fill="#e8dfc8" stroke="var(--coloring-ink)" strokeWidth="2" />
-            <path d="M 104 136 L 106 198 L 121 198 L 120 134 Z" fill="#e8dfc8" stroke="var(--coloring-ink)" strokeWidth="2" />
-            {/* sandálias com tiras */}
-            <path d="M 76 198 L 97 198 L 97 210 Q 86 214 76 210 Z" fill="#8a6d4b" stroke="var(--coloring-ink)" strokeWidth="2" />
-            <path d="M 103 198 L 124 198 L 124 210 Q 114 214 103 210 Z" fill="#8a6d4b" stroke="var(--coloring-ink)" strokeWidth="2" />
-            <path d="M 79 202 L 94 202 M 106 202 L 121 202" stroke="#5c4326" strokeWidth="1.6" />
-          </svg>
+        <div className="armor-figure" role="group" aria-label="Guerreiro vestido, pronto para receber as peças da armadura">
+          <img className="armor-warrior" src={armorWarrior} alt="Guerreiro com túnica azul e calça opaca" draggable={false} />
           {ARMOR_ZONES.map(z => {
-            const pieceId = placed[z.id];
-            const piece = ARMOR_PIECES.find(p => p.id === pieceId);
+            const piece = ARMOR_PIECES.find(p => p.id === placed[z.id]);
+            const art = piece && gameArt(piece.art);
+            const bounds = piece && ARMOR_ART_BOUNDS[piece.id];
             return (
-              <button key={z.id} className="armor-zone" data-filled={!!piece} data-target={selected !== null && !piece}
-                style={{ left: `${z.x}%`, top: `${z.y}%` }} onClick={() => tapZone(z.id)}
-                aria-label={piece ? `${z.label}: ${piece.name} colocada` : `${z.label}: toque para colocar a peça selecionada`}>
-                {piece ? (gameArt(piece.art) ? <ArtImg art={piece.art} className="armor-art" /> : piece.emoji) : <span className="armor-zone-plus">+</span>}
-              </button>
+              <div key={z.id}>
+                {art && bounds && (
+                  <svg className="armor-equipped" data-piece={piece.id} aria-hidden="true"
+                    style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.width}%`, height: `${z.height}%` }}
+                    viewBox={bounds} preserveAspectRatio="xMidYMid meet">
+                    <image href={art} width="816" height="816" />
+                  </svg>
+                )}
+                {piece?.id === 'capacete' && (
+                  <svg className="armor-face" viewBox="0 0 1024 1536" aria-hidden="true">
+                    <defs><clipPath id={faceClip}><ellipse cx="506" cy="285" rx="47" ry="66" /></clipPath></defs>
+                    <image href={armorWarrior} width="1024" height="1536" clipPath={`url(#${faceClip})`} />
+                  </svg>
+                )}
+                <Button variant="ghost" className="armor-zone" data-filled={!!piece} data-target={selected !== null && !piece}
+                  style={{ left: `${z.x}%`, top: `${z.y}%` }} onClick={() => tapZone(z.id)} disabled={!!piece}
+                  aria-label={piece ? `${z.label}: ${piece.name} colocada` : `${z.label}: toque para colocar a peça selecionada`}>
+                  {!piece && <span className="armor-zone-plus" aria-hidden="true">+</span>}
+                </Button>
+              </div>
             );
           })}
         </div>
@@ -743,10 +730,10 @@ function ArmorOfGod() {
             {ARMOR_PIECES.map(p => {
               const isPlaced = Object.values(placed).includes(p.id);
               return (
-                <button key={p.id} className="armor-piece" data-selected={selected === p.id} data-placed={isPlaced}
+                <Button variant="outline" key={p.id} className="armor-piece" data-selected={selected === p.id} data-placed={isPlaced}
                   onClick={() => tapPiece(p.id)} disabled={isPlaced} aria-label={`Peça: ${p.name}`}>
                   <span aria-hidden="true">{gameArt(p.art) ? <ArtImg art={p.art} className="armor-art" /> : p.emoji}</span>{p.name}
-                </button>
+                </Button>
               );
             })}
           </div>

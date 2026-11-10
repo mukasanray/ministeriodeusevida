@@ -1002,11 +1002,12 @@ export const ARMOR_PIECES: ArmorPiece[] = [
   { id: 'espada', name: 'Espada do Espírito', emoji: '🗡️', art: 'espada', zone: 'mão', explanation: 'A espada do Espírito é a Palavra de Deus, a Bíblia.', reference: 'Efésios 6:17' },
 ];
 
-export const ARMOR_ZONES: { id: string; label: string; x: number; y: number }[] = [
-  { id: 'cabeça', label: 'Cabeça', x: 50, y: 12 },
-  { id: 'peito', label: 'Peito', x: 50, y: 34 },
-  { id: 'cintura', label: 'Cintura', x: 50, y: 48 },
-  { id: 'braço', label: 'Braço', x: 26, y: 40 },
-  { id: 'mão', label: 'Mão', x: 74, y: 52 },
-  { id: 'pés', label: 'Pés', x: 50, y: 88 },
+// Coordinates and equipment extents share the untrimmed warrior canvas (2:3).
+export const ARMOR_ZONES: { id: string; label: string; x: number; y: number; width: number; height: number }[] = [
+  { id: 'cabeça', label: 'Cabeça', x: 50, y: 15, width: 25, height: 27 },
+  { id: 'peito', label: 'Peito', x: 50, y: 42, width: 51, height: 36 },
+  { id: 'cintura', label: 'Cintura', x: 50, y: 57, width: 37, height: 16 },
+  { id: 'braço', label: 'Braço', x: 21, y: 53, width: 30, height: 22 },
+  { id: 'mão', label: 'Mão', x: 82, y: 46, width: 14, height: 30 },
+  { id: 'pés', label: 'Pés', x: 50, y: 88, width: 36, height: 21 },
 ];

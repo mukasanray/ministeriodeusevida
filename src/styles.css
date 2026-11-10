@@ -723,17 +723,22 @@
 .noah-card[data-wrong="true"] { animation:noah-shake 0.4s ease; border-color:#b3261e; }
 @keyframes noah-shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
 
-.armor-layout { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; margin-bottom:14px; }
-.armor-figure { position:relative; width:220px; flex-shrink:0; margin:0 auto; }
-.armor-figure svg { width:100%; display:block; }
-.armor-zone { position:absolute; transform:translate(-50%,-50%); width:40px; height:40px; border-radius:9999px; border:2px dashed var(--border); background:color-mix(in oklab,var(--background) 80%,transparent); font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.armor-layout { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; margin-bottom:14px; }
+.armor-figure { position:relative; width:min(100%,320px); aspect-ratio:2/3; flex-shrink:0; margin:0 auto; isolation:isolate; }
+.armor-warrior { width:100%; height:100%; display:block; object-fit:contain; }
+.armor-equipped { position:absolute; transform:translate(-50%,-50%); overflow:hidden; pointer-events:none; }
+.armor-face { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.armor-zone { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; min-height:44px; border-radius:50%; border:2px dashed var(--gold-deep); background:color-mix(in oklab,var(--background) 80%,transparent); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; touch-action:manipulation; }
 .armor-zone[data-target="true"] { border-color:var(--primary); animation:armor-pulse 1.2s ease-in-out infinite; }
-.armor-zone[data-filled="true"] { border-style:solid; border-color:var(--primary); background:var(--background); }
+.armor-zone[data-filled="true"] { opacity:0; pointer-events:none; }
+.armor-zone:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+@media (max-width:600px) { .armor-side { min-width:0; width:100%; flex-basis:100%; } }
+@media (prefers-reduced-motion:reduce) { .armor-zone[data-target="true"] { animation:none; } }
 .armor-zone-plus { color:var(--muted-foreground); font-size:18px; }
 @keyframes armor-pulse { 0%,100% { box-shadow:0 0 0 0 color-mix(in oklab,var(--primary) 45%,transparent); } 50% { box-shadow:0 0 0 6px color-mix(in oklab,var(--primary) 20%,transparent); } }
 .armor-side { flex:1; min-width:220px; }
 .armor-pieces { display:grid; gap:8px; margin-bottom:12px; }
-.armor-piece { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; border:2px solid var(--border); background:var(--background); font-size:14px; font-weight:600; cursor:pointer; color:var(--foreground); text-align:left; }
+.armor-piece { display:flex; align-items:center; justify-content:flex-start; white-space:normal; height:auto; min-height:56px; gap:10px; padding:10px 14px; border-radius:8px; border:2px solid var(--border); background:var(--background); font-size:14px; font-weight:600; cursor:pointer; color:var(--foreground); text-align:left; }
 .armor-piece span { font-size:20px; }
 .armor-piece[data-selected="true"] { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 35%,transparent); }
 .armor-piece[data-placed="true"] { opacity:0.45; cursor:default; }
