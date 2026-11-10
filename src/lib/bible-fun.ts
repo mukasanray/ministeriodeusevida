@@ -886,7 +886,9 @@ const SHEET_EXTRAS: Record<string, { back?: ColoringRegion[]; front?: ColoringRe
 for (const sheet of COLORING_SHEETS) {
   const x = SHEET_EXTRAS[sheet.id];
   if (!x) continue;
-  sheet.regions = [sheet.regions[0]!, ...(x.back ?? []), ...sheet.regions.slice(1), ...(x.front ?? [])];
+  // Landscape must precede background props, otherwise hills hide tree trunks.
+  const backgroundEnd = sheet.id === 'davi' ? 4 : sheet.id === 'igreja' ? 4 : 1;
+  sheet.regions = [...sheet.regions.slice(0, backgroundEnd), ...(x.back ?? []), ...sheet.regions.slice(backgroundEnd), ...(x.front ?? [])];
   sheet.details = [...(sheet.details ?? []), ...(x.details ?? [])];
   sheet.dots = [...(sheet.dots ?? []), ...(x.dots ?? [])];
 }

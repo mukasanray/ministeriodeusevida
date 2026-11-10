@@ -231,6 +231,16 @@ describe('Armadura de Deus', () => {
 });
 
 describe('Colorir detalhado', () => {
+  it('desenha as duas árvores depois do terreno para não esconder seus troncos', () => {
+    for (const [id, ground] of [['davi', 'campo'], ['igreja', 'colina']]) {
+      const sheet = COLORING_SHEETS.find(s => s.id === id);
+      expect(sheet).toBeDefined();
+      const ids = sheet?.regions.map(r => r.id) ?? [];
+      expect(ids.indexOf('tronco')).toBeGreaterThan(ids.indexOf(ground ?? ''));
+      expect(ids.indexOf('copa')).toBeGreaterThan(ids.indexOf(ground ?? ''));
+    }
+  });
+
   it('cada desenho tem ao menos 8 partes pintáveis com ids únicos', () => {
     for (const sheet of COLORING_SHEETS) {
       expect(sheet.regions.length).toBeGreaterThanOrEqual(8);

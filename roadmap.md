@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Revisão dos jogos — 10/11/2026
+- [x] Corrigir enquadramento, elementos e seleção das sete diferenças nos dez cenários existentes: fundo inteiro 3:2, sem faixa cobrindo a cena, elementos proporcionais e marcadores sem preenchimento.
+- [x] Revisar na tela os onze desenhos do Colorir, ampliar cores para 48px, permitir ampliar o desenho e corrigir árvores escondidas pelo terreno, sem trocar a coleção.
+- [x] Navegador em 1280, 768 e 360px: sete acertos e reinício nos dez cenários; todas as regiões dos onze desenhos pintadas; desfazer, limpar, reinício e ampliação aprovados. Toque e pintura por números também verificados; 32 testes aprovados, sem erros. Não testado em aparelho físico.
+
 ## Auditoria de formulários — 05/11/2026
 - [x] Mensagem única "Dados salvos com sucesso!" só após confirmação do servidor; campos de novos registros limpos apenas no sucesso e mantidos em falha; bloqueio de cliques repetidos (pedidos, testemunhos, registros pastorais, financeiro, planos, conteúdo, contatos, contribuição). Meus dados testado no navegador: limpa, mostra mensagem e dados voltam após atualizar. 109 testes aprovados.
 - [ ] Testar formulários da liderança com conta pastoral AAL2 — nenhuma conta pastoral provisionada.

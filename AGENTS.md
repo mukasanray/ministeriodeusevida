@@ -44,3 +44,4 @@
 - New passwords (signup, reset) go through server functions that re-run the shared passwordSchema before calling Auth; login never applies length rules so existing accounts keep working.
 - Home media preserves assets, ratios and dates; videos never autoplay. HomeHighlights repositions the first image to loop without clones; keep pause and reduced motion.
 - Weekly AI summaries use service-only aggregate RPCs behind managed cron auth, durable leases and circuit breakers; reads/resume require pastoral AAL2, and no personal records reach AI.
+- Seven Errors uses one proportional scene coordinate system for art and hit targets; Coloring renders landscape before props and supports scrollable enlargement so small regions remain reachable without changing drawings.

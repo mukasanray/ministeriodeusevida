@@ -21,6 +21,7 @@ import {
 import { gameMusic, trackForGame, MUSIC_TRACKS, type MusicTrackId } from '@/lib/game-music';
 import { gameSounds } from '@/lib/game-sounds';
 import { gameArt, gameBackground } from '@/lib/game-art';
+import { DifferenceIllustration } from './difference-illustration';
 import { JigsawPuzzle } from './jigsaw-puzzle';
 import sceneJonas from '@/assets/scene-jonas.jpg';
 import sceneArca from '@/assets/scene-arca.jpg';
@@ -261,12 +262,15 @@ function BiblePuzzle() {
 // ---------------- Colorir ----------------
 
 function BibleColoring() {
-  const [sheetId, setSheetId] = useState(COLORING_SHEETS[0]!.id);
+  const [sheetId, setSheetId] = useState(COLORING_SHEETS[0]?.id ?? 'arca');
+  const [zoomed, setZoomed] = useState(false);
   const [mode, setMode] = useState<'livre' | 'numeros'>('livre');
-  const [color, setColor] = useState(FREE_COLORS[0]!);
+  const [color, setColor] = useState(FREE_COLORS[0] ?? '');
   const [fills, setFills] = useState<Record<string, string>>({});
   const [history, setHistory] = useState<Record<string, string>[]>([]);
-  const sheet: ColoringSheet = COLORING_SHEETS.find(s => s.id === sheetId) ?? COLORING_SHEETS[0]!;
+  const sheet: ColoringSheet | undefined = COLORING_SHEETS.find(s => s.id === sheetId) ?? COLORING_SHEETS[0];
+
+  if (!sheet) return null;
 
   const paint = (regionId: string, number: number) => {
     if (mode === 'numeros') {
@@ -296,20 +300,19 @@ function BibleColoring() {
   const pickSheet = (id: string) => { setSheetId(id); setFills({}); setHistory([]); };
 
   const done = mode === 'numeros' && sheet.regions.every(r => fills[r.id] === PAINT_BY_NUMBER.find(p => p.n === r.number)?.color);
-  const palette = mode === 'livre' ? FREE_COLORS : PAINT_BY_NUMBER.map(p => p.color);
 
   return (
-    <div className="kid-card">
+    <div className="kid-card coloring-card">
       <h3><Palette />Colorir — {sheet.title}</h3>
       <p className="quiz-hint">1. Escolha um desenho. 2. Toque numa cor. 3. Toque numa parte do desenho para pintar.</p>
       <div className="scene-picker" role="group" aria-label="Escolha o desenho">
         {COLORING_SHEETS.map(s => (
-          <button key={s.id} className="scene-chip" data-active={sheetId === s.id} onClick={() => pickSheet(s.id)}>{s.title}</button>
+          <Button variant="outline" key={s.id} className="scene-chip" data-active={sheetId === s.id} onClick={() => pickSheet(s.id)}>{s.title}</Button>
         ))}
       </div>
       <div className="puzzle-levels">
         <Button variant={mode === 'livre' ? 'ink' : 'outline'} size="sm" onClick={() => setMode('livre')}>Pintura livre</Button>
-        <Button variant={mode === 'numeros' ? 'ink' : 'outline'} size="sm" onClick={() => { setMode('numeros'); setColor(PAINT_BY_NUMBER[0]!.color); }}>Pintura por números</Button>
+        <Button variant={mode === 'numeros' ? 'ink' : 'outline'} size="sm" onClick={() => { setMode('numeros'); setColor(PAINT_BY_NUMBER[0]?.color ?? ''); }}>Pintura por números</Button>
       </div>
       <div className="color-current" aria-live="polite">
         <span className="color-current-swatch" style={{ background: color }} />Cor escolhida: <strong>{colorName(color)}</strong>
@@ -321,7 +324,7 @@ function BibleColoring() {
               <span className="color-group-name">{g.name}</span>
               <div className="color-palette">
                 {g.colors.map(cc => (
-                  <button key={cc.color} className="color-dot" data-active={color === cc.color} aria-pressed={color === cc.color} style={{ background: cc.color }} onClick={() => { setColor(cc.color); gameSounds.play('colorir', 'select'); }} aria-label={cc.name} title={cc.name} />
+                  <Button variant="outline" size="icon" key={cc.color} className="color-dot" data-active={color === cc.color} aria-pressed={color === cc.color} style={{ background: cc.color }} onClick={() => { setColor(cc.color); gameSounds.play('colorir', 'select'); }} aria-label={cc.name} title={cc.name} />
                 ))}
               </div>
             </div>
@@ -330,7 +333,7 @@ function BibleColoring() {
       ) : (
         <div className="color-palette" role="group" aria-label="Cores numeradas">
           {PAINT_BY_NUMBER.map(pp => (
-            <button key={pp.n} className="color-dot color-dot-num" data-active={color === pp.color} aria-pressed={color === pp.color} style={{ background: pp.color }} onClick={() => { setColor(pp.color); gameSounds.play('colorir', 'select'); }} aria-label={`${pp.n} — ${pp.name}`} title={pp.name}><span>{pp.n}</span></button>
+            <Button variant="outline" size="icon" key={pp.n} className="color-dot color-dot-num" data-active={color === pp.color} aria-pressed={color === pp.color} style={{ background: pp.color }} onClick={() => { setColor(pp.color); gameSounds.play('colorir', 'select'); }} aria-label={`${pp.n} — ${pp.name}`} title={pp.name}><span>{pp.n}</span></Button>
           ))}
         </div>
       )}
@@ -339,26 +342,29 @@ function BibleColoring() {
           {PAINT_BY_NUMBER.map(p => <span key={p.n}><i style={{ background: p.color }} />{p.n} = {p.name}</span>)}
         </div>
       )}
-      <svg viewBox="0 0 400 260" className="coloring-sheet" role="img" aria-label={`Desenho para colorir: ${sheet.title}`}>
+      <Button variant="outline" className="color-zoom" aria-pressed={zoomed} onClick={() => setZoomed(v => !v)}><Search />{zoomed ? 'Ver desenho inteiro' : 'Ampliar para pintar'}</Button>
+      <div className="coloring-frame" data-zoomed={zoomed} tabIndex={zoomed ? 0 : undefined} aria-label="Área do desenho">
+      <svg viewBox="-2 -2 404 264" className="coloring-sheet" role="group" aria-label={`Desenho para colorir: ${sheet.title}`}>
         {sheet.regions.map(r => (
-          <g key={r.id} onClick={() => paint(r.id, r.number)} style={{ cursor: 'pointer' }}>
-            {r.shape.kind === 'rect' && <rect x={r.shape.x} y={r.shape.y} width={r.shape.w} height={r.shape.h} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
-            {r.shape.kind === 'circle' && <circle cx={r.shape.cx} cy={r.shape.cy} r={r.shape.r} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
-            {r.shape.kind === 'ellipse' && <ellipse cx={r.shape.cx} cy={r.shape.cy} rx={r.shape.rx} ry={r.shape.ry} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
-            {r.shape.kind === 'path' && <path d={r.shape.d} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+          <g key={r.id} className="coloring-region" data-region={r.id} role="button" tabIndex={0} aria-label={`Pintar ${r.label}`} onClick={() => paint(r.id, r.number)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); paint(r.id, r.number); } }}>
+            {r.shape.kind === 'rect' && <rect x={r.shape.x} y={r.shape.y} width={r.shape.w} height={r.shape.h} fill={fills[r.id] ?? 'var(--coloring-paper)'} stroke="var(--coloring-ink)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+            {r.shape.kind === 'circle' && <circle cx={r.shape.cx} cy={r.shape.cy} r={r.shape.r} fill={fills[r.id] ?? 'var(--coloring-paper)'} stroke="var(--coloring-ink)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+            {r.shape.kind === 'ellipse' && <ellipse cx={r.shape.cx} cy={r.shape.cy} rx={r.shape.rx} ry={r.shape.ry} fill={fills[r.id] ?? 'var(--coloring-paper)'} stroke="var(--coloring-ink)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+            {r.shape.kind === 'path' && <path d={r.shape.d} fill={fills[r.id] ?? 'var(--coloring-paper)'} stroke="var(--coloring-ink)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
             <title>{r.label}</title>
           </g>
         ))}
-        {sheet.details?.map((d, i) => <path key={`d${i}`} d={d} fill="none" stroke="#1a1a1a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />)}
-        {sheet.dots?.map((d, i) => <circle key={`o${i}`} cx={d.cx} cy={d.cy} r={d.r} fill="#1a1a1a" pointerEvents="none" />)}
+        {sheet.details?.map((d, i) => <path key={`d${i}`} d={d} fill="none" stroke="var(--coloring-ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />)}
+        {sheet.dots?.map((d, i) => <circle key={`o${i}`} cx={d.cx} cy={d.cy} r={d.r} fill="var(--coloring-ink)" pointerEvents="none" />)}
         {mode === 'numeros' && sheet.regions.map(r => (
-          <text key={r.id} x={r.labelX} y={r.labelY} textAnchor="middle" fontSize="20" fontWeight="bold" fill="#1a1a1a" stroke="#fdfaf3" strokeWidth="3" paintOrder="stroke" pointerEvents="none">
+          <text key={r.id} x={r.labelX} y={r.labelY} textAnchor="middle" fontSize="20" fontWeight="bold" fill="var(--coloring-ink)" stroke="var(--coloring-paper)" strokeWidth="3" paintOrder="stroke" pointerEvents="none">
             {fills[r.id] ? '' : r.number}
           </text>
         ))}
       </svg>
+      </div>
       {done && <p className="kid-win">🎉 Ficou lindo! Você completou a pintura por números!</p>}
-      <div className="puzzle-levels">
+      <div className="puzzle-levels coloring-actions">
         <Button variant="outline" size="lg" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
         <Button variant="outline" size="lg" onClick={clear}><Eraser />Limpar desenho</Button>
         <Button variant="outline" size="lg" onClick={() => { setFills({}); setHistory([]); }}><RotateCcw />Recomeçar</Button>
@@ -370,9 +376,10 @@ function BibleColoring() {
 // ---------------- Jogo dos sete erros ----------------
 
 function SevenErrors() {
-  const [setId, setSetId] = useState(DIFFERENCE_SETS[0]!.id);
+  const [setId, setSetId] = useState(DIFFERENCE_SETS[0]?.id ?? 'criacao');
   const [found, setFound] = useState<string[]>([]);
-  const set = DIFFERENCE_SETS.find(s => s.id === setId) ?? DIFFERENCE_SETS[0]!;
+  const set = DIFFERENCE_SETS.find(s => s.id === setId) ?? DIFFERENCE_SETS[0];
+  if (!set) return null;
   const diffs = differencesOf(set);
   const complete = found.length === diffs.length;
   const mark = (id: string) => {
@@ -383,21 +390,20 @@ function SevenErrors() {
   };
 
   const scene = (variant: 'a' | 'b') => (
-    <div className="errors-scene" style={{ background: set.background }} role="img" aria-label={variant === 'a' ? 'Cena original' : 'Cena com diferenças — toque onde encontrar uma diferença'}>
+    <div className="errors-scene" role="group" aria-label={variant === 'a' ? 'Cena original' : 'Cena com diferenças — toque onde encontrar uma diferença'}>
       {gameBackground(set.bgImage) && (
         <img className="errors-bg" src={gameBackground(set.bgImage)} alt="" aria-hidden="true" loading="lazy" draggable={false} />
       )}
-      <div className="errors-ground" style={{ background: set.ground }} />
       {set.elements.filter(e => variant === 'a' || !e.diff).map(e => (
-        <span key={e.id} className="errors-emoji" style={{ left: `${e.x}%`, top: `${e.y}%`, fontSize: e.size }}>
-          {gameArt(e.art) ? <ArtImg art={e.art} className="errors-art" /> : e.emoji}
+        <span key={e.id} className="errors-emoji" style={{ left: `${e.x}%`, top: `${e.y}%`, width: `${e.size / 3}%` }}>
+          {gameArt(e.art) ? <ArtImg art={e.art} className="errors-art" /> : <DifferenceIllustration symbol={e.emoji} />}
         </span>
       ))}
       {variant === 'b' && diffs.map(d => {
         const isFound = found.includes(d.id);
         return (
-          <button key={d.id} className="errors-spot" data-found={isFound}
-            style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.size + 18, height: d.size + 18 }}
+          <Button variant="ghost" key={d.id} className="errors-spot" data-found={isFound} aria-pressed={isFound}
+            style={{ left: `clamp(24px, ${d.x}%, calc(100% - 24px))`, top: `clamp(24px, ${d.y}%, calc(100% - 24px))`, width: `${d.size / 3 + 2}%` }}
             onClick={() => mark(d.id)} aria-label={`Diferença: ${d.id}${isFound ? ' (encontrada)' : ''}`} />
         );
       })}
@@ -407,10 +413,10 @@ function SevenErrors() {
   return (
     <div className="kid-card">
       <h3><Search />Jogo dos sete erros — {set.title}</h3>
-      <p className="quiz-hint">Compare as duas cenas e toque, na imagem da direita, nos lugares onde algo sumiu ou mudou.</p>
+      <p className="quiz-hint">Compare as duas cenas e toque, na cena com diferenças, nos lugares onde algo sumiu ou mudou.</p>
       <div className="scene-picker" role="group" aria-label="Escolha o cenário">
         {DIFFERENCE_SETS.map(s => (
-          <button key={s.id} className="scene-chip" data-active={setId === s.id} onClick={() => { setSetId(s.id); setFound([]); }}>{s.title}</button>
+          <Button variant="outline" key={s.id} className="scene-chip" data-active={setId === s.id} onClick={() => { setSetId(s.id); setFound([]); }}>{s.title}</Button>
         ))}
       </div>
       <p className="errors-progress" aria-live="polite">{differencesProgress(set, found)}</p>
@@ -683,41 +689,41 @@ function ArmorOfGod() {
             {/* cabelo atrás */}
             <path d="M 78 34 Q 76 10 100 8 Q 124 10 122 34 Q 124 20 100 18 Q 76 20 78 34 Z" fill="#4a3520" />
             {/* rosto */}
-            <circle cx="100" cy="34" r="21" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            <circle cx="100" cy="34" r="21" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="2" />
             {/* cabelo franja */}
             <path d="M 80 30 Q 82 14 100 13 Q 118 14 120 30 Q 112 20 100 20 Q 88 20 80 30 Z" fill="#4a3520" />
             {/* sobrancelhas, olhos, nariz e sorriso */}
             <path d="M 88 28 Q 93 26 97 28" stroke="#4a3520" strokeWidth="1.6" fill="none" strokeLinecap="round" />
             <path d="M 103 28 Q 107 26 112 28" stroke="#4a3520" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-            <circle cx="93" cy="33" r="2.4" fill="#1a1a1a" /><circle cx="107" cy="33" r="2.4" fill="#1a1a1a" />
+            <circle cx="93" cy="33" r="2.4" fill="var(--coloring-ink)" /><circle cx="107" cy="33" r="2.4" fill="var(--coloring-ink)" />
             <circle cx="94" cy="32" r="0.8" fill="#ffffff" /><circle cx="108" cy="32" r="0.8" fill="#ffffff" />
             <path d="M 99 36 Q 100 38 101 36" stroke="#c98f5f" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-            <path d="M 93 42 Q 100 47 107 42" stroke="#1a1a1a" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            <path d="M 93 42 Q 100 47 107 42" stroke="var(--coloring-ink)" strokeWidth="1.8" fill="none" strokeLinecap="round" />
             {/* bochechas rosadas */}
             <circle cx="86" cy="40" r="3" fill="#f2b8a0" opacity="0.7" />
             <circle cx="114" cy="40" r="3" fill="#f2b8a0" opacity="0.7" />
             {/* pescoço */}
-            <rect x="94" y="52" width="12" height="8" rx="3" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="1.5" />
+            <rect x="94" y="52" width="12" height="8" rx="3" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="1.5" />
             {/* túnica (roupa-base opaca) com gola, pregas e barra */}
-            <path d="M 78 60 L 122 60 L 133 132 Q 100 140 67 132 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
-            <path d="M 90 60 Q 100 68 110 60" fill="none" stroke="#1a1a1a" strokeWidth="1.6" />
+            <path d="M 78 60 L 122 60 L 133 132 Q 100 140 67 132 Z" fill="#7ec3f0" stroke="var(--coloring-ink)" strokeWidth="2" />
+            <path d="M 90 60 Q 100 68 110 60" fill="none" stroke="var(--coloring-ink)" strokeWidth="1.6" />
             <path d="M 88 78 L 86 126 M 100 80 L 100 130 M 112 78 L 114 126" stroke="#5aa3d8" strokeWidth="1.6" fill="none" />
             <path d="M 67 132 Q 100 140 133 132" fill="none" stroke="#2b6cb0" strokeWidth="2.4" />
             {/* faixa da cintura da túnica */}
-            <path d="M 74 100 Q 100 106 126 100 L 126 108 Q 100 114 74 108 Z" fill="#d9a417" stroke="#1a1a1a" strokeWidth="1.6" />
+            <path d="M 74 100 Q 100 106 126 100 L 126 108 Q 100 114 74 108 Z" fill="#d9a417" stroke="var(--coloring-ink)" strokeWidth="1.6" />
             {/* braços com mangas */}
-            <path d="M 78 62 L 54 98 L 63 105 L 85 72 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
-            <path d="M 122 62 L 146 98 L 137 105 L 115 72 Z" fill="#7ec3f0" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 78 62 L 54 98 L 63 105 L 85 72 Z" fill="#7ec3f0" stroke="var(--coloring-ink)" strokeWidth="2" />
+            <path d="M 122 62 L 146 98 L 137 105 L 115 72 Z" fill="#7ec3f0" stroke="var(--coloring-ink)" strokeWidth="2" />
             <path d="M 54 98 L 63 105 M 146 98 L 137 105" stroke="#2b6cb0" strokeWidth="2" />
             {/* mãos */}
-            <circle cx="59" cy="104" r="7.5" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
-            <circle cx="141" cy="104" r="7.5" fill="#f2c9a0" stroke="#1a1a1a" strokeWidth="2" />
+            <circle cx="59" cy="104" r="7.5" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="2" />
+            <circle cx="141" cy="104" r="7.5" fill="#f2c9a0" stroke="var(--coloring-ink)" strokeWidth="2" />
             {/* pernas (calça da túnica) */}
-            <path d="M 80 134 L 79 198 L 94 198 L 96 136 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
-            <path d="M 104 136 L 106 198 L 121 198 L 120 134 Z" fill="#e8dfc8" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 80 134 L 79 198 L 94 198 L 96 136 Z" fill="#e8dfc8" stroke="var(--coloring-ink)" strokeWidth="2" />
+            <path d="M 104 136 L 106 198 L 121 198 L 120 134 Z" fill="#e8dfc8" stroke="var(--coloring-ink)" strokeWidth="2" />
             {/* sandálias com tiras */}
-            <path d="M 76 198 L 97 198 L 97 210 Q 86 214 76 210 Z" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
-            <path d="M 103 198 L 124 198 L 124 210 Q 114 214 103 210 Z" fill="#8a6d4b" stroke="#1a1a1a" strokeWidth="2" />
+            <path d="M 76 198 L 97 198 L 97 210 Q 86 214 76 210 Z" fill="#8a6d4b" stroke="var(--coloring-ink)" strokeWidth="2" />
+            <path d="M 103 198 L 124 198 L 124 210 Q 114 214 103 210 Z" fill="#8a6d4b" stroke="var(--coloring-ink)" strokeWidth="2" />
             <path d="M 79 202 L 94 202 M 106 202 L 121 202" stroke="#5c4326" strokeWidth="1.6" />
           </svg>
           {ARMOR_ZONES.map(z => {
