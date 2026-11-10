@@ -17,8 +17,9 @@ import {
   rankLabel, suitColor, SUIT_SYMBOLS, SUIT_NAMES,
   type SolitaireState, type Card, type PileRef,
 } from '@/lib/solitaire';
-import { KidsMusic } from '@/lib/kids-music';
+import { gameMusic, trackForGame, MUSIC_TRACKS, type MusicTrackId } from '@/lib/game-music';
 import { gameSounds } from '@/lib/game-sounds';
+import { gameArt, gameBackground } from '@/lib/game-art';
 import { JigsawPuzzle } from './jigsaw-puzzle';
 import sceneJonas from '@/assets/scene-jonas.jpg';
 import sceneArca from '@/assets/scene-arca.jpg';
@@ -29,6 +30,13 @@ const PUZZLE_IMAGES: Record<string, string> = {
   arca: sceneArca,
   natal: sceneNatal,
 };
+
+/** Ilustração 3D de um elemento de jogo; retorna null quando não há arte. */
+function ArtImg({ art, className }: { art?: string | undefined; className?: string }) {
+  const src = gameArt(art);
+  if (!src) return null;
+  return <img src={src} alt="" aria-hidden="true" className={className} loading="lazy" draggable={false} />;
+}
 
 type KidGame = 'puzzle' | 'encaixe' | 'colorir' | 'erros' | 'labirinto' | 'memoria' | 'arca' | 'armadura' | 'paciencia';
 
@@ -48,7 +56,7 @@ export function KidsZone() {
   const [game, setGame] = useState<KidGame>('puzzle');
   return (
     <div className="kids-zone">
-      <MusicControl />
+      <MusicControl game={game} />
       <div className="kids-games" role="tablist" aria-label="Jogos do Espaço Kids">
         {GAMES.map(g => (
           <button key={g.id} role="tab" aria-selected={game === g.id} className="kids-game-tab" data-active={game === g.id} onClick={() => setGame(g.id)}>
@@ -69,31 +77,52 @@ export function KidsZone() {
   );
 }
 
-// ---------------- Música ----------------
+// ---------------- Música de fundo (trilhas por jogo) ----------------
 
-function MusicControl() {
-  const musicRef = useRef<KidsMusic | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [volume, setVolume] = useState(0.5);
+function MusicControl({ game }: { game: KidGame }) {
+  const [playing, setPlaying] = useState(() => gameMusic.playing);
+  const [volume, setVolume] = useState(() => gameMusic.volume);
+  const [trackId, setTrackId] = useState<MusicTrackId>(() => trackForGame(game).id);
 
+  // Ao trocar de jogo, a trilha correspondente assume com transição suave.
   useEffect(() => {
-    musicRef.current = new KidsMusic();
-    return () => musicRef.current?.pause();
-  }, []);
+    const next = trackForGame(game).id;
+    setTrackId(next);
+    gameMusic.setTrack(next);
+  }, [game]);
+
+  useEffect(() => () => gameMusic.pause(), []);
 
   const toggle = () => {
-    const music = musicRef.current;
-    if (!music) return;
-    if (playing) { music.pause(); setPlaying(false); }
-    else { music.setVolume(volume); music.play(); setPlaying(true); }
+    if (playing) { gameMusic.pause(); setPlaying(false); }
+    else { gameMusic.setVolume(volume); gameMusic.play(trackId); setPlaying(true); }
   };
+
+  const chooseTrack = (id: MusicTrackId) => {
+    setTrackId(id);
+    gameMusic.setTrack(id);
+    if (!playing) { gameMusic.play(id); setPlaying(true); }
+  };
+
+  const track = MUSIC_TRACKS.find(t => t.id === trackId) ?? MUSIC_TRACKS[0]!;
 
   return (
     <div className="kids-music" role="group" aria-label="Música de fundo">
-      <span className="kids-music-label"><Music />Música suave</span>
+      <span className="kids-music-label"><Music />Trilha musical</span>
       <Button variant="outline" size="sm" onClick={toggle} aria-label={playing ? 'Pausar música' : 'Tocar música'}>
         {playing ? <Pause /> : <Play />}{playing ? 'Pausar' : 'Tocar'}
       </Button>
+      <label className="kids-music-track">
+        <span className="sr-only">Escolher a trilha musical</span>
+        <select
+          value={trackId}
+          aria-label="Trilha musical"
+          onChange={e => chooseTrack(e.target.value as MusicTrackId)}
+        >
+          {MUSIC_TRACKS.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
+      </label>
+      <span className="kids-music-now" aria-live="polite">{playing ? `Tocando: ${track.name}` : 'Música parada'}</span>
       <span className="kids-music-vol">
         {playing ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
         <input
@@ -102,12 +131,11 @@ function MusicControl() {
           onChange={e => {
             const v = Number(e.target.value) / 100;
             setVolume(v);
-            musicRef.current?.setVolume(v);
+            gameMusic.setVolume(v);
           }}
         />
       </span>
       <span className="kids-music-bars" data-on={playing} aria-hidden="true"><i /><i /><i /><i /></span>
-      <span className="sr-only" aria-live="polite">{playing ? 'Música tocando' : 'Música parada'}</span>
       <SoundControl />
     </div>
   );
@@ -328,9 +356,14 @@ function SevenErrors() {
 
   const scene = (variant: 'a' | 'b') => (
     <div className="errors-scene" style={{ background: set.background }} role="img" aria-label={variant === 'a' ? 'Cena original' : 'Cena com diferenças — toque onde encontrar uma diferença'}>
+      {gameBackground(set.bgImage) && (
+        <img className="errors-bg" src={gameBackground(set.bgImage)} alt="" aria-hidden="true" loading="lazy" draggable={false} />
+      )}
       <div className="errors-ground" style={{ background: set.ground }} />
       {set.elements.filter(e => variant === 'a' || !e.diff).map(e => (
-        <span key={e.id} className="errors-emoji" style={{ left: `${e.x}%`, top: `${e.y}%`, fontSize: e.size }}>{e.emoji}</span>
+        <span key={e.id} className="errors-emoji" style={{ left: `${e.x}%`, top: `${e.y}%`, fontSize: e.size }}>
+          {gameArt(e.art) ? <ArtImg art={e.art} className="errors-art" /> : e.emoji}
+        </span>
       ))}
       {variant === 'b' && diffs.map(d => {
         const isFound = found.includes(d.id);
@@ -403,8 +436,10 @@ function BibleMaze() {
           return (
             <div key={`${r}-${c}`} className="maze-cell" data-wall={cell === '#'} data-exit={cell === 'E'}>
               {here
-                ? <span className="maze-hero" data-facing={state.facing}>{maze.hero}</span>
-                : cell === 'E' ? maze.goal : cell === 'S' ? <span className="maze-start" aria-hidden="true">•</span> : ''}
+                ? <span className="maze-hero" data-facing={state.facing}>{gameArt(maze.heroArt) ? <ArtImg art={maze.heroArt} className="maze-art" /> : maze.hero}</span>
+                : cell === 'E'
+                  ? (gameArt(maze.goalArt) ? <ArtImg art={maze.goalArt} className="maze-art" /> : maze.goal)
+                  : cell === 'S' ? <span className="maze-start" aria-hidden="true">•</span> : ''}
             </div>
           );
         }))}
@@ -484,8 +519,8 @@ function MemoryGame() {
           return (
             <button key={c.key} className="memory-card" data-up={isUp} data-matched={matched.includes(c.symbolId)}
               onClick={() => flip(c.key)} aria-label={isUp ? `Carta ${c.name}` : 'Carta virada para baixo'}>
-              <span className="memory-face memory-back" aria-hidden="true">✦</span>
-              <span className="memory-face memory-front" aria-hidden="true">{c.emoji}</span>
+              <span className="memory-face memory-back" aria-hidden="true"><ArtImg art="carta-verso" className="card-back-art" /></span>
+              <span className="memory-face memory-front" aria-hidden="true">{gameArt(c.art) ? <ArtImg art={c.art} className="memory-art" /> : c.emoji}</span>
             </button>
           );
         })}
@@ -543,11 +578,15 @@ function NoahArk() {
         ))}
       </div>
       <div className="ark-area" aria-label={`Arca com ${boarded.length} de ${pairs} pares`}>
-        <span className="ark-icon" aria-hidden="true">🚢</span>
+        <span className="ark-icon" aria-hidden="true"><ArtImg art="arca" className="ark-icon-art" /></span>
         <div className="ark-animals">
           {boarded.map(id => {
             const a = cards.find(c => c.animalId === id)!;
-            return <span key={id} className="ark-pair">{a.emoji}{a.emoji}</span>;
+            return (
+              <span key={id} className="ark-pair">
+                {gameArt(a.art) ? <><ArtImg art={a.art} className="ark-animal-art" /><ArtImg art={a.art} className="ark-animal-art" /></> : <>{a.emoji}{a.emoji}</>}
+              </span>
+            );
           })}
           {boarded.length === 0 && <span className="ark-empty">A arca está esperando os pares…</span>}
         </div>
@@ -558,7 +597,7 @@ function NoahArk() {
           return (
             <button key={c.key} className="noah-card" data-selected={selected === c.key} data-boarded={isBoarded} data-wrong={wrong.includes(c.key)}
               onClick={() => tap(c.key)} disabled={isBoarded} aria-label={`Animal: ${c.name}`}>
-              {c.emoji}
+              {gameArt(c.art) ? <ArtImg art={c.art} className="noah-art" /> : c.emoji}
             </button>
           );
         })}
@@ -637,7 +676,7 @@ function ArmorOfGod() {
               <button key={z.id} className="armor-zone" data-filled={!!piece} data-target={selected !== null && !piece}
                 style={{ left: `${z.x}%`, top: `${z.y}%` }} onClick={() => tapZone(z.id)}
                 aria-label={piece ? `${z.label}: ${piece.name} colocada` : `${z.label}: toque para colocar a peça selecionada`}>
-                {piece ? piece.emoji : <span className="armor-zone-plus">+</span>}
+                {piece ? (gameArt(piece.art) ? <ArtImg art={piece.art} className="armor-art" /> : piece.emoji) : <span className="armor-zone-plus">+</span>}
               </button>
             );
           })}
@@ -649,14 +688,14 @@ function ArmorOfGod() {
               return (
                 <button key={p.id} className="armor-piece" data-selected={selected === p.id} data-placed={isPlaced}
                   onClick={() => tapPiece(p.id)} disabled={isPlaced} aria-label={`Peça: ${p.name}`}>
-                  <span aria-hidden="true">{p.emoji}</span>{p.name}
+                  <span aria-hidden="true">{gameArt(p.art) ? <ArtImg art={p.art} className="armor-art" /> : p.emoji}</span>{p.name}
                 </button>
               );
             })}
           </div>
           {lastPiece && (
             <div className="armor-explain" aria-live="polite">
-              <strong>{lastPiece.emoji} {lastPiece.name}</strong>
+              <strong>{gameArt(lastPiece.art) ? <ArtImg art={lastPiece.art} className="armor-art armor-art-inline" /> : lastPiece.emoji} {lastPiece.name}</strong>
               <p>{lastPiece.explanation}</p>
               <span className="armor-ref">{lastPiece.reference}</span>
             </div>
@@ -762,7 +801,7 @@ function BibleSolitaire() {
             gameSounds.play('paciencia', 'select');
             apply(drawFromStock(state));
           }} aria-label={state.stock.length > 0 ? `Virar carta do monte (${state.stock.length} restantes)` : 'Monte vazio'}>
-            {state.stock.length > 0 ? <span className="sol-back" aria-hidden="true">✦</span> : <span className="sol-empty" aria-hidden="true">↺</span>}
+            {state.stock.length > 0 ? <span className="sol-back" aria-hidden="true"><ArtImg art="carta-verso" className="card-back-art" /></span> : <span className="sol-empty" aria-hidden="true">↺</span>}
           </button>
           <div className="sol-waste">
             {state.waste.length > 0
@@ -787,7 +826,7 @@ function BibleSolitaire() {
                 <div key={`${card.suit}-${card.rank}`} className="sol-stacked">
                   {card.faceUp
                     ? renderCard(card, { onClick: () => clickTableauCard(col, ci), selected: selected?.from.type === 'tableau' && (selected.from as { index: number }).index === col && ci >= pile.length - selected.count })
-                    : <div className="sol-card sol-facedown" aria-label="Carta virada"><span className="sol-back" aria-hidden="true">✦</span></div>}
+                    : <div className="sol-card sol-facedown" aria-label="Carta virada"><span className="sol-back" aria-hidden="true"><ArtImg art="carta-verso" className="card-back-art" /></span></div>}
                 </div>
               ))}
             </div>

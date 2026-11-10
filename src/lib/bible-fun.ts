@@ -92,6 +92,11 @@ export interface MazeDef {
   title: string;
   hero: string; // personagem que a criança guia
   goal: string; // destino
+  /** IDs das ilustrações 3D em `GAME_ART` (src/lib/game-art.ts). */
+  heroArt?: string | undefined;
+  goalArt?: string | undefined;
+  /** ID do fundo ilustrado em `GAME_BACKGROUNDS`. */
+  bgImage?: string | undefined;
   hint: string;
   grid: string[];
 }
@@ -102,6 +107,9 @@ export const MAZES: MazeDef[] = [
     title: 'Leve o peixinho até o barco',
     hero: '🐟',
     goal: '⛵',
+    heroArt: 'peixinho',
+    goalArt: 'barco',
+    bgImage: 'jonas',
     hint: 'Guie o peixinho 🐟 pelo mar até o barco ⛵ dos discípulos.',
     grid: [
       '#########',
@@ -120,6 +128,9 @@ export const MAZES: MazeDef[] = [
     title: 'Leve o cordeirinho até o pasto',
     hero: '🐑',
     goal: '🌾',
+    heroArt: 'cordeiro',
+    goalArt: 'trigo',
+    bgImage: 'pastor',
     hint: 'O bom pastor cuida das ovelhas. Guie o cordeirinho 🐑 até o pasto 🌾.',
     grid: [
       '#########',
@@ -138,6 +149,9 @@ export const MAZES: MazeDef[] = [
     title: 'Leve Davi até Golias',
     hero: '🧒',
     goal: '🛡️',
+    heroArt: 'cajado',
+    goalArt: 'escudo',
+    bgImage: 'davi',
     hint: 'Davi confiou em Deus. Guie o menino 🧒 até o gigante 🛡️ com coragem.',
     grid: [
       '#########',
@@ -156,6 +170,9 @@ export const MAZES: MazeDef[] = [
     title: 'Leve a pomba até a arca',
     hero: '🕊️',
     goal: '🚪',
+    heroArt: 'pomba',
+    goalArt: 'arca',
+    bgImage: 'arca',
     hint: 'Noé soltou a pomba. Guie a pomba 🕊️ de volta à arca 🚪.',
     grid: [
       '#########',
@@ -201,85 +218,89 @@ export function mazeMove(state: MazeState, grid: string[], dr: number, dc: numbe
 export interface SceneElement {
   id: string;
   emoji: string;
+  /** ID da ilustração 3D em `GAME_ART` (src/lib/game-art.ts); quando presente, substitui o emoji. */
+  art?: string | undefined;
   x: number; // 0-100 (% da cena)
   y: number; // 0-100
   size: number; // px aproximados
   diff: boolean; // true = existe só na cena original (é uma diferença)
 }
 
-export interface DifferenceSet {
+ export interface DifferenceSet {
   id: string;
   title: string;
   background: string; // cor de fundo da cena
   ground: string; // cor da faixa inferior
+  /** ID do fundo ilustrado em `GAME_BACKGROUNDS` (src/lib/game-art.ts). */
+  bgImage?: string | undefined;
   elements: SceneElement[];
 }
 
 export const DIFFERENCE_SETS: DifferenceSet[] = [
   {
-    id: 'criacao', title: 'A criação do mundo', background: '#dff0ff', ground: '#bfe3bf',
+    id: 'criacao', title: 'A criação do mundo', background: '#dff0ff', ground: '#bfe3bf', bgImage: 'pastor',
     elements: [
-      { id: 'sol', emoji: '☀️', x: 82, y: 12, size: 34, diff: false },
+      { id: 'sol', emoji: '☀️', art: 'sol', x: 82, y: 12, size: 34, diff: false },
       { id: 'mar', emoji: '🌊', x: 20, y: 78, size: 30, diff: false },
-      { id: 'estrela', emoji: '⭐', x: 18, y: 12, size: 24, diff: true },
+      { id: 'estrela', emoji: '⭐', art: 'estrela', x: 18, y: 12, size: 24, diff: true },
       { id: 'lua', emoji: '🌙', x: 55, y: 10, size: 24, diff: true },
       { id: 'nuvem', emoji: '☁️', x: 40, y: 22, size: 28, diff: true },
-      { id: 'passaro', emoji: '🕊️', x: 66, y: 30, size: 24, diff: true },
-      { id: 'flor', emoji: '🌸', x: 12, y: 84, size: 22, diff: true },
-      { id: 'peixe', emoji: '🐟', x: 78, y: 82, size: 24, diff: true },
+      { id: 'passaro', emoji: '🕊️', art: 'pomba', x: 66, y: 30, size: 24, diff: true },
+      { id: 'flor', emoji: '🌸', art: 'flor', x: 12, y: 84, size: 22, diff: true },
+      { id: 'peixe', emoji: '🐟', art: 'peixinho', x: 78, y: 82, size: 24, diff: true },
       { id: 'arvore', emoji: '🌳', x: 88, y: 62, size: 30, diff: true },
     ],
   },
   {
-    id: 'arca', title: 'A arca de Noé', background: '#dff0ff', ground: '#bfe3ff',
+    id: 'arca', title: 'A arca de Noé', background: '#dff0ff', ground: '#bfe3ff', bgImage: 'arca',
     elements: [
-      { id: 'arca', emoji: '🚢', x: 50, y: 55, size: 44, diff: false },
-      { id: 'arco-iris', emoji: '🌈', x: 22, y: 16, size: 32, diff: false },
-      { id: 'leao', emoji: '🦁', x: 14, y: 80, size: 26, diff: true },
-      { id: 'elefante', emoji: '🐘', x: 84, y: 80, size: 28, diff: true },
-      { id: 'girafa', emoji: '🦒', x: 70, y: 22, size: 28, diff: true },
-      { id: 'pomba', emoji: '🕊️', x: 42, y: 26, size: 22, diff: true },
+      { id: 'arca', emoji: '🚢', art: 'arca', x: 50, y: 55, size: 44, diff: false },
+      { id: 'arco-iris', emoji: '🌈', art: 'arcoiris', x: 22, y: 16, size: 32, diff: false },
+      { id: 'leao', emoji: '🦁', art: 'leao', x: 14, y: 80, size: 26, diff: true },
+      { id: 'elefante', emoji: '🐘', art: 'elefante', x: 84, y: 80, size: 28, diff: true },
+      { id: 'girafa', emoji: '🦒', art: 'girafa', x: 70, y: 22, size: 28, diff: true },
+      { id: 'pomba', emoji: '🕊️', art: 'pomba', x: 42, y: 26, size: 22, diff: true },
       { id: 'nuvem', emoji: '🌧️', x: 86, y: 12, size: 26, diff: true },
-      { id: 'tartaruga', emoji: '🐢', x: 32, y: 84, size: 22, diff: true },
-      { id: 'pato', emoji: '🦆', x: 58, y: 86, size: 22, diff: true },
+      { id: 'tartaruga', emoji: '🐢', art: 'tartaruga', x: 32, y: 84, size: 22, diff: true },
+      { id: 'pato', emoji: '🦆', art: 'pato', x: 58, y: 86, size: 22, diff: true },
     ],
   },
   {
-    id: 'natal', title: 'O nascimento de Jesus', background: '#1c2a4a', ground: '#e8dfc8',
+    id: 'natal', title: 'O nascimento de Jesus', background: '#1c2a4a', ground: '#e8dfc8', bgImage: 'natal',
     elements: [
-      { id: 'estrela', emoji: '🌟', x: 50, y: 10, size: 34, diff: false },
+      { id: 'estrela', emoji: '🌟', art: 'estrela', x: 50, y: 10, size: 34, diff: false },
       { id: 'manjedoura', emoji: '👶', x: 50, y: 70, size: 30, diff: false },
       { id: 'anjo', emoji: '😇', x: 16, y: 24, size: 26, diff: true },
-      { id: 'ovelha', emoji: '🐑', x: 82, y: 78, size: 24, diff: true },
+      { id: 'ovelha', emoji: '🐑', art: 'cordeiro', x: 82, y: 78, size: 24, diff: true },
       { id: 'camelo', emoji: '🐫', x: 14, y: 76, size: 26, diff: true },
       { id: 'lua', emoji: '🌙', x: 84, y: 14, size: 24, diff: true },
-      { id: 'estrelinha', emoji: '✨', x: 30, y: 18, size: 20, diff: true },
+      { id: 'estrelinha', emoji: '✨', art: 'estrela', x: 30, y: 18, size: 20, diff: true },
       { id: 'sino', emoji: '🔔', x: 68, y: 30, size: 22, diff: true },
-      { id: 'vela', emoji: '🕯️', x: 66, y: 76, size: 22, diff: true },
+      { id: 'vela', emoji: '🕯️', art: 'vela', x: 66, y: 76, size: 22, diff: true },
     ],
   },
   {
-    id: 'pesca', title: 'A pesca maravilhosa', background: '#dff0ff', ground: '#bfe3ff',
+    id: 'pesca', title: 'A pesca maravilhosa', background: '#dff0ff', ground: '#bfe3ff', bgImage: 'jonas',
     elements: [
-      { id: 'barco', emoji: '⛵', x: 50, y: 60, size: 40, diff: false },
-      { id: 'sol', emoji: '☀️', x: 14, y: 12, size: 30, diff: false },
-      { id: 'peixe1', emoji: '🐟', x: 20, y: 84, size: 24, diff: true },
+      { id: 'barco', emoji: '⛵', art: 'barco', x: 50, y: 60, size: 40, diff: false },
+      { id: 'sol', emoji: '☀️', art: 'sol', x: 14, y: 12, size: 30, diff: false },
+      { id: 'peixe1', emoji: '🐟', art: 'peixinho', x: 20, y: 84, size: 24, diff: true },
       { id: 'peixe2', emoji: '🐠', x: 76, y: 82, size: 24, diff: true },
       { id: 'rede', emoji: '🥅', x: 84, y: 56, size: 26, diff: true },
-      { id: 'gaivota', emoji: '🕊️', x: 62, y: 18, size: 22, diff: true },
+      { id: 'gaivota', emoji: '🕊️', art: 'pomba', x: 62, y: 18, size: 22, diff: true },
       { id: 'nuvem', emoji: '☁️', x: 36, y: 14, size: 26, diff: true },
       { id: 'onda', emoji: '🌊', x: 34, y: 82, size: 24, diff: true },
       { id: 'cesta', emoji: '🧺', x: 12, y: 56, size: 24, diff: true },
     ],
   },
   {
-    id: 'davi-golias', title: 'Davi e Golias', background: '#f3ecd9', ground: '#d9c9a3',
+    id: 'davi-golias', title: 'Davi e Golias', background: '#f3ecd9', ground: '#d9c9a3', bgImage: 'davi',
     elements: [
       { id: 'davi', emoji: '🧒', x: 22, y: 66, size: 32, diff: false },
-      { id: 'golias', emoji: '🛡️', x: 78, y: 60, size: 38, diff: false },
-      { id: 'ovelha', emoji: '🐑', x: 10, y: 84, size: 22, diff: true },
+      { id: 'golias', emoji: '🛡️', art: 'escudo', x: 78, y: 60, size: 38, diff: false },
+      { id: 'ovelha', emoji: '🐑', art: 'cordeiro', x: 10, y: 84, size: 22, diff: true },
       { id: 'funda', emoji: '🪨', x: 40, y: 80, size: 22, diff: true },
-      { id: 'sol', emoji: '☀️', x: 50, y: 10, size: 28, diff: true },
+      { id: 'sol', emoji: '☀️', art: 'sol', x: 50, y: 10, size: 28, diff: true },
       { id: 'tenda', emoji: '⛺', x: 88, y: 26, size: 26, diff: true },
       { id: 'harpa', emoji: '🎵', x: 12, y: 30, size: 22, diff: true },
       { id: 'arvore', emoji: '🌴', x: 62, y: 26, size: 26, diff: true },
@@ -287,71 +308,71 @@ export const DIFFERENCE_SETS: DifferenceSet[] = [
     ],
   },
   {
-    id: 'daniel', title: 'Daniel na cova dos leões', background: '#f3ecd9', ground: '#e0d3b0',
+    id: 'daniel', title: 'Daniel na cova dos leões', background: '#f3ecd9', ground: '#e0d3b0', bgImage: 'davi',
     elements: [
       { id: 'daniel', emoji: '🙏', x: 50, y: 62, size: 34, diff: false },
-      { id: 'leao1', emoji: '🦁', x: 20, y: 70, size: 30, diff: false },
-      { id: 'leao2', emoji: '🦁', x: 80, y: 70, size: 30, diff: true },
+      { id: 'leao1', emoji: '🦁', art: 'leao', x: 20, y: 70, size: 30, diff: false },
+      { id: 'leao2', emoji: '🦁', art: 'leao', x: 80, y: 70, size: 30, diff: true },
       { id: 'anjo', emoji: '😇', x: 50, y: 20, size: 28, diff: true },
       { id: 'lua', emoji: '🌙', x: 14, y: 14, size: 24, diff: true },
-      { id: 'estrela', emoji: '⭐', x: 84, y: 16, size: 20, diff: true },
+      { id: 'estrela', emoji: '⭐', art: 'estrela', x: 84, y: 16, size: 20, diff: true },
       { id: 'pedra', emoji: '🪨', x: 88, y: 40, size: 24, diff: true },
       { id: 'corrente', emoji: '⛓️', x: 12, y: 44, size: 22, diff: true },
       { id: 'luz', emoji: '✨', x: 34, y: 30, size: 20, diff: true },
     ],
   },
   {
-    id: 'templo', title: 'O templo de Deus', background: '#fdf3dd', ground: '#e8dfc8',
+    id: 'templo', title: 'O templo de Deus', background: '#fdf3dd', ground: '#e8dfc8', bgImage: 'natal',
     elements: [
       { id: 'templo', emoji: '⛪', x: 50, y: 58, size: 44, diff: false },
-      { id: 'sol', emoji: '☀️', x: 84, y: 12, size: 28, diff: false },
+      { id: 'sol', emoji: '☀️', art: 'sol', x: 84, y: 12, size: 28, diff: false },
       { id: 'candelabro', emoji: '🕎', x: 16, y: 66, size: 26, diff: true },
-      { id: 'biblia', emoji: '📖', x: 82, y: 72, size: 24, diff: true },
-      { id: 'pomba', emoji: '🕊️', x: 30, y: 18, size: 22, diff: true },
+      { id: 'biblia', emoji: '📖', art: 'biblia', x: 82, y: 72, size: 24, diff: true },
+      { id: 'pomba', emoji: '🕊️', art: 'pomba', x: 30, y: 18, size: 22, diff: true },
       { id: 'nuvem', emoji: '☁️', x: 58, y: 14, size: 26, diff: true },
-      { id: 'flor', emoji: '🌷', x: 12, y: 84, size: 20, diff: true },
+      { id: 'flor', emoji: '🌷', art: 'flor', x: 12, y: 84, size: 20, diff: true },
       { id: 'sino', emoji: '🔔', x: 66, y: 34, size: 22, diff: true },
-      { id: 'estrela', emoji: '✨', x: 42, y: 28, size: 18, diff: true },
+      { id: 'estrela', emoji: '✨', art: 'estrela', x: 42, y: 28, size: 18, diff: true },
     ],
   },
   {
-    id: 'ceia', title: 'A ceia do Senhor', background: '#f7ead9', ground: '#e3d0b3',
+    id: 'ceia', title: 'A ceia do Senhor', background: '#f7ead9', ground: '#e3d0b3', bgImage: 'natal',
     elements: [
-      { id: 'mesa', emoji: '🍞', x: 50, y: 64, size: 36, diff: false },
+      { id: 'mesa', emoji: '🍞', art: 'pao', x: 50, y: 64, size: 36, diff: false },
       { id: 'calice', emoji: '🍷', x: 66, y: 64, size: 26, diff: false },
-      { id: 'vela', emoji: '🕯️', x: 18, y: 58, size: 24, diff: true },
-      { id: 'uvas', emoji: '🍇', x: 84, y: 70, size: 24, diff: true },
-      { id: 'peixe', emoji: '🐟', x: 34, y: 74, size: 22, diff: true },
-      { id: 'estrela', emoji: '⭐', x: 20, y: 16, size: 20, diff: true },
+      { id: 'vela', emoji: '🕯️', art: 'vela', x: 18, y: 58, size: 24, diff: true },
+      { id: 'uvas', emoji: '🍇', art: 'uvas', x: 84, y: 70, size: 24, diff: true },
+      { id: 'peixe', emoji: '🐟', art: 'peixinho', x: 34, y: 74, size: 22, diff: true },
+      { id: 'estrela', emoji: '⭐', art: 'estrela', x: 20, y: 16, size: 20, diff: true },
       { id: 'lua', emoji: '🌙', x: 80, y: 14, size: 24, diff: true },
-      { id: 'coracao', emoji: '❤️', x: 50, y: 22, size: 22, diff: true },
+      { id: 'coracao', emoji: '❤️', art: 'coracao', x: 50, y: 22, size: 22, diff: true },
       { id: 'oliveira', emoji: '🌿', x: 88, y: 36, size: 24, diff: true },
     ],
   },
   {
-    id: 'pastor', title: 'O bom pastor', background: '#dff0ff', ground: '#bfe3bf',
+    id: 'pastor', title: 'O bom pastor', background: '#dff0ff', ground: '#bfe3bf', bgImage: 'pastor',
     elements: [
       { id: 'pastor', emoji: '🧑‍🌾', x: 50, y: 60, size: 36, diff: false },
-      { id: 'ovelha1', emoji: '🐑', x: 20, y: 74, size: 26, diff: false },
-      { id: 'ovelha2', emoji: '🐑', x: 78, y: 76, size: 26, diff: true },
-      { id: 'ovelha3', emoji: '🐑', x: 36, y: 82, size: 24, diff: true },
-      { id: 'sol', emoji: '☀️', x: 16, y: 12, size: 28, diff: true },
+      { id: 'ovelha1', emoji: '🐑', art: 'cordeiro', x: 20, y: 74, size: 26, diff: false },
+      { id: 'ovelha2', emoji: '🐑', art: 'cordeiro', x: 78, y: 76, size: 26, diff: true },
+      { id: 'ovelha3', emoji: '🐑', art: 'cordeiro', x: 36, y: 82, size: 24, diff: true },
+      { id: 'sol', emoji: '☀️', art: 'sol', x: 16, y: 12, size: 28, diff: true },
       { id: 'nuvem', emoji: '☁️', x: 62, y: 14, size: 26, diff: true },
       { id: 'arvore', emoji: '🌳', x: 86, y: 34, size: 28, diff: true },
-      { id: 'flor', emoji: '🌼', x: 62, y: 84, size: 20, diff: true },
+      { id: 'flor', emoji: '🌼', art: 'flor', x: 62, y: 84, size: 20, diff: true },
       { id: 'passaro', emoji: '🐦', x: 38, y: 20, size: 20, diff: true },
     ],
   },
   {
-    id: 'jonas', title: 'Jonas e o grande peixe', background: '#cfe8ff', ground: '#9fd0f5',
+    id: 'jonas', title: 'Jonas e o grande peixe', background: '#cfe8ff', ground: '#9fd0f5', bgImage: 'jonas',
     elements: [
-      { id: 'peixao', emoji: '🐋', x: 50, y: 68, size: 44, diff: false },
-      { id: 'barco', emoji: '⛵', x: 18, y: 40, size: 30, diff: false },
+      { id: 'peixao', emoji: '🐋', art: 'peixinho', x: 50, y: 68, size: 44, diff: false },
+      { id: 'barco', emoji: '⛵', art: 'barco', x: 18, y: 40, size: 30, diff: false },
       { id: 'jonas', emoji: '🧔', x: 82, y: 50, size: 26, diff: true },
       { id: 'lua', emoji: '🌙', x: 80, y: 12, size: 24, diff: true },
-      { id: 'estrela', emoji: '⭐', x: 24, y: 14, size: 20, diff: true },
+      { id: 'estrela', emoji: '⭐', art: 'estrela', x: 24, y: 14, size: 20, diff: true },
       { id: 'bolha', emoji: '🫧', x: 34, y: 56, size: 20, diff: true },
-      { id: 'peixinho', emoji: '🐠', x: 68, y: 82, size: 22, diff: true },
+      { id: 'peixinho', emoji: '🐠', art: 'peixinho', x: 68, y: 82, size: 22, diff: true },
       { id: 'onda', emoji: '🌊', x: 14, y: 78, size: 24, diff: true },
       { id: 'nuvem', emoji: '🌧️', x: 50, y: 14, size: 26, diff: true },
     ],
@@ -569,49 +590,52 @@ export const COLORING_SHEETS: ColoringSheet[] = [
 export interface MemorySymbol {
   id: string;
   emoji: string;
+  /** ID da ilustração 3D em `GAME_ART` (src/lib/game-art.ts). */
+  art?: string | undefined;
   name: string;
 }
 
 export const MEMORY_SYMBOLS: MemorySymbol[] = [
-  { id: 'coracao', emoji: '❤️', name: 'Coração' },
-  { id: 'peixinho', emoji: '🐟', name: 'Peixinho' },
-  { id: 'cruz', emoji: '✝️', name: 'Cruz' },
-  { id: 'biblia', emoji: '📖', name: 'Bíblia' },
-  { id: 'pomba', emoji: '🕊️', name: 'Pomba' },
-  { id: 'estrela', emoji: '⭐', name: 'Estrela' },
-  { id: 'cordeiro', emoji: '🐑', name: 'Cordeiro' },
-  { id: 'pao', emoji: '🍞', name: 'Pão' },
-  { id: 'uvas', emoji: '🍇', name: 'Uvas' },
-  { id: 'vela', emoji: '🕯️', name: 'Vela' },
-  { id: 'arcoiris', emoji: '🌈', name: 'Arco-íris' },
-  { id: 'coroa', emoji: '👑', name: 'Coroa' },
+  { id: 'coracao', emoji: '❤️', art: 'coracao', name: 'Coração' },
+  { id: 'peixinho', emoji: '🐟', art: 'peixinho', name: 'Peixinho' },
+  { id: 'cruz', emoji: '✝️', art: 'cruz', name: 'Cruz' },
+  { id: 'biblia', emoji: '📖', art: 'biblia', name: 'Bíblia' },
+  { id: 'pomba', emoji: '🕊️', art: 'pomba', name: 'Pomba' },
+  { id: 'estrela', emoji: '⭐', art: 'estrela', name: 'Estrela' },
+  { id: 'cordeiro', emoji: '🐑', art: 'cordeiro', name: 'Cordeiro' },
+  { id: 'pao', emoji: '🍞', art: 'pao', name: 'Pão' },
+  { id: 'uvas', emoji: '🍇', art: 'uvas', name: 'Uvas' },
+  { id: 'vela', emoji: '🕯️', art: 'vela', name: 'Vela' },
+  { id: 'arcoiris', emoji: '🌈', art: 'arcoiris', name: 'Arco-íris' },
+  { id: 'coroa', emoji: '👑', art: 'coroa', name: 'Coroa' },
 ];
 
 export interface MemoryCard {
   key: number;
   symbolId: string;
   emoji: string;
+  art?: string | undefined;
   name: string;
 }
 
 export function dealMemory(pairs: number, seed: number): MemoryCard[] {
   const chosen = MEMORY_SYMBOLS.slice(0, Math.min(pairs, MEMORY_SYMBOLS.length));
   const cards = chosen.flatMap((s, i) => [
-    { key: i * 2, symbolId: s.id, emoji: s.emoji, name: s.name },
-    { key: i * 2 + 1, symbolId: s.id, emoji: s.emoji, name: s.name },
+    { key: i * 2, symbolId: s.id, emoji: s.emoji, art: s.art, name: s.name },
+    { key: i * 2 + 1, symbolId: s.id, emoji: s.emoji, art: s.art, name: s.name },
   ]);
   return shuffle(cards, seed);
 }
 
 // ---------- Espaço Kids: arca de Noé ----------
 
-export const NOAH_ANIMALS: { id: string; emoji: string; name: string }[] = [
-  { id: 'leao', emoji: '🦁', name: 'Leão' },
-  { id: 'elefante', emoji: '🐘', name: 'Elefante' },
-  { id: 'girafa', emoji: '🦒', name: 'Girafa' },
-  { id: 'tartaruga', emoji: '🐢', name: 'Tartaruga' },
-  { id: 'pato', emoji: '🦆', name: 'Pato' },
-  { id: 'cavalo', emoji: '🐴', name: 'Cavalo' },
+export const NOAH_ANIMALS: { id: string; emoji: string; art?: string; name: string }[] = [
+  { id: 'leao', emoji: '🦁', art: 'leao', name: 'Leão' },
+  { id: 'elefante', emoji: '🐘', art: 'elefante', name: 'Elefante' },
+  { id: 'girafa', emoji: '🦒', art: 'girafa', name: 'Girafa' },
+  { id: 'tartaruga', emoji: '🐢', art: 'tartaruga', name: 'Tartaruga' },
+  { id: 'pato', emoji: '🦆', art: 'pato', name: 'Pato' },
+  { id: 'cavalo', emoji: '🐴', art: 'cavalo', name: 'Cavalo' },
   { id: 'porco', emoji: '🐷', name: 'Porquinho' },
   { id: 'coelho', emoji: '🐰', name: 'Coelho' },
 ];
@@ -620,14 +644,15 @@ export interface NoahCard {
   key: number;
   animalId: string;
   emoji: string;
+  art?: string | undefined;
   name: string;
 }
 
 export function dealNoah(pairs: number, seed: number): NoahCard[] {
   const chosen = NOAH_ANIMALS.slice(0, Math.min(pairs, NOAH_ANIMALS.length));
   const cards = chosen.flatMap((a, i) => [
-    { key: i * 2, animalId: a.id, emoji: a.emoji, name: a.name },
-    { key: i * 2 + 1, animalId: a.id, emoji: a.emoji, name: a.name },
+    { key: i * 2, animalId: a.id, emoji: a.emoji, art: a.art, name: a.name },
+    { key: i * 2 + 1, animalId: a.id, emoji: a.emoji, art: a.art, name: a.name },
   ]);
   return shuffle(cards, seed);
 }
@@ -638,18 +663,20 @@ export interface ArmorPiece {
   id: string;
   name: string;
   emoji: string;
+  /** ID da ilustração 3D em `GAME_ART` (src/lib/game-art.ts). */
+  art?: string | undefined;
   zone: string; // região do corpo
   explanation: string;
   reference: string;
 }
 
 export const ARMOR_PIECES: ArmorPiece[] = [
-  { id: 'cinto', name: 'Cinto da verdade', emoji: '🎗️', zone: 'cintura', explanation: 'A verdade de Deus nos mantém firmes, como um cinto que segura a roupa no lugar.', reference: 'Efésios 6:14' },
-  { id: 'couraca', name: 'Couraça da justiça', emoji: '🦺', zone: 'peito', explanation: 'A justiça protege o nosso coração, como uma couraça protege o peito do soldado.', reference: 'Efésios 6:14' },
-  { id: 'calcados', name: 'Calçados do evangelho da paz', emoji: '👟', zone: 'pés', explanation: 'Com os pés preparados, levamos a paz de Jesus aonde formos.', reference: 'Efésios 6:15' },
-  { id: 'escudo', name: 'Escudo da fé', emoji: '🛡️', zone: 'braço', explanation: 'A fé em Deus nos protege como um escudo, apagando as setas do inimigo.', reference: 'Efésios 6:16' },
-  { id: 'capacete', name: 'Capacete da salvação', emoji: '🪖', zone: 'cabeça', explanation: 'A salvação protege a nossa mente, como um capacete protege a cabeça.', reference: 'Efésios 6:17' },
-  { id: 'espada', name: 'Espada do Espírito', emoji: '🗡️', zone: 'mão', explanation: 'A espada do Espírito é a Palavra de Deus, a Bíblia.', reference: 'Efésios 6:17' },
+  { id: 'cinto', name: 'Cinto da verdade', emoji: '🎗️', art: 'cinto', zone: 'cintura', explanation: 'A verdade de Deus nos mantém firmes, como um cinto que segura a roupa no lugar.', reference: 'Efésios 6:14' },
+  { id: 'couraca', name: 'Couraça da justiça', emoji: '🦺', art: 'couraca', zone: 'peito', explanation: 'A justiça protege o nosso coração, como uma couraça protege o peito do soldado.', reference: 'Efésios 6:14' },
+  { id: 'calcados', name: 'Calçados do evangelho da paz', emoji: '👟', art: 'calcados', zone: 'pés', explanation: 'Com os pés preparados, levamos a paz de Jesus aonde formos.', reference: 'Efésios 6:15' },
+  { id: 'escudo', name: 'Escudo da fé', emoji: '🛡️', art: 'escudo', zone: 'braço', explanation: 'A fé em Deus nos protege como um escudo, apagando as setas do inimigo.', reference: 'Efésios 6:16' },
+  { id: 'capacete', name: 'Capacete da salvação', emoji: '🪖', art: 'capacete', zone: 'cabeça', explanation: 'A salvação protege a nossa mente, como um capacete protege a cabeça.', reference: 'Efésios 6:17' },
+  { id: 'espada', name: 'Espada do Espírito', emoji: '🗡️', art: 'espada', zone: 'mão', explanation: 'A espada do Espírito é a Palavra de Deus, a Bíblia.', reference: 'Efésios 6:17' },
 ];
 
 export const ARMOR_ZONES: { id: string; label: string; x: number; y: number }[] = [

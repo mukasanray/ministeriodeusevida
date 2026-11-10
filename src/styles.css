@@ -734,6 +734,20 @@
 .sol-facedown, .sol-stock { background:var(--foreground); border-color:var(--foreground); cursor:default; }
 .sol-stock { cursor:pointer; }
 .sol-back { color:var(--gold-deep); font-size:20px; }
+
+/* ---- Ilustrações 3D dos jogos (Espaço Kids) ---- */
+.errors-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.errors-art { width:1.9em; height:1.9em; object-fit:contain; display:block; filter:drop-shadow(0 2px 3px rgb(0 0 0 / 0.25)); }
+.maze-art { width:1.6em; height:1.6em; object-fit:contain; display:block; }
+.memory-art { width:72%; height:72%; object-fit:contain; }
+.card-back-art { width:78%; height:78%; object-fit:contain; border-radius:6px; }
+.sol-back .card-back-art { width:100%; height:100%; border-radius:8px; }
+.ark-icon-art { width:72px; height:72px; object-fit:contain; display:block; }
+.ark-animal-art { width:30px; height:30px; object-fit:contain; display:inline-block; }
+.noah-art { width:78%; height:78%; object-fit:contain; display:block; margin:0 auto; }
+.armor-art { width:30px; height:30px; object-fit:contain; display:inline-block; vertical-align:middle; }
+.armor-zone .armor-art { width:32px; height:32px; }
+.armor-art-inline { width:22px; height:22px; margin-right:4px; }
 .sol-empty { color:var(--muted); font-size:20px; }
 .sol-slot { width:52px; height:72px; border-radius:8px; border:1.5px dashed var(--border); background:transparent; display:flex; align-items:center; justify-content:center; color:var(--muted-foreground); font-weight:700; cursor:pointer; padding:0; }
 .sol-tableau { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:start; }
