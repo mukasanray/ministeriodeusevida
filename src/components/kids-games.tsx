@@ -379,9 +379,10 @@ function MemoryGame() {
     setFlipped(next);
     if (next.length === 2) {
       setAttempts(a => a + 1);
-      const [a, b] = next.map(k => cards.find(c => c.key === k)!);
-      if (a.symbolId === b.symbolId) {
-        setMatched(m => [...m, a.symbolId]);
+      const first = cards.find(c => c.key === next[0]!);
+      const second = cards.find(c => c.key === next[1]!);
+      if (first && second && first.symbolId === second.symbolId) {
+        setMatched(m => [...m, first.symbolId]);
         setFlipped([]);
       } else {
         setTimeout(() => setFlipped([]), 900);

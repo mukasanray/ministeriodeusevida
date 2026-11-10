@@ -1,30 +1,61 @@
 import { describe, it, expect } from 'vitest';
 import {
-  QUIZ_QUESTIONS, LEVEL_POINTS, PRIZE_SCORE,
-  questionsByLevel, scoreForAnswer, maxScore, wonPrize,
-  MAZE_GRID, mazeStart, mazeMove,
-  SEVEN_DIFFERENCES, differencesProgress,
-  shufflePuzzle, puzzleSolved,
+  QUIZ_QUESTIONS, LEVEL_POINTS, PRIZE_SCORE, MAX_SCORE, MEDALS,
+  questionsByLevel, scoreForAnswer, maxScore, wonPrize, medalForScore,
+  MAZES, mazeStart, mazeMove,
+  DIFFERENCE_SETS, differencesOf, differencesProgress,
+  PUZZLE_SCENES, shufflePuzzle, puzzleSolved,
+  COLORING_SHEETS, PAINT_BY_NUMBER,
+  MEMORY_SYMBOLS, dealMemory, NOAH_ANIMALS, dealNoah,
+  ARMOR_PIECES, ARMOR_ZONES,
 } from '@/lib/bible-fun';
 
 describe('Quiz Bíblico', () => {
-  it('ordena perguntas do fácil ao desafio', () => {
-    const ordered = questionsByLevel(QUIZ_QUESTIONS);
+  it('tem 100 perguntas em quatro níveis de 25', () => {
+    expect(QUIZ_QUESTIONS).toHaveLength(100);
+    for (const level of ['facil', 'comum', 'medio', 'dificil'] as const) {
+      expect(QUIZ_QUESTIONS.filter(q => q.level === level)).toHaveLength(25);
+    }
+  });
+
+  it('ordena perguntas do fácil ao difícil preservando o progresso', () => {
+    const ordered = questionsByLevel(QUIZ_QUESTIONS, 42);
     expect(ordered[0]!.level).toBe('facil');
-    expect(ordered.at(-1)?.level).toBe('desafio');
+    expect(ordered[24]!.level).toBe('facil');
+    expect(ordered[25]!.level).toBe('comum');
+    expect(ordered[50]!.level).toBe('medio');
+    expect(ordered[75]!.level).toBe('dificil');
+    expect(ordered.at(-1)?.level).toBe('dificil');
     expect(ordered).toHaveLength(QUIZ_QUESTIONS.length);
   });
 
   it('pontua por nível apenas quando a resposta está correta', () => {
-    const q = QUIZ_QUESTIONS.find(x => x.level === 'desafio')!;
-    expect(scoreForAnswer(q, true)).toBe(LEVEL_POINTS.desafio);
+    expect(LEVEL_POINTS).toEqual({ facil: 0.5, comum: 1, medio: 1.5, dificil: 2.5 });
+    const q = QUIZ_QUESTIONS.find(x => x.level === 'dificil')!;
+    expect(scoreForAnswer(q, true)).toBe(2.5);
     expect(scoreForAnswer(q, false)).toBe(0);
   });
 
-  it('presente exige acertar todas as perguntas', () => {
-    expect(maxScore(QUIZ_QUESTIONS)).toBe(PRIZE_SCORE);
-    expect(wonPrize(PRIZE_SCORE)).toBe(true);
-    expect(wonPrize(PRIZE_SCORE - 10)).toBe(false);
+  it('pontuação máxima é 137,5 e a meta do presente é 100', () => {
+    expect(maxScore(QUIZ_QUESTIONS)).toBe(MAX_SCORE);
+    expect(MAX_SCORE).toBe(137.5);
+    expect(PRIZE_SCORE).toBe(100);
+    expect(wonPrize(100)).toBe(true);
+    expect(wonPrize(99.5)).toBe(false);
+  });
+
+  it('medalhas cobrem todas as faixas de pontuação', () => {
+    expect(medalForScore(0).id).toBe('semente');
+    expect(medalForScore(25).id).toBe('aprendiz');
+    expect(medalForScore(50).id).toBe('conhecedor');
+    expect(medalForScore(75).id).toBe('mestre');
+    expect(medalForScore(100).id).toBe('campeao');
+    expect(medalForScore(137.5).id).toBe('campeao');
+    for (const m of MEDALS) {
+      expect(m.name.length).toBeGreaterThan(2);
+      expect(m.icon.length).toBeGreaterThan(0);
+      expect(m.description.length).toBeGreaterThan(10);
+    }
   });
 
   it('todas as perguntas têm resposta válida e explicação', () => {
@@ -37,39 +68,126 @@ describe('Quiz Bíblico', () => {
   });
 });
 
-describe('Labirinto bíblico', () => {
+describe('Labirintos bíblicos', () => {
+  it('oferece vários labirintos com personagens diferentes', () => {
+    expect(MAZES.length).toBeGreaterThanOrEqual(4);
+    const heroes = new Set(MAZES.map(m => m.hero));
+    expect(heroes.size).toBe(MAZES.length);
+  });
+
   it('começa no ponto S e não atravessa paredes', () => {
-    const start = mazeStart(MAZE_GRID);
-    expect(MAZE_GRID[start.row]![start.col]).toBe('S');
-    const blocked = mazeMove(start, MAZE_GRID, -1, 0); // parede acima
-    expect(blocked).toEqual(start);
+    for (const maze of MAZES) {
+      const start = mazeStart(maze.grid);
+      expect(maze.grid[start.row]![start.col]).toBe('S');
+      const blocked = mazeMove(start, maze.grid, -1, 0); // parede acima
+      expect(blocked.row).toBe(start.row);
+      expect(blocked.col).toBe(start.col);
+    }
+  });
+
+  it('o personagem vira na direção do movimento', () => {
+    const maze = MAZES[0]!;
+    const start = mazeStart(maze.grid);
+    const left = mazeMove(start, maze.grid, 0, -1);
+    expect(left.facing).toBe('left');
+    const right = mazeMove(start, maze.grid, 0, 1);
+    expect(right.facing).toBe('right');
   });
 
   it('declara vitória ao alcançar o destino E', () => {
-    let s = mazeStart(MAZE_GRID);
-    // Caminho válido: desce até a linha 5, cruza, desce e vai até o E.
+    const grid = MAZES[0]!.grid;
+    let s = mazeStart(grid);
     const moves: [number, number][] = [
       [0, 1], [1, 0], [1, 0], [0, -1], [1, 0], [1, 0], [0, 1], [0, 1], [0, 1],
       [1, 0], [1, 0], [0, 1], [0, 1], [0, 1],
     ];
-    for (const [dr, dc] of moves) s = mazeMove(s, MAZE_GRID, dr, dc);
-    expect(MAZE_GRID[s.row]![s.col]).toBe('E');
+    for (const [dr, dc] of moves) s = mazeMove(s, grid, dr, dc);
+    expect(grid[s.row]![s.col]).toBe('E');
     expect(s.won).toBe(true);
   });
 });
 
 describe('Jogo dos sete erros', () => {
-  it('tem exatamente sete diferenças e progresso legível', () => {
-    expect(SEVEN_DIFFERENCES).toHaveLength(7);
-    expect(differencesProgress(['a', 'b', 'c'])).toBe('3 de 7 diferenças encontradas');
+  it('tem pelo menos 10 cenários, cada um com exatamente sete diferenças', () => {
+    expect(DIFFERENCE_SETS.length).toBeGreaterThanOrEqual(10);
+    for (const set of DIFFERENCE_SETS) {
+      expect(differencesOf(set)).toHaveLength(7);
+    }
+  });
+
+  it('mostra o progresso de forma legível', () => {
+    expect(differencesProgress(DIFFERENCE_SETS[0]!, ['a', 'b', 'c'])).toBe('3 de 7 diferenças encontradas');
   });
 });
 
-describe('Quebra-cabeça', () => {
+describe('Quebra-cabeças', () => {
+  it('oferece várias cenas com 9 e 16 peças', () => {
+    expect(PUZZLE_SCENES.length).toBeGreaterThanOrEqual(3);
+    for (const scene of PUZZLE_SCENES) {
+      expect(scene.tiles9).toHaveLength(9);
+      expect(scene.tiles16).toHaveLength(16);
+    }
+  });
+
   it('embaralha sem perder peças e detecta solução', () => {
     const tiles = shufflePuzzle(3, 42);
     expect([...tiles].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
     expect(puzzleSolved(tiles)).toBe(false);
     expect(puzzleSolved([0, 1, 2, 3, 4, 5, 6, 7, 8])).toBe(true);
+  });
+});
+
+describe('Colorir', () => {
+  it('tem pelo menos 10 desenhos com regiões numeradas', () => {
+    expect(COLORING_SHEETS.length).toBeGreaterThanOrEqual(10);
+    for (const sheet of COLORING_SHEETS) {
+      expect(sheet.regions.length).toBeGreaterThanOrEqual(4);
+      for (const r of sheet.regions) {
+        expect(PAINT_BY_NUMBER.some(p => p.n === r.number)).toBe(true);
+      }
+    }
+  });
+
+  it('a paleta por números tem tons diferentes da mesma cor', () => {
+    const azuis = PAINT_BY_NUMBER.filter(p => p.name.toLowerCase().includes('azul'));
+    expect(azuis.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('Jogo da memória', () => {
+  it('distribui pares embaralhados sem perder cartas', () => {
+    const cards = dealMemory(6, 42);
+    expect(cards).toHaveLength(12);
+    const bySymbol = new Map<string, number>();
+    for (const c of cards) bySymbol.set(c.symbolId, (bySymbol.get(c.symbolId) ?? 0) + 1);
+    for (const count of bySymbol.values()) expect(count).toBe(2);
+  });
+
+  it('tem símbolos suficientes para o nível maior', () => {
+    expect(MEMORY_SYMBOLS.length).toBeGreaterThanOrEqual(12);
+  });
+});
+
+describe('Arca de Noé', () => {
+  it('distribui pares de animais diferentes', () => {
+    const cards = dealNoah(4, 7);
+    expect(cards).toHaveLength(8);
+    const ids = new Set(cards.map(c => c.animalId));
+    expect(ids.size).toBe(4);
+  });
+
+  it('tem animais suficientes para o desafio', () => {
+    expect(NOAH_ANIMALS.length).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('Armadura de Deus', () => {
+  it('tem as seis peças de Efésios 6 com referência e explicação', () => {
+    expect(ARMOR_PIECES).toHaveLength(6);
+    for (const p of ARMOR_PIECES) {
+      expect(p.reference.startsWith('Efésios 6')).toBe(true);
+      expect(p.explanation.length).toBeGreaterThan(20);
+      expect(ARMOR_ZONES.some(z => z.id === p.zone)).toBe(true);
+    }
   });
 });
