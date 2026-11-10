@@ -744,6 +744,153 @@ export const COLORING_SHEETS: ColoringSheet[] = [
   },
 ];
 
+
+// ---------- Colorir: acabamento detalhado ----------
+// Acrescenta partes pintáveis e traços finos a cada desenho, mantendo áreas grandes.
+const rays = (cx: number, cy: number, r: number): string =>
+  Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    const x1 = cx + Math.cos(a) * (r + 5), y1 = cy + Math.sin(a) * (r + 5);
+    const x2 = cx + Math.cos(a) * (r + 13), y2 = cy + Math.sin(a) * (r + 13);
+    return `M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }).join(' ');
+const tuft = (x: number, y: number) => `M${x} ${y} q-2 -8 -6 -11 M${x} ${y} q0 -9 2 -13 M${x} ${y} q3 -7 8 -9`;
+const waves = (y: number, x0 = 10, x1 = 390) => {
+  let d = '';
+  for (let x = x0; x < x1; x += 46) d += `M${x} ${y} q8 -6 16 0 q8 6 16 0 `;
+  return d.trim();
+};
+const fish = (x: number, y: number) => p(`M${x} ${y} q14 -12 30 0 q-16 12 -30 0 Z M${x + 30} ${y} l10 -7 v14 Z`);
+const R = (id: string, label: string, number: number, shape: ColoringShape, labelX: number, labelY: number): ColoringRegion =>
+  ({ id, label, number, shape, labelX, labelY });
+
+const SHEET_EXTRAS: Record<string, { back?: ColoringRegion[]; front?: ColoringRegion[]; details?: string[]; dots?: { cx: number; cy: number; r: number }[] }> = {
+  arca: {
+    front: [
+      R('nuvem2', 'Nuvem pequena', 9, CLOUD(110, 48), 145, 42),
+      R('janela1', 'Janela', 1, p('M166 138 H184 V154 H166 Z'), 175, 150),
+      R('janela2', 'Janela', 1, p('M202 138 H220 V154 H202 Z'), 211, 150),
+      R('porta', 'Porta da arca', 12, p('M150 178 H176 V206 H150 Z'), 163, 199),
+    ],
+    details: [rays(355, 40, 24), waves(232), waves(248, 30), 'M175 138 V154 M211 138 V154', 'M120 168 l6 6 M280 168 l-6 6'],
+    dots: [{ cx: 234, cy: 128, r: 2 }, { cx: 238, cy: 142, r: 2 }, { cx: 171, cy: 192, r: 1.8 }],
+  },
+  jonas: {
+    front: [
+      R('nuvem2', 'Nuvem pequena', 9, CLOUD(120, 40), 155, 35),
+      R('barbatana', 'Barbatana', 11, p('M195 215 Q210 245 238 222 Z'), 215, 236),
+      R('alga1', 'Alga', 8, p('M24 260 Q12 232 30 208 Q44 232 40 260 Z'), 31, 248),
+      R('alga2', 'Alga', 4, p('M362 260 Q352 236 368 214 Q384 236 378 260 Z'), 370, 250),
+      R('bolha1', 'Bolha', 2, c(55, 172, 9), 55, 176),
+      R('bolha2', 'Bolha', 2, c(40, 150, 7), 40, 154),
+    ],
+    details: [rays(60, 45, 24), waves(248, 60, 340), 'M222 160 q8 8 0 16 M240 158 q8 9 0 18 M258 182 q8 8 0 16', 'M92 192 Q105 198 118 194', 'M345 118 V138', 'M32 255 V215 M370 255 V220'],
+  },
+  davi: {
+    back: [
+      R('copa', 'Copa da árvore', 8, c(40, 128, 28), 40, 132),
+      R('tronco', 'Tronco', 6, p('M33 152 H47 V205 H33 Z'), 40, 185),
+    ],
+    front: [
+      R('nuvem', 'Nuvem', 9, CLOUD(170, 50), 205, 45),
+      R('cinto', 'Cinto', 10, p('M89 158 H131 L133 168 H87 Z'), 150, 172),
+      R('flor2', 'Flor', 5, c(320, 240, 8), 320, 244),
+    ],
+    details: [rays(340, 45, 26), tuft(200, 230), tuft(60, 240), tuft(380, 218), 'M296 160 q9 -8 8 4', 'M34 120 q6 -6 12 0 M28 136 q6 -5 12 0', 'M320 248 v10'],
+    dots: [{ cx: 320, cy: 240, r: 2.5 }],
+  },
+  natal: {
+    back: [R('lua', 'Lua', 1, c(66, 58, 20), 66, 63)],
+    front: [
+      R('ovelha', 'Ovelhinha', 9, p('M40 232 q-14 -2 -12 -18 q-6 -16 12 -20 q6 -14 22 -8 q14 -10 26 4 q16 2 12 20 q6 16 -10 20 q-8 10 -24 4 q-14 8 -26 -2 Z'), 65, 220),
+      R('cabecaovelha', 'Cabeça da ovelha', 7, e(108, 198, 13, 10), 108, 203),
+      R('estrela2', 'Estrelinha', 1, p('M340 50 l5 10 l11 1 l-8 7 l3 11 l-11 -6 l-11 6 l3 -11 l-8 -7 l11 -1 Z'), 345, 92),
+      R('palha', 'Palha', 5, p('M166 200 L160 192 L172 194 Z M234 200 L240 192 L228 194 Z'), 250, 200),
+    ],
+    details: ['M200 8 V0 M248 50 h10 M152 50 h-10 M232 22 l8 -8 M168 22 l-8 -8', 'M95 160 H118 M282 160 H305 M95 190 H118 M282 190 H305', 'M48 234 v12 M76 236 v12', 'M190 186 q10 6 22 0'],
+    dots: [{ cx: 112, cy: 195, r: 1.5 }, { cx: 300, cy: 110, r: 2 }, { cx: 380, cy: 130, r: 2 }],
+  },
+  pomba: {
+    front: [
+      R('nuvem3', 'Nuvem', 9, CLOUD(290, 210), 330, 205),
+      R('estrela', 'Brilho', 1, p('M60 150 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z'), 60, 196),
+    ],
+    details: [rays(70, 60, 28), 'M150 92 q14 12 20 30 M232 120 q14 -20 40 -40', 'M120 196 l-8 10 M128 190 l-10 4', 'M262 120 q6 -2 10 2'],
+  },
+  paes: {
+    back: [R('nuvem', 'Nuvem', 9, CLOUD(40, 60), 75, 55)],
+    front: [R('alca', 'Alça da cesta', 6, p('M150 150 Q200 92 250 150 L242 150 Q200 104 158 150 Z'), 200, 112)],
+    details: [rays(340, 45, 24), 'M160 160 V200 M180 162 V204 M200 164 V205 M220 162 V204 M240 160 V200', 'M90 200 H310 M75 210 H325', tuft(30, 200), tuft(370, 195), 'M100 226 q4 4 0 8 M290 228 q4 4 0 8'],
+  },
+  'mar-vermelho': {
+    front: [
+      R('nuvem', 'Nuvem', 9, CLOUD(160, 30), 195, 25),
+      R('peixe1', 'Peixinho', 1, fish(30, 140), 48, 160),
+      R('peixe2', 'Peixinho', 10, fish(330, 215), 348, 235),
+      R('pedra1', 'Pedra', 6, e(165, 240, 13, 8), 165, 244),
+      R('pedra2', 'Pedra', 6, e(242, 236, 10, 6), 242, 240),
+      R('faixa', 'Faixa do manto', 5, p('M186 172 H214 L215 180 H185 Z'), 166, 178),
+    ],
+    details: ['M20 230 q15 -8 30 0 M340 140 q15 -8 30 0 M60 80 q12 -6 24 0 M320 80 q12 -6 24 0', 'M196 142 q4 3 8 0'],
+    dots: [{ cx: 36, cy: 139, r: 1.5 }, { cx: 336, cy: 214, r: 1.5 }],
+  },
+  criacao: {
+    front: [
+      R('nuvem', 'Nuvem', 9, CLOUD(190, 45), 225, 40),
+      R('fruta3', 'Fruta', 1, c(118, 60, 8), 118, 64),
+      R('fruta4', 'Fruta', 10, c(155, 108, 7), 155, 112),
+      R('flor3', 'Flor', 10, c(55, 228, 10), 55, 232),
+      R('peixinho', 'Peixinho do rio', 5, fish(330, 212), 360, 248),
+      R('passaro', 'Passarinho', 3, p('M290 70 q10 -12 22 -2 q10 -10 20 2 q-10 -2 -20 6 q-12 -8 -22 -6 Z'), 312, 92),
+    ],
+    details: [rays(345, 45, 26), 'M246 92 q-4 -10 -10 -12 M250 92 q4 -10 10 -12', 'M108 150 q6 8 2 18 M122 140 q-4 10 0 20', tuft(20, 210), tuft(300, 196), tuft(140, 236), 'M55 238 v16'],
+    dots: [{ cx: 55, cy: 228, r: 3 }],
+  },
+  daniel: {
+    front: [
+      R('pedra1', 'Pedra', 12, e(55, 225, 18, 10), 55, 229),
+      R('pedra2', 'Pedra', 12, e(372, 226, 15, 9), 372, 230),
+      R('cauda', 'Pontinha da cauda', 5, c(384, 176, 8), 384, 180),
+      R('cinto', 'Cinto de Daniel', 10, p('M107 160 H153 L155 168 H105 Z'), 175, 166),
+      R('nariz', 'Focinho do leão', 6, e(282, 120, 6, 4), 260, 148),
+    ],
+    details: ['M0 100 H90 M0 150 H80 M310 100 H400 M30 100 V150 M60 150 V200 M350 100 V150 M380 150 V200', 'M290 212 v-18 M335 212 v-18', 'M262 108 q-6 -2 -10 2 M302 108 q6 -2 10 2'],
+  },
+  biblia: {
+    front: [
+      R('fita', 'Marcador de fita', 10, p('M290 222 V252 L297 245 L304 252 V220 Z'), 316, 248),
+      R('flor1', 'Flor', 5, c(40, 222, 13), 40, 226),
+      R('flor2', 'Flor', 1, c(360, 222, 13), 360, 226),
+      R('folha1', 'Folha', 4, e(62, 240, 10, 5), 62, 255),
+      R('folha2', 'Folha', 4, e(338, 240, 10, 5), 338, 255),
+    ],
+    details: ['M215 210 q45 -12 90 0 M95 210 q45 -12 90 0', 'M196 36 V52 M200 150 V232', 'M40 235 V260 M360 235 V260'],
+    dots: [{ cx: 40, cy: 222, r: 3 }, { cx: 360, cy: 222, r: 3 }],
+  },
+  igreja: {
+    back: [
+      R('copa', 'Copa da árvore', 8, c(330, 158, 24), 330, 162),
+      R('tronco', 'Tronco', 6, p('M324 178 H336 V212 H324 Z'), 316, 200),
+    ],
+    front: [
+      R('caminho', 'Caminho', 12, p('M190 210 Q182 236 162 260 H238 Q218 236 210 210 Z'), 200, 248),
+      R('sino', 'Sino', 1, p('M193 156 Q193 144 200 143 Q207 144 207 156 L210 160 H190 Z'), 228, 160),
+      R('flor1', 'Flor', 5, c(110, 222, 8), 110, 226),
+      R('flor2', 'Flor', 10, c(280, 222, 8), 280, 226),
+    ],
+    details: [rays(60, 50, 24), 'M162 175 V189 M155 182 H169 M238 175 V189 M231 182 H245', 'M150 148 H250', tuft(60, 236), tuft(350, 236), 'M110 230 v12 M280 230 v12'],
+    dots: [{ cx: 110, cy: 222, r: 2.2 }, { cx: 280, cy: 222, r: 2.2 }],
+  },
+};
+
+for (const sheet of COLORING_SHEETS) {
+  const x = SHEET_EXTRAS[sheet.id];
+  if (!x) continue;
+  sheet.regions = [sheet.regions[0]!, ...(x.back ?? []), ...sheet.regions.slice(1), ...(x.front ?? [])];
+  sheet.details = [...(sheet.details ?? []), ...(x.details ?? [])];
+  sheet.dots = [...(sheet.dots ?? []), ...(x.dots ?? [])];
+}
+
 // ---------- Espaço Kids: jogo da memória ----------
 
 export interface MemorySymbol {

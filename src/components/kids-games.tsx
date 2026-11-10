@@ -342,14 +342,14 @@ function BibleColoring() {
       <svg viewBox="0 0 400 260" className="coloring-sheet" role="img" aria-label={`Desenho para colorir: ${sheet.title}`}>
         {sheet.regions.map(r => (
           <g key={r.id} onClick={() => paint(r.id, r.number)} style={{ cursor: 'pointer' }}>
-            {r.shape.kind === 'rect' && <rect x={r.shape.x} y={r.shape.y} width={r.shape.w} height={r.shape.h} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
-            {r.shape.kind === 'circle' && <circle cx={r.shape.cx} cy={r.shape.cy} r={r.shape.r} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
-            {r.shape.kind === 'ellipse' && <ellipse cx={r.shape.cx} cy={r.shape.cy} rx={r.shape.rx} ry={r.shape.ry} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
-            {r.shape.kind === 'path' && <path d={r.shape.d} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="2.5" strokeLinejoin="round" />}
+            {r.shape.kind === 'rect' && <rect x={r.shape.x} y={r.shape.y} width={r.shape.w} height={r.shape.h} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+            {r.shape.kind === 'circle' && <circle cx={r.shape.cx} cy={r.shape.cy} r={r.shape.r} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+            {r.shape.kind === 'ellipse' && <ellipse cx={r.shape.cx} cy={r.shape.cy} rx={r.shape.rx} ry={r.shape.ry} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+            {r.shape.kind === 'path' && <path d={r.shape.d} fill={fills[r.id] ?? '#fdfaf3'} stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
             <title>{r.label}</title>
           </g>
         ))}
-        {sheet.details?.map((d, i) => <path key={`d${i}`} d={d} fill="none" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />)}
+        {sheet.details?.map((d, i) => <path key={`d${i}`} d={d} fill="none" stroke="#1a1a1a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />)}
         {sheet.dots?.map((d, i) => <circle key={`o${i}`} cx={d.cx} cy={d.cy} r={d.r} fill="#1a1a1a" pointerEvents="none" />)}
         {mode === 'numeros' && sheet.regions.map(r => (
           <text key={r.id} x={r.labelX} y={r.labelY} textAnchor="middle" fontSize="20" fontWeight="bold" fill="#1a1a1a" stroke="#fdfaf3" strokeWidth="3" paintOrder="stroke" pointerEvents="none">

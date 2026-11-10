@@ -229,3 +229,12 @@ describe('Armadura de Deus', () => {
     }
   });
 });
+
+describe('Colorir detalhado', () => {
+  it('cada desenho tem ao menos 8 partes pintáveis com ids únicos', () => {
+    for (const sheet of COLORING_SHEETS) {
+      expect(sheet.regions.length).toBeGreaterThanOrEqual(8);
+      expect(new Set(sheet.regions.map(r => r.id)).size).toBe(sheet.regions.length);
+    }
+  });
+});
