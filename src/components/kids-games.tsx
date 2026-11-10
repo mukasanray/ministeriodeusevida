@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Puzzle, Palette, Search, Flag, Brain, Ship, Shield, Layers, Music, Play, Pause, Volume2, VolumeX,
-  RotateCcw, Undo2, Sparkles,
+  RotateCcw, Undo2, Sparkles, Shapes,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import {
@@ -18,11 +18,22 @@ import {
   type SolitaireState, type Card, type PileRef,
 } from '@/lib/solitaire';
 import { KidsMusic } from '@/lib/kids-music';
+import { JigsawPuzzle } from './jigsaw-puzzle';
+import sceneJonas from '@/assets/scene-jonas.jpg';
+import sceneArca from '@/assets/scene-arca.jpg';
+import sceneNatal from '@/assets/scene-natal.jpg';
 
-type KidGame = 'puzzle' | 'colorir' | 'erros' | 'labirinto' | 'memoria' | 'arca' | 'armadura' | 'paciencia';
+const PUZZLE_IMAGES: Record<string, string> = {
+  jonas: sceneJonas,
+  arca: sceneArca,
+  natal: sceneNatal,
+};
+
+type KidGame = 'puzzle' | 'encaixe' | 'colorir' | 'erros' | 'labirinto' | 'memoria' | 'arca' | 'armadura' | 'paciencia';
 
 const GAMES: { id: KidGame; label: string; icon: typeof Puzzle }[] = [
   { id: 'puzzle', label: 'Quebra-cabeça', icon: Puzzle },
+  { id: 'encaixe', label: 'Encaixe', icon: Shapes },
   { id: 'colorir', label: 'Colorir', icon: Palette },
   { id: 'erros', label: 'Sete erros', icon: Search },
   { id: 'labirinto', label: 'Labirinto', icon: Flag },
@@ -45,6 +56,7 @@ export function KidsZone() {
         ))}
       </div>
       {game === 'puzzle' && <BiblePuzzle />}
+      {game === 'encaixe' && <JigsawPuzzle />}
       {game === 'colorir' && <BibleColoring />}
       {game === 'erros' && <SevenErrors />}
       {game === 'labirinto' && <BibleMaze />}
@@ -108,7 +120,6 @@ function BiblePuzzle() {
   const [selected, setSelected] = useState<number | null>(null);
   const scene = PUZZLE_SCENES.find(s => s.id === sceneId) ?? PUZZLE_SCENES[0]!;
   const solved = puzzleSolved(tiles);
-  const sceneTiles = size === 3 ? scene.tiles9 : scene.tiles16;
 
   const restart = (newScene = sceneId, newSize = size) => {
     setSceneId(newScene);
@@ -143,16 +154,28 @@ function BiblePuzzle() {
       <div className="puzzle-area">
         <div className="puzzle-ref">
           <span>Referência</span>
-          <div className="puzzle-grid" data-size={size} aria-hidden="true">
-            {sceneTiles.map((e, i) => <div key={i} className="puzzle-tile ref">{e}</div>)}
-          </div>
+          <img className="puzzle-ref-img" src={PUZZLE_IMAGES[scene.id]} alt={`Cena de referência: ${scene.title}`} width={1536} height={1024} loading="lazy" />
         </div>
         <div className="puzzle-grid" data-size={size} role="group" aria-label="Peças do quebra-cabeça">
-          {tiles.map((t, i) => (
-            <button key={i} className="puzzle-tile" data-selected={selected === i} data-correct={t === i} onClick={() => tap(i)} aria-label={`Peça ${i + 1}`}>
-              {sceneTiles[t]}
-            </button>
-          ))}
+          {tiles.map((t, i) => {
+            const col = t % size;
+            const row = Math.floor(t / size);
+            return (
+              <button
+                key={i}
+                className="puzzle-tile img"
+                data-selected={selected === i}
+                data-correct={t === i}
+                onClick={() => tap(i)}
+                aria-label={`Peça ${i + 1}`}
+                style={{
+                  backgroundImage: `url(${PUZZLE_IMAGES[scene.id]})`,
+                  backgroundSize: `${size * 100}% ${size * 100}%`,
+                  backgroundPosition: `${(col / (size - 1)) * 100}% ${(row / (size - 1)) * 100}%`,
+                }}
+              />
+            );
+          })}
         </div>
       </div>
       {solved

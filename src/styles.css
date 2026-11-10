@@ -551,7 +551,7 @@
 @keyframes confetti-fall { to { transform:translateY(560px) rotate(540deg); opacity:0; } }
 @media (prefers-reduced-motion:reduce) { .confetti { display:none; } }
 
-.kids-zone { max-width:720px; margin:0 auto; }
+.kids-zone { max-width:980px; margin:0 auto; }
 .kids-games { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:20px; }
 .kids-game-tab { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:14px; border:2px solid var(--border); background:var(--background); font-weight:600; font-size:14px; cursor:pointer; color:var(--foreground); }
 .kids-game-tab[data-active="true"] { background:var(--primary); border-color:var(--primary); color:var(--primary-foreground); }
@@ -570,6 +570,31 @@
 .puzzle-tile { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:26px; border-radius:10px; border:2px solid var(--border); background:var(--muted); cursor:pointer; padding:0; }
 .puzzle-ref .puzzle-tile { font-size:14px; cursor:default; border-width:1px; }
 .puzzle-tile[data-selected="true"] { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 40%,transparent); }
+.puzzle-tile.img { background-repeat:no-repeat; background-color:var(--muted); }
+.puzzle-ref-img { width:96px; height:auto; border-radius:10px; border:1px solid var(--border); display:block; }
+
+/* Quebra-cabeça de encaixe */
+.jigsaw-card { max-width:960px; }
+.jigsaw-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.jigsaw-progress { font-weight:700; color:var(--gold-deep); font-size:14px; }
+.jigsaw-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.jigsaw-surface { position:relative; width:100%; overflow:visible; border-radius:14px; border:1px solid var(--border); background:color-mix(in oklab,var(--muted) 55%,var(--background)); }
+.jigsaw-logical { position:absolute; top:0; left:0; transform-origin:top left; }
+.jigsaw-board { position:absolute; top:0; left:0; border-radius:10px; background:var(--background); box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--gold-deep) 45%,transparent), inset 0 0 24px color-mix(in oklab,#000 12%,transparent); }
+.jigsaw-model { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; opacity:0.35; border-radius:10px; pointer-events:none; }
+.jigsaw-done-img { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; border-radius:10px; pointer-events:none; }
+.jigsaw-hint-ring { position:absolute; border:3px dashed var(--primary); border-radius:10px; animation:jigsaw-hint-pulse 0.8s ease-in-out infinite; pointer-events:none; }
+@keyframes jigsaw-hint-pulse { 0%,100% { opacity:0.35; transform:scale(0.96); } 50% { opacity:1; transform:scale(1.02); } }
+.jigsaw-piece { position:absolute; cursor:grab; user-select:none; -webkit-user-select:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,0.35)); transition:filter 0.15s; }
+.jigsaw-piece:active { cursor:grabbing; filter:drop-shadow(0 8px 12px rgba(0,0,0,0.45)); }
+.jigsaw-piece[data-placed="true"] { cursor:default; filter:none; }
+.jigsaw-piece-outline { fill:none; stroke:rgba(0,0,0,0.45); stroke-width:1.2; }
+.jigsaw-win { position:relative; margin-top:16px; padding:20px; border-radius:16px; background:var(--primary); color:var(--primary-foreground); text-align:center; overflow:hidden; }
+.jigsaw-win h3 { justify-content:center; margin:6px 0; }
+.jigsaw-win p { margin:0; }
+.jigsaw-zoom { position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(0,0,0,0.85); padding:20px; cursor:zoom-out; }
+.jigsaw-zoom img { max-width:min(96vw,1200px); max-height:82vh; width:auto; height:auto; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+.jigsaw-zoom-close { color:#fff; font-size:13px; opacity:0.8; }
 
 .color-palette { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
 .color-dot { width:34px; height:34px; border-radius:9999px; border:2px solid var(--border); cursor:pointer; padding:0; }
