@@ -14,9 +14,9 @@ import agenda from '@/assets/banner-agenda-novidades.png.asset.json';
 import alimento from '@/assets/banner-alimento-compartilhe-amor.jpeg.asset.json';
 import batismo from '@/assets/banner-batismo-2.jpeg.asset.json';
 import santaCeiaAlimento from '@/assets/banner-santa-ceia-alimento.jpeg.asset.json';
-import bencaos from '@/assets/banner-bencaos.jpeg.asset.json';
-import doacaoPix from '@/assets/banner-doacao-pix.jpeg.asset.json';
-import possoOrar from '@/assets/banner-posso-orar-por-voce.jpeg.asset.json';
+import bencaos from '@/assets/banner-bencaos-abundancia.jpg.asset.json';
+import doacaoPix from '@/assets/banner-doacao-pix-qr.jpg.asset.json';
+import possoOrar from '@/assets/banner-posso-orar-voce.jpg.asset.json';
 export function HomeHighlights(){
  const {data}=useSuspenseQuery(publicMinistryOptions);
  const principal=data.content.find(x=>x.kind==='campanha'&&x.image_url);
@@ -32,8 +32,8 @@ export function HomeHighlights(){
   {image:alimento.url,title:'Campanha do Alimento — neste domingo, doe 1 quilo de alimento não perecível'},
   {image:batismo.url,title:'Batismo nas águas — uma nova vida em Cristo, 2 Coríntios 5:17'},
   {image:santaCeiaAlimento.url,title:'Culto especial de Santa Ceia do Senhor e Campanha do Alimento — abençoe o próximo'},
-  {image:bencaos.url,title:'Mensagem de bênçãos para a semana'},
-  {image:doacaoPix.url,title:'Doação — QR Code e chave PIX oficiais da Igreja'},
+  {image:bencaos.url,title:'Que a abundância desça sobre mim — que as bênçãos se manifestem em todos os meus caminhos'},
+  {image:doacaoPix.url,title:'Faça sua doação — QR Code e chave PIX oficiais da Igreja'},
   {image:possoOrar.url,title:'Posso orar por você? — Orai uns pelos outros, Tiago 5:16'},
  ];
  useEffect(()=>{
