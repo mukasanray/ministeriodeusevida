@@ -36,6 +36,7 @@ export const contentSchema = z.object({
   capacity: z.number().int().positive().nullable(), published: z.boolean(), archived: z.boolean(), display_order: z.number().int().min(0).max(999), department: z.string().max(80), recurrence: z.enum(['','second-sunday','third-sunday']),
   media_url:publicUrl.default(''),media_type:z.enum(['','audio','video','youtube']).default(''),bible_reference:z.string().max(100).default(''),bible_translation:z.string().max(100).default(''),publication_authorized:z.boolean().default(false),
 }).refine(v => !v.end_at || !v.event_at || v.end_at > v.event_at, {message:'O término precisa ser posterior ao início.',path:['end_at']})
+.refine(v=>v.kind!=='dica-mulheres'||!v.published||(v.publication_authorized&&v.body.trim().length>=10&&v.bible_reference.trim().length>=3),{message:'Confirme a revisão da dica, reflexão e referência bíblica antes de publicar.',path:['publication_authorized']})
 .refine(v=>v.kind!=='galeria'||!v.published||v.publication_authorized,{message:'Confirme a autorização antes de publicar a galeria.',path:['publication_authorized']})
 .refine(v=>v.kind!=='galeria'||!v.published||!['video','youtube'].includes(v.media_type)||Boolean(v.media_url),{message:'Informe o vídeo antes de publicar.',path:['media_url']})
 .refine(v=>v.media_type!=='youtube'||!v.media_url||/^https:\/\/(www\.)?(youtube\.com\/(watch\?v=|shorts\/|embed\/)|youtu\.be\/)[A-Za-z0-9_-]{11}([?&].*)?$/.test(v.media_url),{message:'Use um endereço válido de vídeo do YouTube.',path:['media_url']});

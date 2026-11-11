@@ -1,0 +1,9 @@
+REVOKE ALL ON public.sermon_votes FROM anon;
+REVOKE UPDATE,DELETE ON public.sermon_votes FROM authenticated;
+GRANT SELECT,INSERT ON public.sermon_votes TO authenticated;
+CREATE FUNCTION public.protect_sermon_vote_update() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN RAISE EXCEPTION 'Votos registrados não podem ser alterados'; END $$;
+CREATE TRIGGER protect_sermon_vote_update BEFORE UPDATE ON public.sermon_votes FOR EACH ROW EXECUTE FUNCTION public.protect_sermon_vote_update();
+CREATE FUNCTION public.protect_finished_poll() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN IF (OLD.status='closed' OR (OLD.status='open' AND OLD.closes_at<=now())) AND (NEW.status='open' OR NEW.options IS DISTINCT FROM OLD.options OR NEW.closes_at IS DISTINCT FROM OLD.closes_at OR NEW.opens_at IS DISTINCT FROM OLD.opens_at) THEN RAISE EXCEPTION 'Crie uma nova votação para a próxima semana'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER protect_finished_poll BEFORE UPDATE ON public.sermon_polls FOR EACH ROW EXECUTE FUNCTION public.protect_finished_poll();
+CREATE FUNCTION public.validate_women_tip() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN IF NEW.kind='dica-mulheres' AND NEW.published AND (NOT NEW.publication_authorized OR length(trim(NEW.body))<10 OR length(trim(NEW.bible_reference))<3) THEN RAISE EXCEPTION 'Dica publicada exige revisão autorizada, reflexão e referência bíblica'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER validate_women_tip BEFORE INSERT OR UPDATE ON public.content_items FOR EACH ROW EXECUTE FUNCTION public.validate_women_tip();

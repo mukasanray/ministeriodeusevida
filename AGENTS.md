@@ -13,7 +13,7 @@
 - Use Lovable Cloud for all member data, requests and editable content, with owner-scoped RLS; browser storage is not a database.
 - Pastoral operations require the separately assigned admin role and an aal2 session at both server and database boundaries; public registration never grants authority.
 - Only configured public institutional values belong in site_settings; sensitive requests use a validated, rate-limited server function and are never publicly selectable.
-- Home-screen installability uses manifest-only support, without service-worker caching, so private data is never cached publicly.
+- Home-screen installability stays manifest-only; a separate push-only messaging worker never caches pages or private data.
 - Read all metric-source pages under the pastoral user's RLS before calculating totals; API row caps must not silently distort membership or finance indicators.
 - Translate stored enum and audit values through a shared display-label module; presentation changes must not alter stored values or permissions.
 - Render the official wordmark as one shared image in SiteShell; never reconstruct its lettering with CSS fonts, so all pages preserve the supplied identity.

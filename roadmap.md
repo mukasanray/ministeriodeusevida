@@ -1,11 +1,13 @@
 # Ministério Deus é Vida
 
 ## Participação semanal — 11/11/2026
-- [ ] Votação acima do banner: três temas, voto único persistente, prazos e gestão pastoral.
-- [ ] Escala automática de quatro semanas na programação e na página inicial, com ajustes pastorais.
-- [ ] Dicas Gospel para Mulheres abaixo da votação, com destaque, histórico e publicação programada.
-- [ ] Avisos de transmissão com permissão, sem cache privado; verificar integração e dependências reais.
-- [ ] Testes das regras e verificação pública e autenticada; preservar acesso pastoral com AAL2.
+- [x] Votação acima do banner: três temas, voto único persistente, prazos e gestão pastoral; exemplo público sem votos fictícios.
+- [x] Escala automática de quatro semanas na programação e na página inicial; data-base demonstrativa 09/11/2026 ajustável pela liderança.
+- [x] Dicas Gospel para Mulheres abaixo da votação; reutiliza Conteúdos para imagens, revisão, programação, destaque pela ordem e histórico.
+- [x] Avisos com inscrição autorizada, worker sem cache, VAPID criptografado, deduplicação e monitoramento agendado a cada 15 minutos, inicialmente desligado; alternativa manual no site e teste por dispositivo.
+- [x] 19 testes selecionados e telas em 1280, 768 e 390px; voto real na conta de membro persistiu após atualizar e ficou bloqueado, acesso pastoral negado ao membro; votação temporária removida.
+- [ ] Ativar monitoramento real — Google rejeita YOUTUBE_API_KEY com API_KEY_INVALID; depende de chave válida e publicação do novo callback e segredo.
+- [ ] Testar criação/edição pastoral e recebimento push em aparelho instalado — depende de sessão pastoral AAL2 e permissão em dispositivo suportado; nenhuma autoridade foi concedida para testar.
 
 ## Quiz Bíblico — 11/11/2026
 - [x] Três corações dourados, avisos imediatos, bloqueio após três erros e reinício de vidas, pontos e progresso sem registrar a tentativa interrompida.

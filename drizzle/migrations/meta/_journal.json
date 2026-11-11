@@ -148,6 +148,13 @@
       "when": 1794371185521,
       "tag": "0020_live_push_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1794371421991,
+      "tag": "0021_weekly_content_integrity",
+      "breakpoints": true
     }
   ]
 }
