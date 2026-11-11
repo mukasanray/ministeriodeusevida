@@ -33,7 +33,7 @@ function CheckList({ options, selected, onChange, name }: { options: string[]; s
     <div className="check-grid" role="group">
       {options.map(option => (
         <label key={option} className={`check-option${selected.includes(option) ? ' is-checked' : ''}`}>
-          <input type="checkbox" name={name} value={option} checked={selected.includes(option)} onChange={() => onChange(toggle(selected, option))} />
+          <input type="checkbox" name={name} value={option} defaultChecked={selected.includes(option)} onChange={() => onChange(toggle(selected, option))} />
           <span>{option}</span>
         </label>
       ))}
@@ -59,9 +59,10 @@ export function RequestForm({ kind = 'oracao', title }: { kind?: MinistryRequest
       kind, name: String(f.get('name') ?? ''), contact: String(f.get('contact') ?? ''),
       category: String(f.get('category') ?? ''), message: String(f.get('message') ?? ''),
       anonymous, consent: f.get('consent') === 'on', website: String(f.get('website') ?? ''),
-      situations, other_situation: String(f.get('other_situation') ?? ''),
+      situations: f.getAll('situations').map(String), other_situation: String(f.get('other_situation') ?? ''),
       address: String(f.get('address') ?? ''), prayer_names: String(f.get('prayer_names') ?? ''),
-      request_for: requestFor, request_types: requestTypes, share_with: shareWith,
+      request_for: f.getAll('request_for').map(String), request_types: f.getAll('request_types').map(String),
+      share_with: String(f.get('share_with') ?? 'pastor'),
     });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Confira os campos.'); return; }
     setBusy(true);
@@ -137,7 +138,7 @@ export function RequestForm({ kind = 'oracao', title }: { kind?: MinistryRequest
             <div className="check-grid" role="radiogroup" aria-label="Quem poderá receber seu pedido">
               {SHARE_OPTIONS.map(option => (
                 <label key={option.value} className={`check-option${shareWith === option.value ? ' is-checked' : ''}`}>
-                  <input type="radio" name="share_with" value={option.value} checked={shareWith === option.value} onChange={() => setShareWith(option.value)} />
+                  <input type="radio" name="share_with" value={option.value} defaultChecked={shareWith === option.value} onChange={() => setShareWith(option.value)} />
                   <span>{option.label}</span>
                 </label>
               ))}

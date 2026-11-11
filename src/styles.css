@@ -321,7 +321,7 @@
 .check-option input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .check-option input[type="checkbox"]:checked { background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1408' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / 12px no-repeat; border-color: var(--gold-deep); }
 .check-option input[type="radio"]:checked { background: radial-gradient(circle at center, var(--gold-deep) 0 4.5px, var(--background) 5.5px); border-color: var(--gold-deep); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 45%, transparent); }
-.check-option.is-checked { border-color: var(--gold-deep); background: color-mix(in srgb, var(--gold) 10%, var(--background)); }
+.check-option.is-checked, .check-option:has(> input:checked) { border-color: var(--gold-deep); background: color-mix(in srgb, var(--gold) 10%, var(--background)); }
 .prayer-privacy { border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border)); border-radius: 12px; background: color-mix(in srgb, var(--gold) 6%, var(--background)); padding: 18px; margin-top: 4px; }
 .prayer-privacy h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 8px; }
 .prayer-privacy > p { font-size: 12.5px; line-height: 1.65; color: var(--muted-foreground); margin: 0 0 14px; }
