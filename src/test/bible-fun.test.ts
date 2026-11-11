@@ -220,6 +220,11 @@ describe('Arca de Noé', () => {
 });
 
 describe('Armadura de Deus', () => {
+  it('a couraça protege o tórax, não substitui o cinto de Efésios 6:14', () => {
+    expect(ARMOR_PIECES.find(p => p.id === 'couraca')?.zone).toBe('peito');
+    expect(ARMOR_PIECES.find(p => p.id === 'cinto')?.zone).toBe('cintura');
+    expect(ARMOR_PIECES.filter(p => p.zone === 'peito')).toHaveLength(1);
+  });
   it('tem as seis peças de Efésios 6 com referência e explicação', () => {
     expect(ARMOR_PIECES).toHaveLength(6);
     for (const p of ARMOR_PIECES) {

@@ -45,4 +45,4 @@
 - Home media preserves assets, ratios and dates; videos never autoplay. HomeHighlights repositions the first image to loop without clones; keep pause and reduced motion.
 - Weekly AI summaries use service-only aggregate RPCs behind managed cron auth, durable leases and circuit breakers; reads/resume require pastoral AAL2, and no personal records reach AI.
 - Seven Errors uses one proportional scene coordinate system for art and hit targets; Coloring renders landscape before props and supports scrollable enlargement so small regions remain reachable without changing drawings.
-- Armor of God uses one proportional warrior canvas and separate equipment extents; alpha-bound SVG viewports remove empty margins without redrawing or distorting the original pieces, while touch targets remain at least 44px.
+- Armor of God equipment is separated pixel-for-pixel from one equipped master illustration and overlays its matching unequipped base on the same proportional canvas; shared layers preserve exact placement, thumbnails crop only transparent margins, and touch targets stay at least 44px.

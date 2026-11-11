@@ -1002,12 +1002,12 @@ export const ARMOR_PIECES: ArmorPiece[] = [
   { id: 'espada', name: 'Espada do Espírito', emoji: '🗡️', art: 'espada', zone: 'mão', explanation: 'A espada do Espírito é a Palavra de Deus, a Bíblia.', reference: 'Efésios 6:17' },
 ];
 
-// Coordinates and equipment extents share the untrimmed warrior canvas (2:3).
+// Touch anchors match the master equipped illustration's 1024 × 1536 canvas.
 export const ARMOR_ZONES: { id: string; label: string; x: number; y: number; width: number; height: number }[] = [
-  { id: 'cabeça', label: 'Cabeça', x: 50, y: 15, width: 25, height: 27 },
-  { id: 'peito', label: 'Peito', x: 50, y: 42, width: 51, height: 36 },
-  { id: 'cintura', label: 'Cintura', x: 50, y: 57, width: 37, height: 16 },
-  { id: 'braço', label: 'Braço', x: 21, y: 53, width: 30, height: 22 },
-  { id: 'mão', label: 'Mão', x: 82, y: 46, width: 14, height: 30 },
-  { id: 'pés', label: 'Pés', x: 50, y: 88, width: 36, height: 21 },
+  { id: 'cabeça', label: 'Cabeça', x: 47, y: 13, width: 25, height: 27 },
+  { id: 'peito', label: 'Peito', x: 47, y: 36, width: 51, height: 36 },
+  { id: 'cintura', label: 'Cintura', x: 47, y: 49, width: 37, height: 16 },
+  { id: 'braço', label: 'Braço', x: 72, y: 52, width: 30, height: 22 },
+  { id: 'mão', label: 'Mão', x: 19, y: 40, width: 14, height: 30 },
+  { id: 'pés', label: 'Pés', x: 48, y: 91, width: 36, height: 21 },
 ];

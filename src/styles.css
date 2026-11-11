@@ -726,8 +726,11 @@
 .armor-layout { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; margin-bottom:14px; }
 .armor-figure { position:relative; width:min(100%,320px); aspect-ratio:2/3; flex-shrink:0; margin:0 auto; isolation:isolate; }
 .armor-warrior { width:100%; height:100%; display:block; object-fit:contain; }
-.armor-equipped { position:absolute; transform:translate(-50%,-50%); overflow:hidden; pointer-events:none; }
-.armor-face { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.armor-equipped { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.armor-equipped[data-piece="couraca"] { z-index:1; }
+.armor-equipped[data-piece="cinto"], .armor-equipped[data-piece="calcados"] { z-index:2; }
+.armor-equipped[data-piece="escudo"], .armor-equipped[data-piece="espada"], .armor-equipped[data-piece="capacete"] { z-index:3; }
+.armor-figure .armor-zone { z-index:4; }
 .armor-zone { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; min-height:44px; border-radius:50%; border:2px dashed var(--gold-deep); background:color-mix(in oklab,var(--background) 80%,transparent); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; touch-action:manipulation; }
 .armor-zone[data-target="true"] { border-color:var(--primary); animation:armor-pulse 1.2s ease-in-out infinite; }
 .armor-zone[data-filled="true"] { opacity:0; pointer-events:none; }

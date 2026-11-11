@@ -1,5 +1,9 @@
 # Ministério Deus é Vida
 
+## Armadura de Deus — 11/11/2026
+- [x] Composição completa original e seis camadas extraídas da mesma arte; guerreiro sério com túnica antiga e início descalço, couraça no tórax e escudo original inspirado na referência.
+- [x] Seis encaixes, conclusão, reinício, imagens carregadas e dimensões estáveis verificados no navegador em 1280, 768 e 360px, incluindo toque; sem erros ou transbordamento. Demais jogos preservados; aparelhos físicos não testados.
+
 ## Armadura de Deus — 10/11/2026
 - [x] Guerreiro 3D vestido harmonizado com as peças originais; seis encaixes proporcionais sem deformação, com rosto preservado sob o capacete.
 - [x] Seleção, seis encaixes, conclusão e reinício verificados no navegador em 1280, 768 e 360px, incluindo toque; sem transbordamento ou erros. 32 testes aprovados. Aparelhos físicos não testados.

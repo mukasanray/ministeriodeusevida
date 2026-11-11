@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useId } from 'react';
 import {
   Puzzle, Palette, Search, Flag, Brain, Ship, Shield, Layers, Music, Play, Pause, Volume2, VolumeX,
   RotateCcw, Undo2, Sparkles, Shapes,
@@ -29,7 +28,7 @@ import sceneArca from '@/assets/scene-arca.jpg';
 import sceneNatal from '@/assets/scene-natal.jpg';
 import sceneMar from '@/assets/scene-mar-vermelho.jpg';
 import scenePaes from '@/assets/scene-paes.jpg';
-import armorWarrior from '@/assets/armor-warrior.png';
+import { ARMOR_BASE, ARMOR_ART } from '@/lib/armor-art';
 
 const PUZZLE_IMAGES: Record<string, string> = {
   jonas: sceneJonas,
@@ -648,15 +647,7 @@ function NoahArk() {
 
 // ---------------- Armadura de Deus ----------------
 
-// Alpha bounds crop only empty margins; the original equipment pixels stay unchanged.
-const ARMOR_ART_BOUNDS: Record<string, string> = {
-  couraca: '69 66 663 688', capacete: '186 37 444 712',
-  calcados: '43 97 730 626', cinto: '39 164 736 467',
-  escudo: '99 66 618 636', espada: '272 25 271 754',
-};
-
 function ArmorOfGod() {
-  const faceClip = useId();
   const [selected, setSelected] = useState<string | null>(null);
   const [placed, setPlaced] = useState<Record<string, string>>({}); // zoneId -> pieceId
   const [lastPlaced, setLastPlaced] = useState<string | null>(null);
@@ -693,29 +684,17 @@ function ArmorOfGod() {
   return (
     <div className="kid-card">
       <h3><Shield />A armadura de Deus</h3>
-      <p className="quiz-hint">Vista o menino com a armadura completa de Deus (Efésios 6:10–18). Toque em uma peça e depois no lugar certo do corpo.</p>
+      <p className="quiz-hint">Vista o guerreiro com a armadura completa de Deus (Efésios 6:10–18). Toque em uma peça e depois no lugar certo do corpo.</p>
       <div className="armor-layout">
         <div className="armor-figure" role="group" aria-label="Guerreiro vestido, pronto para receber as peças da armadura">
-          <img className="armor-warrior" src={armorWarrior} alt="Guerreiro com túnica azul e calça opaca" draggable={false} />
+          <img className="armor-warrior" src={ARMOR_BASE} alt="Guerreiro sério e corajoso, com túnica antiga azul e pés descalços" draggable={false} />
+          {ARMOR_PIECES.filter(p => Object.values(placed).includes(p.id)).map(p => (
+            <img key={p.id} className="armor-equipped" data-piece={p.id} src={ARMOR_ART[p.id]?.layer} alt="" aria-hidden="true" draggable={false} />
+          ))}
           {ARMOR_ZONES.map(z => {
             const piece = ARMOR_PIECES.find(p => p.id === placed[z.id]);
-            const art = piece && gameArt(piece.art);
-            const bounds = piece && ARMOR_ART_BOUNDS[piece.id];
             return (
               <div key={z.id}>
-                {art && bounds && (
-                  <svg className="armor-equipped" data-piece={piece.id} aria-hidden="true"
-                    style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.width}%`, height: `${z.height}%` }}
-                    viewBox={bounds} preserveAspectRatio="xMidYMid meet">
-                    <image href={art} width="816" height="816" />
-                  </svg>
-                )}
-                {piece?.id === 'capacete' && (
-                  <svg className="armor-face" viewBox="0 0 1024 1536" aria-hidden="true">
-                    <defs><clipPath id={faceClip}><ellipse cx="506" cy="285" rx="47" ry="66" /></clipPath></defs>
-                    <image href={armorWarrior} width="1024" height="1536" clipPath={`url(#${faceClip})`} />
-                  </svg>
-                )}
                 <Button variant="ghost" className="armor-zone" data-filled={!!piece} data-target={selected !== null && !piece}
                   style={{ left: `${z.x}%`, top: `${z.y}%` }} onClick={() => tapZone(z.id)} disabled={!!piece}
                   aria-label={piece ? `${z.label}: ${piece.name} colocada` : `${z.label}: toque para colocar a peça selecionada`}>
@@ -732,14 +711,14 @@ function ArmorOfGod() {
               return (
                 <Button variant="outline" key={p.id} className="armor-piece" data-selected={selected === p.id} data-placed={isPlaced}
                   onClick={() => tapPiece(p.id)} disabled={isPlaced} aria-label={`Peça: ${p.name}`}>
-                  <span aria-hidden="true">{gameArt(p.art) ? <ArtImg art={p.art} className="armor-art" /> : p.emoji}</span>{p.name}
+                  <span aria-hidden="true"><img src={ARMOR_ART[p.id]?.thumbnail} className="armor-art" alt="" draggable={false} /></span>{p.name}
                 </Button>
               );
             })}
           </div>
           {lastPiece && (
             <div className="armor-explain" aria-live="polite">
-              <strong>{gameArt(lastPiece.art) ? <ArtImg art={lastPiece.art} className="armor-art armor-art-inline" /> : lastPiece.emoji} {lastPiece.name}</strong>
+              <strong><img src={ARMOR_ART[lastPiece.id]?.thumbnail} className="armor-art armor-art-inline" alt="" /> {lastPiece.name}</strong>
               <p>{lastPiece.explanation}</p>
               <span className="armor-ref">{lastPiece.reference}</span>
             </div>
