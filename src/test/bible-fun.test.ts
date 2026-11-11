@@ -226,7 +226,11 @@ describe('Armadura de Deus', () => {
     expect(ARMOR_PIECES.filter(p => p.zone === 'peito')).toHaveLength(1);
   });
   it('tem as seis peças de Efésios 6 com referência e explicação', () => {
-    expect(ARMOR_PIECES).toHaveLength(6);
+    expect(ARMOR_PIECES).toHaveLength(8);
+    expect(ARMOR_PIECES.find(p => p.id === 'bota-esquerda')?.zone).toBe('pé esquerdo');
+    expect(ARMOR_PIECES.find(p => p.id === 'bota-direita')?.zone).toBe('pé direito');
+    expect(ARMOR_PIECES.find(p => p.id === 'oracao')?.prayer).toBe(true);
+    expect(ARMOR_PIECES.find(p => p.id === 'oracao')?.zone).toBe('joelhos');
     for (const p of ARMOR_PIECES) {
       expect(p.reference.startsWith('Efésios 6')).toBe(true);
       expect(p.explanation.length).toBeGreaterThan(20);

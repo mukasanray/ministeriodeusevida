@@ -44,8 +44,8 @@ describe('artes 3D dos jogos', () => {
   });
 
   it('as 6 peças da armadura têm ilustração própria', () => {
-    expect(ARMOR_PIECES).toHaveLength(6);
-    for (const p of ARMOR_PIECES) expect(p.art).toBeTruthy();
+    expect(ARMOR_PIECES).toHaveLength(8);
+    for (const p of ARMOR_PIECES.filter(p => !p.prayer)) expect(p.art).toBeTruthy();
   });
 
   it('cada cenário dos sete erros mantém 7 diferenças e fundo ilustrado', () => {

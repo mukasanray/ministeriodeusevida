@@ -991,15 +991,19 @@ export interface ArmorPiece {
   zone: string; // região do corpo
   explanation: string;
   reference: string;
+  /** Orientação espiritual, não uma peça física da armadura. */
+  prayer?: boolean;
 }
 
 export const ARMOR_PIECES: ArmorPiece[] = [
-  { id: 'cinto', name: 'Cinto da verdade', emoji: '🎗️', art: 'cinto', zone: 'cintura', explanation: 'A verdade de Deus nos mantém firmes, como um cinto que segura a roupa no lugar.', reference: 'Efésios 6:14' },
-  { id: 'couraca', name: 'Couraça da justiça', emoji: '🦺', art: 'couraca', zone: 'peito', explanation: 'A justiça protege o nosso coração, como uma couraça protege o peito do soldado.', reference: 'Efésios 6:14' },
-  { id: 'calcados', name: 'Calçados do evangelho da paz', emoji: '👟', art: 'calcados', zone: 'pés', explanation: 'Com os pés preparados, levamos a paz de Jesus aonde formos.', reference: 'Efésios 6:15' },
+  { id: 'cinto', name: 'Cinto da verdade', emoji: '🎗️', art: 'cinto', zone: 'cintura', explanation: 'A verdade de Deus nos mantém firmes, como um cinto que segura a roupa no lugar.', reference: 'Efésios 6:14a' },
+  { id: 'couraca', name: 'Couraça da justiça', emoji: '🦺', art: 'couraca', zone: 'peito', explanation: 'A justiça protege o nosso coração, como uma couraça protege o peito do soldado.', reference: 'Efésios 6:14b' },
+  { id: 'bota-esquerda', name: 'Calçado do evangelho da paz — pé esquerdo', emoji: '🥾', art: 'calcados', zone: 'pé esquerdo', explanation: 'Com os pés preparados, levamos a paz de Jesus aonde formos.', reference: 'Efésios 6:15' },
+  { id: 'bota-direita', name: 'Calçado do evangelho da paz — pé direito', emoji: '🥾', art: 'calcados', zone: 'pé direito', explanation: 'Os dois pés firmes no evangelho: andamos levando a paz de Deus.', reference: 'Efésios 6:15' },
   { id: 'escudo', name: 'Escudo da fé', emoji: '🛡️', art: 'escudo', zone: 'braço', explanation: 'A fé em Deus nos protege como um escudo, apagando as setas do inimigo.', reference: 'Efésios 6:16' },
-  { id: 'capacete', name: 'Capacete da salvação', emoji: '🪖', art: 'capacete', zone: 'cabeça', explanation: 'A salvação protege a nossa mente, como um capacete protege a cabeça.', reference: 'Efésios 6:17' },
-  { id: 'espada', name: 'Espada do Espírito', emoji: '🗡️', art: 'espada', zone: 'mão', explanation: 'A espada do Espírito é a Palavra de Deus, a Bíblia.', reference: 'Efésios 6:17' },
+  { id: 'capacete', name: 'Capacete da salvação', emoji: '🪖', art: 'capacete', zone: 'cabeça', explanation: 'A salvação protege a nossa mente, como um capacete protege a cabeça.', reference: 'Efésios 6:17a' },
+  { id: 'espada', name: 'Espada do Espírito', emoji: '🗡️', art: 'espada', zone: 'mão', explanation: 'A espada do Espírito é a Palavra de Deus, a Bíblia.', reference: 'Efésios 6:17b' },
+  { id: 'oracao', name: 'Orando em todo o tempo', emoji: '🙏', zone: 'joelhos', prayer: true, explanation: 'A oração não é uma peça da armadura: é conversar com Deus o tempo todo, de joelhos ou em pé, para ficar firme.', reference: 'Efésios 6:18' },
 ];
 
 // Touch anchors match the master equipped illustration's 1024 × 1536 canvas.
@@ -1009,5 +1013,7 @@ export const ARMOR_ZONES: { id: string; label: string; x: number; y: number; wid
   { id: 'cintura', label: 'Cintura', x: 51, y: 38, width: 37, height: 16 },
   { id: 'braço', label: 'Braço', x: 74, y: 48, width: 30, height: 22 },
   { id: 'mão', label: 'Mão', x: 23, y: 50, width: 14, height: 30 },
-  { id: 'pés', label: 'Pés', x: 50, y: 91, width: 36, height: 21 },
+  { id: 'pé direito', label: 'Pé direito', x: 35, y: 91, width: 18, height: 21 },
+  { id: 'pé esquerdo', label: 'Pé esquerdo', x: 65, y: 91, width: 18, height: 21 },
+  { id: 'joelhos', label: 'Joelhos (oração)', x: 50, y: 66, width: 20, height: 10 },
 ];

@@ -728,7 +728,7 @@
 .armor-warrior { width:100%; height:100%; display:block; object-fit:contain; }
 .armor-equipped { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
 .armor-equipped[data-piece="couraca"] { z-index:1; }
-.armor-equipped[data-piece="cinto"], .armor-equipped[data-piece="calcados"] { z-index:2; }
+.armor-equipped[data-piece="cinto"], .armor-equipped[data-piece="bota-esquerda"], .armor-equipped[data-piece="bota-direita"] { z-index:2; }
 .armor-equipped[data-piece="escudo"], .armor-equipped[data-piece="espada"], .armor-equipped[data-piece="capacete"] { z-index:3; }
 .armor-figure .armor-zone { z-index:4; }
 .armor-zone { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; min-height:44px; border-radius:50%; border:2px dashed var(--gold-deep); background:color-mix(in oklab,var(--background) 80%,transparent); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; touch-action:manipulation; }
@@ -738,13 +738,16 @@
 @media (max-width:600px) { .armor-side { min-width:0; width:100%; flex-basis:100%; } }
 @media (prefers-reduced-motion:reduce) { .armor-zone[data-target="true"] { animation:none; } }
 .armor-zone-plus { color:var(--muted-foreground); font-size:18px; }
-.armor-prayer { position:absolute; left:50%; top:68%; transform:translateX(-50%); z-index:4; margin:0; padding:4px 10px; border-radius:999px; background:color-mix(in oklab,var(--background) 88%,transparent); border:1px solid var(--gold-deep); color:var(--gold-deep); font-size:11px; font-weight:700; white-space:nowrap; pointer-events:none; }
+.armor-prayer { position:absolute; left:50%; top:66%; transform:translate(-50%,-50%); z-index:4; margin:0; padding:4px 10px; border-radius:999px; background:color-mix(in oklab,var(--background) 88%,transparent); border:1px solid var(--gold-deep); color:var(--gold-deep); font-size:11px; font-weight:700; white-space:nowrap; pointer-events:none; }
 .armor-prayer .armor-ref { margin-left:6px; font-size:10px; }
 @keyframes armor-pulse { 0%,100% { box-shadow:0 0 0 0 color-mix(in oklab,var(--primary) 45%,transparent); } 50% { box-shadow:0 0 0 6px color-mix(in oklab,var(--primary) 20%,transparent); } }
 .armor-side { flex:1; min-width:220px; }
 .armor-pieces { display:grid; gap:8px; margin-bottom:12px; }
 .armor-piece { display:flex; align-items:center; justify-content:flex-start; white-space:normal; height:auto; min-height:56px; gap:10px; padding:10px 14px; border-radius:8px; border:2px solid var(--border); background:var(--background); font-size:14px; font-weight:600; cursor:pointer; color:var(--foreground); text-align:left; }
 .armor-piece span { font-size:20px; }
+.armor-piece .armor-piece-text { display:flex; flex-direction:column; font-size:14px; line-height:1.25; }
+.armor-piece-text .armor-ref { font-size:11px; font-weight:600; }
+.armor-art-emoji { display:inline-flex; align-items:center; justify-content:center; font-size:22px; }
 .armor-piece[data-selected="true"] { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 35%,transparent); }
 .armor-piece[data-placed="true"] { opacity:0.45; cursor:default; }
 .armor-explain { padding:12px 14px; border-radius:12px; background:var(--muted); font-size:14px; }

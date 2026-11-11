@@ -684,11 +684,11 @@ function ArmorOfGod() {
   return (
     <div className="kid-card">
       <h3><Shield />A armadura de Deus</h3>
-      <p className="quiz-hint">Vista o guerreiro com a armadura completa de Deus (Efésios 6:10–18). Toque em uma peça e depois no lugar certo do corpo.</p>
+      <p className="quiz-hint">Vista o guerreiro com a armadura completa de Deus (Efésios 6:10–18). Toque em um dos 8 elementos e depois no lugar certo do corpo. A oração vai junto aos joelhos.</p>
       <div className="armor-layout">
         <div className="armor-figure" role="group" aria-label="Guerreiro vestido, pronto para receber as peças da armadura">
           <img className="armor-warrior" src={ARMOR_BASE} alt="Guerreiro sério e corajoso, com cota de malha e gibão acolchoado, pronto para receber a armadura" draggable={false} />
-          {ARMOR_PIECES.filter(p => Object.values(placed).includes(p.id)).map(p => (
+          {ARMOR_PIECES.filter(p => !p.prayer && Object.values(placed).includes(p.id)).map(p => (
             <img key={p.id} className="armor-equipped" data-piece={p.id} src={ARMOR_ART[p.id]?.layer} alt="" aria-hidden="true" draggable={false} />
           ))}
           {ARMOR_ZONES.map(z => {
@@ -703,7 +703,7 @@ function ArmorOfGod() {
               </div>
             );
           })}
-          <p className="armor-prayer">🙏 Orando em todo o tempo<span className="armor-ref">Efésios 6:18</span></p>
+          {Object.values(placed).includes('oracao') && <p className="armor-prayer">🙏 Orando em todo o tempo<span className="armor-ref">Efésios 6:18</span></p>}
         </div>
         <div className="armor-side">
           <div className="armor-pieces" role="group" aria-label="Peças da armadura">
@@ -712,14 +712,14 @@ function ArmorOfGod() {
               return (
                 <Button variant="outline" key={p.id} className="armor-piece" data-selected={selected === p.id} data-placed={isPlaced}
                   onClick={() => tapPiece(p.id)} disabled={isPlaced} aria-label={`Peça: ${p.name}`}>
-                  <span aria-hidden="true"><img src={ARMOR_ART[p.id]?.thumbnail} className="armor-art" alt="" draggable={false} /></span>{p.name}
+                  <span aria-hidden="true">{ARMOR_ART[p.id] ? <img src={ARMOR_ART[p.id]?.thumbnail} className="armor-art" alt="" draggable={false} /> : <span className="armor-art armor-art-emoji">{p.emoji}</span>}</span><span className="armor-piece-text">{p.name}<small className="armor-ref">{p.reference}</small></span>
                 </Button>
               );
             })}
           </div>
           {lastPiece && (
             <div className="armor-explain" aria-live="polite">
-              <strong><img src={ARMOR_ART[lastPiece.id]?.thumbnail} className="armor-art armor-art-inline" alt="" /> {lastPiece.name}</strong>
+              <strong>{ARMOR_ART[lastPiece.id] ? <img src={ARMOR_ART[lastPiece.id]?.thumbnail} className="armor-art armor-art-inline" alt="" /> : lastPiece.emoji} {lastPiece.name}</strong>
               <p>{lastPiece.explanation}</p>
               <span className="armor-ref">{lastPiece.reference}</span>
             </div>
