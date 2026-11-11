@@ -1,0 +1,6 @@
+import { z } from 'zod';
+export const liveSettingsSchema=z.object({channel:z.string().trim().max(200).refine(v=>/^UC[\w-]{22}$/.test(v)||/^https:\/\/(www\.)?youtube\.com\/(channel\/UC[\w-]{22}|@[\w.-]+)\/?$/.test(v),'Use o canal oficial do YouTube.'),enabled:z.boolean(),message:z.string().trim().min(3).max(180),manual_url:z.string().max(200).refine(v=>!v||/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(v))});
+export const liveDefault={channel:'https://www.youtube.com/@ministeriodeusevida',enabled:false,message:'Estamos ao vivo! Acompanhe agora a transmissão do Ministério Deus é VIDA.',manual_url:''};
+export function readLive(v:unknown){const p=liveSettingsSchema.safeParse(v);return p.success?p.data:liveDefault;}
+export function allowedPushEndpoint(endpoint:string){try{const u=new URL(endpoint);return u.protocol==='https:'&&u.port===''&&(u.hostname==='fcm.googleapis.com'||u.hostname==='updates.push.services.mozilla.com'||u.hostname.endsWith('.push.apple.com')||u.hostname==='web.push.apple.com'||u.hostname.endsWith('.notify.windows.com'));}catch{return false;}}
+export const pushSubscriptionSchema=z.object({endpoint:z.string().max(1500).refine(allowedPushEndpoint),keys:z.object({p256dh:z.string().regex(/^[A-Za-z0-9_-]+$/).max(200),auth:z.string().regex(/^[A-Za-z0-9_-]+$/).max(100)})});

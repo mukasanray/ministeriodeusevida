@@ -1,5 +1,6 @@
 // Display labels only: stored values and permissions stay unchanged.
 const labels: Record<string, string> = {
+  'dica-mulheres': 'Dicas Gospel para Mulheres', sermon_polls: 'Votações de temas', sermon_votes: 'Participações em votações',
   todos: 'Todas as solicitações', oracao: 'Oração', batismo: 'Batismo',
   contato: 'Contato', acompanhamento: 'Acompanhamento pastoral',
   privacidade: 'Privacidade', servir: 'Quero servir', recebido: 'Recebido',

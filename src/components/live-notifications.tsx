@@ -1,0 +1,31 @@
+import {useEffect,useState} from 'react';
+import {useServerFn} from '@tanstack/react-start';
+import {useQuery,useQueryClient} from '@tanstack/react-query';
+import {Bell,BellOff,Save,Radio} from 'lucide-react';
+import {Button} from './ui/button';
+import {supabase} from '@/integrations/supabase/client';
+import {pushPublicKey,savePushSubscription,removePushSubscription,saveLiveSettings,checkLiveIntegration,triggerLivePush} from '@/lib/live-notifications.functions';
+import {readLive} from '@/lib/live-notifications';
+export function LiveNotificationConsent(){
+ const keyFn=useServerFn(pushPublicKey),save=useServerFn(savePushSubscription),remove=useServerFn(removePushSubscription);
+ const [active,setActive]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ useEffect(()=>{if('serviceWorker' in navigator)void navigator.serviceWorker.getRegistration('/').then(async r=>{if(r?.active?.scriptURL.endsWith('/messaging-sw.js'))setActive(Boolean(await r.pushManager.getSubscription()));});},[]);
+ return <div className="mt-5"><Button variant="outline" disabled={busy} onClick={async()=>{setBusy(true);try{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('Este navegador não oferece avisos. No iPhone, use o aplicativo adicionado à Tela de Início.');
+  const user=await supabase.auth.getUser();if(!user.data.user)throw new Error('Entre na Área de Membros para autorizar os avisos.');
+  if(active){const r=await navigator.serviceWorker.getRegistration('/'),sub=await r?.pushManager.getSubscription();if(sub){await remove({data:{endpoint:sub.endpoint}});await sub.unsubscribe();}setActive(false);setMessage('Avisos desativados.');return;}
+  const permission=await Notification.requestPermission();if(permission!=='granted'){setMessage('Permissão não concedida. Nenhum aviso será enviado.');return;}
+  const keys=await keyFn();const registration=await navigator.serviceWorker.register('/messaging-sw.js');
+  if(!registration.active)await new Promise<void>((resolve,reject)=>{const worker=registration.installing??registration.waiting;if(!worker){reject(new Error('Avisos ainda indisponíveis.'));return;}const timeout=setTimeout(()=>reject(new Error('Tente novamente em alguns instantes.')),15000);worker.addEventListener('statechange',()=>{if(worker.state==='activated'){clearTimeout(timeout);resolve();}});});
+  const raw=keys.key.replace(/-/g,'+').replace(/_/g,'/'),bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
+  const sub=await registration.pushManager.getSubscription()??await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});const json=sub.toJSON();if(!json.endpoint||!json.keys?.['p256dh']||!json.keys['auth'])throw new Error('Inscrição inválida.');
+  await save({data:{endpoint:json.endpoint,keys:{p256dh:json.keys['p256dh'],auth:json.keys['auth']}}});setActive(true);setMessage('Autorização registrada. Você receberá avisos quando o monitoramento estiver ativo.');
+ }catch(e){setMessage(e instanceof Error?e.message:'Não foi possível ativar os avisos.');}finally{setBusy(false);}}}>{active?<BellOff/>:<Bell/>}{active?'Desativar avisos de transmissão':'Receber avisos de transmissão'}</Button>{message&&<p className="text-sm mt-3" role="status">{message}</p>}</div>;
+}
+export function LiveNotificationAdmin(){
+ const save=useServerFn(saveLiveSettings),check=useServerFn(checkLiveIntegration),send=useServerFn(triggerLivePush),qc=useQueryClient();
+ const rows=useQuery({queryKey:['live-settings'],queryFn:async()=>{const r=await supabase.from('site_settings').select('value').eq('key','live_notifications').maybeSingle();if(r.error)throw r.error;return r.data?.value;}});
+ const s=readLive(rows.data),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ async function action(test:boolean){setBusy(true);try{const r=await send({data:{test}});setMessage(r.error??(`Notificações aceitas pelo serviço: ${r.sent}. Falhas: ${r.failed}.${r.video?'':' Nenhuma transmissão ativa ou monitoramento desligado.'}`));}catch(e){setMessage(e instanceof Error?e.message:'Envio indisponível.');}finally{setBusy(false);}}
+ return <section className="mt-10"><h2 className="section-title">Avisos de transmissão ao vivo</h2><LiveNotificationConsent/>{message&&<p role="status" className="form-status">{message}</p>}<form className="form-panel mt-5" key={JSON.stringify(s)} onSubmit={async e=>{e.preventDefault();if(busy)return;const f=new FormData(e.currentTarget);setBusy(true);try{await save({data:{channel:String(f.get('channel')),message:String(f.get('message')),enabled:f.get('enabled')==='on',manual_url:String(f.get('manual_url'))}});await qc.invalidateQueries({queryKey:['live-settings']});await qc.invalidateQueries({queryKey:['public-ministry']});setMessage('Dados salvos com sucesso!');}catch{setMessage('Confira o canal, mensagem e endereço da transmissão.');}finally{setBusy(false);}}}><label className="form-field block">Canal oficial do YouTube<input name="channel" className="field-input" required defaultValue={s.channel}/></label><label className="form-field block">Mensagem<input name="message" className="field-input" maxLength={180} required defaultValue={s.message}/></label><label className="form-field block">Transmissão para aviso manual no site (https://www.youtube.com/watch?v=…)<input name="manual_url" className="field-input" defaultValue={s.manual_url}/></label><label className="form-check"><input type="checkbox" name="enabled" defaultChecked={s.enabled}/>Ativar monitoramento automático</label><div className="flex flex-wrap gap-3 mt-5"><Button type="submit" disabled={busy}><Save/>Salvar</Button><Button variant="outline" disabled={busy} type="button" onClick={async()=>{setBusy(true);try{const r=await check();setMessage(r.error??(r.video?'Transmissão ao vivo encontrada.':'YouTube conectado. Nenhuma transmissão ao vivo neste momento.'));}catch{setMessage('Não foi possível verificar a integração.');}finally{setBusy(false);}}}><Radio/>Verificar YouTube</Button><Button variant="outline" type="button" disabled={busy} onClick={()=>action(true)}><Bell/>Enviar teste para este dispositivo</Button><Button variant="outline" type="button" disabled={busy} onClick={()=>action(false)}>Verificar e avisar membros</Button></div></form></section>;
+}

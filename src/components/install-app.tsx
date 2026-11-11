@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
+import { LiveNotificationConsent } from './live-notifications';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/dialog';
 import { installGuidance } from '@/lib/install-guidance';
@@ -41,5 +42,5 @@ export function InstallApp() {
       finally { setPrompt(null); }
     }
     else setOpen(true);
-  }}><Download /><span>Baixar aplicativo</span></Button><Dialog open={open} onOpenChange={setOpen}><DialogContent><DialogTitle>{installed ? 'Aplicativo instalado' : 'Baixar aplicativo'}</DialogTitle><DialogDescription>{installed ? 'Você já está usando o aplicativo.' : guidance}</DialogDescription></DialogContent></Dialog></>;
+  }}><Download /><span>Baixar aplicativo</span></Button><Dialog open={open} onOpenChange={setOpen}><DialogContent><DialogTitle>{installed ? 'Aplicativo instalado' : 'Baixar aplicativo'}</DialogTitle><DialogDescription>{installed ? 'Você já está usando o aplicativo.' : guidance}</DialogDescription><LiveNotificationConsent/></DialogContent></Dialog></>;
 }

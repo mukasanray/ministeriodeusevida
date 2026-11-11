@@ -689,6 +689,80 @@ export type Database = {
           },
         ]
       }
+      push_credentials: {
+        Row: {
+          encrypted_private_key: string
+          id: string
+          public_key: string
+        }
+        Insert: {
+          encrypted_private_key: string
+          id: string
+          public_key: string
+        }
+        Update: {
+          encrypted_private_key?: string
+          id?: string
+          public_key?: string
+        }
+        Relationships: []
+      }
+      push_deliveries: {
+        Row: {
+          claimed_at: string
+          state: string
+          subscription_id: string
+          video_id: string
+        }
+        Insert: {
+          claimed_at?: string
+          state?: string
+          subscription_id: string
+          video_id: string
+        }
+        Update: {
+          claimed_at?: string
+          state?: string
+          subscription_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_deliveries_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "push_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh: string
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       quiz_results: {
         Row: {
           age_group: string
@@ -721,6 +795,68 @@ export type Database = {
           score?: number
         }
         Relationships: []
+      }
+      sermon_polls: {
+        Row: {
+          closes_at: string
+          created_at: string
+          id: string
+          opens_at: string
+          options: Json
+          results_mode: string
+          status: string
+          title: string
+        }
+        Insert: {
+          closes_at: string
+          created_at?: string
+          id?: string
+          opens_at: string
+          options: Json
+          results_mode?: string
+          status?: string
+          title?: string
+        }
+        Update: {
+          closes_at?: string
+          created_at?: string
+          id?: string
+          opens_at?: string
+          options?: Json
+          results_mode?: string
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      sermon_votes: {
+        Row: {
+          created_at: string
+          option_index: number
+          poll_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          option_index: number
+          poll_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          option_index?: number
+          poll_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sermon_votes_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "sermon_polls"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       site_settings: {
         Row: {
@@ -886,6 +1022,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      claim_push_delivery: {
+        Args: { p_subscription: string; p_video: string }
+        Returns: boolean
+      }
       claim_weekly_pastoral_job: { Args: { p_week: string }; Returns: string }
       finish_weekly_pastoral_job: {
         Args: {
@@ -911,6 +1051,7 @@ export type Database = {
       record_page_visit: { Args: { _path: string }; Returns: undefined }
       reserve_submission: { Args: { _fingerprint: string }; Returns: boolean }
       resume_weekly_pastoral_job: { Args: never; Returns: undefined }
+      sermon_poll_results: { Args: { p_id: string }; Returns: Json }
       weekly_pastoral_aggregates: { Args: { p_week: string }; Returns: Json }
     }
     Enums: {

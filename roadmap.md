@@ -1,5 +1,12 @@
 # Ministério Deus é Vida
 
+## Participação semanal — 11/11/2026
+- [ ] Votação acima do banner: três temas, voto único persistente, prazos e gestão pastoral.
+- [ ] Escala automática de quatro semanas na programação e na página inicial, com ajustes pastorais.
+- [ ] Dicas Gospel para Mulheres abaixo da votação, com destaque, histórico e publicação programada.
+- [ ] Avisos de transmissão com permissão, sem cache privado; verificar integração e dependências reais.
+- [ ] Testes das regras e verificação pública e autenticada; preservar acesso pastoral com AAL2.
+
 ## Quiz Bíblico — 11/11/2026
 - [x] Três corações dourados, avisos imediatos, bloqueio após três erros e reinício de vidas, pontos e progresso sem registrar a tentativa interrompida.
 - [x] Sons curtos distintos somente após respostas, com controle acessível mantido durante a sessão; áudio independente do Espaço Kids.

@@ -19,6 +19,7 @@ import { Route as BatismosRouteImport } from './routes/batismos'
 import { Route as ConstrucaoRouteImport } from './routes/construcao'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DevocionaisRouteImport } from './routes/devocionais'
+import { Route as DicasGospelMulheresRouteImport } from './routes/dicas-gospel-mulheres'
 import { Route as DizimosEOfertasRouteImport } from './routes/dizimos-e-ofertas'
 import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as GaleriaVideosRouteImport } from './routes/galeria-videos'
@@ -47,6 +48,7 @@ import { Route as AuthenticatedAdministracaoRouteImport } from './routes/_authen
 import { Route as AuthenticatedDemonstracaoRouteImport } from './routes/_authenticated/demonstracao'
 import { Route as AuthenticatedMembroRouteImport } from './routes/_authenticated/membro'
 import { Route as DepartamentosSlugRouteImport } from './routes/departamentos.$slug'
+import { Route as ApiPublicLiveNotificationsRouteImport } from './routes/api/public/live-notifications'
 import { Route as ApiPublicWeeklyPastoralSummaryRouteImport } from './routes/api/public/weekly-pastoral-summary'
 
 const IndexRoute = IndexRouteImport.update({
@@ -96,6 +98,11 @@ const ContatoRoute = ContatoRouteImport.update({
 const DevocionaisRoute = DevocionaisRouteImport.update({
   id: '/devocionais',
   path: '/devocionais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DicasGospelMulheresRoute = DicasGospelMulheresRouteImport.update({
+  id: '/dicas-gospel-mulheres',
+  path: '/dicas-gospel-mulheres',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DizimosEOfertasRoute = DizimosEOfertasRouteImport.update({
@@ -240,6 +247,12 @@ const DepartamentosSlugRoute = DepartamentosSlugRouteImport.update({
   path: '/departamentos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLiveNotificationsRoute =
+  ApiPublicLiveNotificationsRouteImport.update({
+    id: '/api/public/live-notifications',
+    path: '/api/public/live-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicWeeklyPastoralSummaryRoute =
   ApiPublicWeeklyPastoralSummaryRouteImport.update({
     id: '/api/public/weekly-pastoral-summary',
@@ -257,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
   '/devocionais': typeof DevocionaisRoute
+  '/dicas-gospel-mulheres': typeof DicasGospelMulheresRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
@@ -285,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
+  '/api/public/live-notifications': typeof ApiPublicLiveNotificationsRoute
   '/api/public/weekly-pastoral-summary': typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 export interface FileRoutesByTo {
@@ -297,6 +312,7 @@ export interface FileRoutesByTo {
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
   '/devocionais': typeof DevocionaisRoute
+  '/dicas-gospel-mulheres': typeof DicasGospelMulheresRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
@@ -325,6 +341,7 @@ export interface FileRoutesByTo {
   '/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
+  '/api/public/live-notifications': typeof ApiPublicLiveNotificationsRoute
   '/api/public/weekly-pastoral-summary': typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 export interface FileRoutesById {
@@ -339,6 +356,7 @@ export interface FileRoutesById {
   '/construcao': typeof ConstrucaoRoute
   '/contato': typeof ContatoRoute
   '/devocionais': typeof DevocionaisRoute
+  '/dicas-gospel-mulheres': typeof DicasGospelMulheresRoute
   '/dizimos-e-ofertas': typeof DizimosEOfertasRoute
   '/galeria': typeof GaleriaRoute
   '/galeria-videos': typeof GaleriaVideosRoute
@@ -367,6 +385,7 @@ export interface FileRoutesById {
   '/_authenticated/demonstracao': typeof AuthenticatedDemonstracaoRoute
   '/_authenticated/membro': typeof AuthenticatedMembroRoute
   '/departamentos/$slug': typeof DepartamentosSlugRoute
+  '/api/public/live-notifications': typeof ApiPublicLiveNotificationsRoute
   '/api/public/weekly-pastoral-summary': typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 export interface FileRouteTypes {
@@ -381,6 +400,7 @@ export interface FileRouteTypes {
     | '/construcao'
     | '/contato'
     | '/devocionais'
+    | '/dicas-gospel-mulheres'
     | '/dizimos-e-ofertas'
     | '/galeria'
     | '/galeria-videos'
@@ -409,6 +429,7 @@ export interface FileRouteTypes {
     | '/demonstracao'
     | '/membro'
     | '/departamentos/$slug'
+    | '/api/public/live-notifications'
     | '/api/public/weekly-pastoral-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -421,6 +442,7 @@ export interface FileRouteTypes {
     | '/construcao'
     | '/contato'
     | '/devocionais'
+    | '/dicas-gospel-mulheres'
     | '/dizimos-e-ofertas'
     | '/galeria'
     | '/galeria-videos'
@@ -449,6 +471,7 @@ export interface FileRouteTypes {
     | '/demonstracao'
     | '/membro'
     | '/departamentos/$slug'
+    | '/api/public/live-notifications'
     | '/api/public/weekly-pastoral-summary'
   id:
     | '__root__'
@@ -462,6 +485,7 @@ export interface FileRouteTypes {
     | '/construcao'
     | '/contato'
     | '/devocionais'
+    | '/dicas-gospel-mulheres'
     | '/dizimos-e-ofertas'
     | '/galeria'
     | '/galeria-videos'
@@ -490,6 +514,7 @@ export interface FileRouteTypes {
     | '/_authenticated/demonstracao'
     | '/_authenticated/membro'
     | '/departamentos/$slug'
+    | '/api/public/live-notifications'
     | '/api/public/weekly-pastoral-summary'
   fileRoutesById: FileRoutesById
 }
@@ -504,6 +529,7 @@ export interface RootRouteChildren {
   ConstrucaoRoute: typeof ConstrucaoRoute
   ContatoRoute: typeof ContatoRoute
   DevocionaisRoute: typeof DevocionaisRoute
+  DicasGospelMulheresRoute: typeof DicasGospelMulheresRoute
   DizimosEOfertasRoute: typeof DizimosEOfertasRoute
   GaleriaRoute: typeof GaleriaRoute
   GaleriaVideosRoute: typeof GaleriaVideosRoute
@@ -529,6 +555,7 @@ export interface RootRouteChildren {
   TestemunhosRoute: typeof TestemunhosRoute
   YomKippurRoute: typeof YomKippurRoute
   DepartamentosSlugRoute: typeof DepartamentosSlugRoute
+  ApiPublicLiveNotificationsRoute: typeof ApiPublicLiveNotificationsRoute
   ApiPublicWeeklyPastoralSummaryRoute: typeof ApiPublicWeeklyPastoralSummaryRoute
 }
 
@@ -602,6 +629,13 @@ declare module '@tanstack/react-router' {
       path: '/devocionais'
       fullPath: '/devocionais'
       preLoaderRoute: typeof DevocionaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dicas-gospel-mulheres': {
+      id: '/dicas-gospel-mulheres'
+      path: '/dicas-gospel-mulheres'
+      fullPath: '/dicas-gospel-mulheres'
+      preLoaderRoute: typeof DicasGospelMulheresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dizimos-e-ofertas': {
@@ -800,6 +834,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DepartamentosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/live-notifications': {
+      id: '/api/public/live-notifications'
+      path: '/api/public/live-notifications'
+      fullPath: '/api/public/live-notifications'
+      preLoaderRoute: typeof ApiPublicLiveNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/weekly-pastoral-summary': {
       id: '/api/public/weekly-pastoral-summary'
       path: '/api/public/weekly-pastoral-summary'
@@ -836,6 +877,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConstrucaoRoute: ConstrucaoRoute,
   ContatoRoute: ContatoRoute,
   DevocionaisRoute: DevocionaisRoute,
+  DicasGospelMulheresRoute: DicasGospelMulheresRoute,
   DizimosEOfertasRoute: DizimosEOfertasRoute,
   GaleriaRoute: GaleriaRoute,
   GaleriaVideosRoute: GaleriaVideosRoute,
@@ -861,6 +903,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestemunhosRoute: TestemunhosRoute,
   YomKippurRoute: YomKippurRoute,
   DepartamentosSlugRoute: DepartamentosSlugRoute,
+  ApiPublicLiveNotificationsRoute: ApiPublicLiveNotificationsRoute,
   ApiPublicWeeklyPastoralSummaryRoute: ApiPublicWeeklyPastoralSummaryRoute,
 }
 export const routeTree = rootRouteImport
