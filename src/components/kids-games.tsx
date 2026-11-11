@@ -687,7 +687,7 @@ function ArmorOfGod() {
       <p className="quiz-hint">Vista o guerreiro com a armadura completa de Deus (Efésios 6:10–18). Toque em uma peça e depois no lugar certo do corpo.</p>
       <div className="armor-layout">
         <div className="armor-figure" role="group" aria-label="Guerreiro vestido, pronto para receber as peças da armadura">
-          <img className="armor-warrior" src={ARMOR_BASE} alt="Guerreiro sério e corajoso, com túnica antiga azul e pés descalços" draggable={false} />
+          <img className="armor-warrior" src={ARMOR_BASE} alt="Guerreiro sério e corajoso, com cota de malha e gibão acolchoado, pronto para receber a armadura" draggable={false} />
           {ARMOR_PIECES.filter(p => Object.values(placed).includes(p.id)).map(p => (
             <img key={p.id} className="armor-equipped" data-piece={p.id} src={ARMOR_ART[p.id]?.layer} alt="" aria-hidden="true" draggable={false} />
           ))}
@@ -703,6 +703,7 @@ function ArmorOfGod() {
               </div>
             );
           })}
+          <p className="armor-prayer">🙏 Orando em todo o tempo<span className="armor-ref">Efésios 6:18</span></p>
         </div>
         <div className="armor-side">
           <div className="armor-pieces" role="group" aria-label="Peças da armadura">

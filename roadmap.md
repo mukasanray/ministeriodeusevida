@@ -156,3 +156,9 @@
 - [x] Remover Leituras Cristãs do menu Conteúdo e do site.
 - [x] Corrigir cadastro: senhas vazadas e e-mail já cadastrado agora têm aviso claro; cadastro, confirmação e entrada testados com conta temporária (apagada).
 - [ ] Liberar Gestão pastoral para sauloft1@gmail.com — aguarda o pastor criar e confirmar a conta; a liberação é automática.
+
+## Armadura de Deus — cavaleiro medieval (11/11/2026)
+- [x] Guerreiro substituído por cavaleiro medieval de armadura completa (arte-mestre 1024×1536, sem pele exposta, expressão séria)
+- [x] Base sem as seis peças derivada da própria arte-mestre (mesma pose e proporção); camadas recortadas pixel a pixel
+- [x] Zonas de toque realinhadas às novas proporções; indicação "Orando em todo o tempo — Efésios 6:18" junto aos joelhos (texto espiritual, não peça)
+- [x] Verificado em 1280/768/360: 6 peças encaixam, vitória e recomeço funcionam; 183 testes e build OK

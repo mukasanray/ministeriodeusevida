@@ -1004,10 +1004,10 @@ export const ARMOR_PIECES: ArmorPiece[] = [
 
 // Touch anchors match the master equipped illustration's 1024 × 1536 canvas.
 export const ARMOR_ZONES: { id: string; label: string; x: number; y: number; width: number; height: number }[] = [
-  { id: 'cabeça', label: 'Cabeça', x: 47, y: 13, width: 25, height: 27 },
-  { id: 'peito', label: 'Peito', x: 47, y: 36, width: 51, height: 36 },
-  { id: 'cintura', label: 'Cintura', x: 47, y: 49, width: 37, height: 16 },
-  { id: 'braço', label: 'Braço', x: 72, y: 52, width: 30, height: 22 },
-  { id: 'mão', label: 'Mão', x: 19, y: 40, width: 14, height: 30 },
-  { id: 'pés', label: 'Pés', x: 48, y: 91, width: 36, height: 21 },
+  { id: 'cabeça', label: 'Cabeça', x: 51, y: 10, width: 25, height: 27 },
+  { id: 'peito', label: 'Peito', x: 51, y: 27, width: 51, height: 36 },
+  { id: 'cintura', label: 'Cintura', x: 51, y: 38, width: 37, height: 16 },
+  { id: 'braço', label: 'Braço', x: 74, y: 48, width: 30, height: 22 },
+  { id: 'mão', label: 'Mão', x: 23, y: 50, width: 14, height: 30 },
+  { id: 'pés', label: 'Pés', x: 50, y: 91, width: 36, height: 21 },
 ];
