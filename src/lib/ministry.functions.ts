@@ -53,11 +53,23 @@ export const submitMinistryRequest = createServerFn({ method: 'POST' })
     const fingerprint = Array.from(new Uint8Array(fingerprintBytes), (b) => b.toString(16).padStart(2, '0')).join('');
     const reserved = await supabaseAdmin.rpc('reserve_submission', { _fingerprint: fingerprint });
     if (reserved.error || !reserved.data) throw new Error('Aguarde um minuto antes de enviar outro pedido.');
+    const details = data.kind === 'oracao' ? {
+      situations: data.situations, other_situation: data.other_situation,
+      address: data.anonymous ? '' : data.address, prayer_names: data.prayer_names,
+      request_for: data.request_for, request_types: data.request_types, share_with: data.share_with,
+    } : null;
+    const composedMessage = data.kind === 'oracao'
+      ? [
+          data.situations.length ? `Situações: ${data.situations.map(s => s === 'Outro' && data.other_situation ? `Outro (${data.other_situation})` : s).join('; ')}` : '',
+          data.message,
+        ].filter(Boolean).join('\n\n')
+      : data.message;
     const { error } = await supabaseAdmin.from('ministry_requests').insert({
       kind: data.kind, name: data.anonymous ? '' : data.name,
       contact: data.anonymous ? '' : data.contact, category: data.category,
-      message: data.message, anonymous: data.anonymous, consent: true,
+      message: composedMessage, anonymous: data.anonymous, consent: true,
       user_id: data.anonymous ? null : userId,
+      details,
     });
     if (error) throw new Error('Não foi possível enviar. Tente novamente em alguns instantes.');
     return { success: true };

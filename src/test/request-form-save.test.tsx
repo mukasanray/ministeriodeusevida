@@ -13,8 +13,8 @@ beforeEach(() => { send.mockReset(); });
 afterEach(cleanup);
 
 function fill() {
-  fireEvent.change(screen.getByLabelText('Seu nome'), { target: { value: 'Maria Souza' } });
-  fireEvent.change(screen.getByLabelText('Seu pedido de oração'), { target: { value: 'Peço oração pela minha família.' } });
+  fireEvent.change(screen.getByLabelText('Seu nome completo'), { target: { value: 'Maria Souza' } });
+  fireEvent.change(screen.getByLabelText(/Deseja contar um pouco mais/), { target: { value: 'Peço oração pela minha família.' } });
   fireEvent.click(screen.getByRole('checkbox', { name: /Autorizo/ }));
 }
 
@@ -24,7 +24,7 @@ it('keeps typed fields when the save fails', async () => {
   fill();
   fireEvent.submit(screen.getByRole('button', { name: /Enviar pedido/ }).closest('form')!);
   await screen.findByRole('alert');
-  expect((screen.getByLabelText('Seu nome') as HTMLInputElement).value).toBe('Maria Souza');
+  expect((screen.getByLabelText('Seu nome completo') as HTMLInputElement).value).toBe('Maria Souza');
 });
 
 it('shows "Dados salvos com sucesso!" and an empty form only after a confirmed save', async () => {
@@ -33,8 +33,8 @@ it('shows "Dados salvos com sucesso!" and an empty form only after a confirmed s
   fill();
   fireEvent.submit(screen.getByRole('button', { name: /Enviar pedido/ }).closest('form')!);
   await screen.findByText('Dados salvos com sucesso!');
-  fireEvent.click(screen.getByRole('button', { name: 'Enviar outra mensagem' }));
-  expect((screen.getByLabelText('Seu nome') as HTMLInputElement).value).toBe('');
+  fireEvent.click(screen.getByRole('button', { name: 'Enviar outro pedido' }));
+  expect((screen.getByLabelText('Seu nome completo') as HTMLInputElement).value).toBe('');
 });
 
 it('sends only once on repeated clicks', async () => {

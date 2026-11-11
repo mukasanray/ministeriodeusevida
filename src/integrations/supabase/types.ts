@@ -533,6 +533,7 @@ export type Database = {
           consent: boolean
           contact: string
           created_at: string
+          details: Json | null
           id: string
           internal_notes: string
           kind: string
@@ -549,6 +550,7 @@ export type Database = {
           consent: boolean
           contact?: string
           created_at?: string
+          details?: Json | null
           id?: string
           internal_notes?: string
           kind: string
@@ -565,6 +567,7 @@ export type Database = {
           consent?: boolean
           contact?: string
           created_at?: string
+          details?: Json | null
           id?: string
           internal_notes?: string
           kind?: string
