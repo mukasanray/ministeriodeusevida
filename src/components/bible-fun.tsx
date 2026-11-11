@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Sparkles, Baby, Trophy, RotateCcw, Share2, Gift, CheckCircle2, XCircle, Flag, PartyPopper, Heart, Volume2, VolumeX } from 'lucide-react';
 import { newQuizAttempt, quizAttemptReducer } from '@/lib/quiz-attempt';
 import { createQuizSounds } from '@/lib/quiz-sounds';
+import { INTRO_QUIZ_QUESTIONS } from '@/lib/quiz-intro';
 import { Button } from './ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import {
@@ -36,7 +37,7 @@ export function BibleFun() {
 
 // ---------------- Quiz Bíblico ----------------
 
-type QuizStage = 'form' | 'playing' | 'result';
+type QuizStage = 'form' | 'intro' | 'intro-result' | 'playing' | 'result';
 
 const AGE_GROUPS = [
   { id: 'crianca', label: 'Criança (com ajuda de um responsável)' },
@@ -95,6 +96,34 @@ function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; se
   const [showCelebration, setShowCelebration] = useState(false);
   const [saved, setSaved] = useState(false);
   const queryClient = useQueryClient();
+
+  // Quiz introdutório: etapa de aquecimento independente, sem pontos, vidas ou ranking.
+  const [introIndex, setIntroIndex] = useState(0);
+  const [introPicked, setIntroPicked] = useState<number | null>(null);
+  const [introCorrect, setIntroCorrect] = useState(0);
+
+  const startIntro = () => {
+    setIntroIndex(0);
+    setIntroPicked(null);
+    setIntroCorrect(0);
+    setStage('intro');
+  };
+
+  const pickIntro = (i: number) => {
+    if (stage !== 'intro' || introPicked !== null) return;
+    const question = INTRO_QUIZ_QUESTIONS[introIndex];
+    if (!question) return;
+    const isCorrect = i === question.answer;
+    setIntroPicked(i);
+    if (isCorrect) setIntroCorrect(c => c + 1);
+    if (soundEnabled) audio.play(isCorrect);
+  };
+
+  const nextIntro = () => {
+    if (introPicked === null) return;
+    if (introIndex + 1 >= INTRO_QUIZ_QUESTIONS.length) setStage('intro-result');
+    else { setIntroIndex(i => i + 1); setIntroPicked(null); }
+  };
 
   const question = questions[current];
   const answered = picked !== null;
@@ -184,8 +213,9 @@ function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; se
             <input type="checkbox" checked={participant.showInRanking} onChange={e => setParticipant(p => ({ ...p, showInRanking: e.target.checked }))} />
             <span>Quero aparecer no ranking público com este nome ou apelido. Se preferir, desmarque e seu resultado ficará só com você.</span>
           </label>
-          <p className="quiz-hint">São {total} perguntas em quatro níveis: Fácil, Comum, Médio e Difícil. Com {PRIZE_SCORE} pontos você ganha um presente!</p>
-          <Button variant="ink" size="lg" onClick={start} disabled={!participant.name.trim()}><Sparkles />Começar o quiz</Button>
+          <p className="quiz-hint">Preencha a ficha com seus dados para participar do quiz e ganhar um presente após responder às 12 perguntas!</p>
+          <p className="quiz-hint">Você começa com um quiz introdutório de {INTRO_QUIZ_QUESTIONS.length} perguntas fáceis. Depois, se quiser, pode jogar o quiz completo de {total} perguntas em quatro níveis — somente essa partida vale pontos, medalhas e ranking.</p>
+          <Button variant="ink" size="lg" onClick={startIntro} disabled={!participant.name.trim()}><Sparkles />Começar o quiz introdutório</Button>
           <div className="quiz-sound-setting">{soundControl}</div>
         </div>
         <Ranking />
@@ -212,6 +242,65 @@ function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; se
             <Button variant="ink" size="lg" onClick={() => setStage('form')}><RotateCcw />Jogar novamente</Button>
             <Button variant="outline" size="lg" onClick={share}><Share2 />Compartilhar resultado</Button>
           </div>
+        </div>
+        <Ranking />
+      </div>
+    );
+  }
+
+  if (stage === 'intro') {
+    const introQuestion = INTRO_QUIZ_QUESTIONS[introIndex];
+    if (!introQuestion) return null;
+    const introAnswered = introPicked !== null;
+    const introIsCorrect = introAnswered && introPicked === introQuestion.answer;
+    return (
+      <div className="quiz-card">
+        <div className="quiz-status">
+          <span className="quiz-level" data-level="facil">Quiz introdutório</span>
+          <span>Pergunta {introIndex + 1} de {INTRO_QUIZ_QUESTIONS.length}</span>
+        </div>
+        <div className="quiz-life-toolbar">
+          <p className="quiz-hint">Uma amostra do quiz: não vale pontos nem ranking.</p>
+          {soundControl}
+        </div>
+        <div className="quiz-progress" aria-hidden="true"><div style={{ width: `${(introIndex / INTRO_QUIZ_QUESTIONS.length) * 100}%` }} /></div>
+        <h3 className="quiz-question">{introQuestion.question}</h3>
+        <div className="quiz-options">
+          {introQuestion.options.map((opt, i) => (
+            <Button variant="outline" key={i} className="quiz-option" disabled={introAnswered}
+              data-state={!introAnswered ? 'idle' : i === introQuestion.answer ? 'correct' : i === introPicked ? 'wrong' : 'idle'}
+              onClick={() => pickIntro(i)}>
+              {opt}
+              {introAnswered && i === introQuestion.answer && <CheckCircle2 />}
+              {introAnswered && i === introPicked && i !== introQuestion.answer && <XCircle />}
+            </Button>
+          ))}
+        </div>
+        {introAnswered && (
+          <div className="quiz-feedback" data-correct={introIsCorrect}>
+            <strong>{introIsCorrect ? 'Resposta certa!' : 'Não foi dessa vez, mas você está aprendendo!'}</strong>
+            <p>{introQuestion.explanation}</p>
+            <Button variant="ink" onClick={nextIntro}>{introIndex + 1 >= INTRO_QUIZ_QUESTIONS.length ? 'Ver conclusão' : 'Próxima pergunta'}</Button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (stage === 'intro-result') {
+    return (
+      <div className="quiz-stack">
+        <div className="quiz-card quiz-result">
+          <Confetti />
+          <div className="quiz-result-icon"><Gift /></div>
+          <h3>Parabéns por concluir o quiz introdutório!</h3>
+          <p className="quiz-hint">Você acertou {introCorrect} de {INTRO_QUIZ_QUESTIONS.length} perguntas.</p>
+          <p className="quiz-prize-msg"><strong>Você ganhou um presente. Retire o seu presente na igreja com o pastor.</strong></p>
+          <div className="quiz-result-actions">
+            <Button variant="outline" size="lg" onClick={startIntro}><RotateCcw />Jogar novamente as 12 perguntas</Button>
+            <Button variant="ink" size="lg" onClick={start}><Sparkles />Iniciar o Quiz completo de 100 perguntas</Button>
+          </div>
+          <p className="quiz-hint">O quiz completo é opcional. Somente essa partida participa do ranking, com pontuação, medalhas e três vidas.</p>
         </div>
         <Ranking />
       </div>

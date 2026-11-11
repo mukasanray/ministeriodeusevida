@@ -167,3 +167,9 @@
 - [x] Base sem as seis peças derivada da própria arte-mestre (mesma pose e proporção); camadas recortadas pixel a pixel
 - [x] Zonas de toque realinhadas às novas proporções; indicação "Orando em todo o tempo — Efésios 6:18" junto aos joelhos (texto espiritual, não peça)
 - [x] Verificado em 1280/768/360: 6 peças encaixam, vitória e recomeço funcionam; 183 testes e build OK
+
+## Quiz Bíblico — etapa introdutória (11/11/2026)
+- [x] Ficha de participação agora abre um quiz introdutório independente de 12 perguntas fáceis e originais (src/lib/quiz-intro.ts), uma por vez, com progresso "Pergunta X de 12", feedback e explicação
+- [x] Conclusão com comemoração, mensagem do presente ("Retire o seu presente na igreja com o pastor") e opções "Jogar novamente as 12 perguntas" / "Iniciar o Quiz completo de 100 perguntas"
+- [x] Quiz de 100 perguntas preservado intacto: pontuação, medalhas, três vidas e ranking só valem para a partida completa; intro não pontua nem entra no ranking
+- [x] Verificado no navegador em 1280 e 360: fluxo completo, replay e início do quiz completo; 193 testes e build OK
