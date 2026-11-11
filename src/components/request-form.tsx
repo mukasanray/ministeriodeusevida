@@ -20,9 +20,8 @@ const SITUATIONS = [
 const REQUEST_FOR = ['Mim mesmo(a)', 'Família', 'Amigo(a)', 'Comunidade'];
 const REQUEST_TYPES = ['Cura', 'Libertação', 'Ação de graças', 'Proteção', 'Outro'];
 const SHARE_OPTIONS = [
-  { value: 'pastor', label: 'Apenas com o pastor' },
-  { value: 'equipe', label: 'Equipe de oração' },
-  { value: 'congregacao', label: 'Congregação' },
+  { value: 'pastor', label: 'Somente o Pastor Presidente.' },
+  { value: 'equipe', label: 'Pastor Presidente e equipe de intercessão.' },
 ];
 
 function toggle(list: string[], item: string) {
@@ -130,16 +129,21 @@ export function RequestForm({ kind = 'oracao', title }: { kind?: MinistryRequest
           <CheckList options={REQUEST_TYPES} selected={requestTypes} onChange={setRequestTypes} name="request_types" />
         </div>
 
-        <div className="form-field">
-          <label>Com quem você autoriza compartilhar este pedido?</label>
-          <div className="check-grid" role="radiogroup" aria-label="Compartilhamento do pedido">
-            {SHARE_OPTIONS.map(option => (
-              <label key={option.value} className={`check-option${shareWith === option.value ? ' is-checked' : ''}`}>
-                <input type="radio" name="share_with" value={option.value} checked={shareWith === option.value} onChange={() => setShareWith(option.value)} />
-                <span>{option.label}</span>
-              </label>
-            ))}
+        <div className="prayer-privacy">
+          <h3>Seu pedido é confidencial</h3>
+          <p>Seu pedido de oração será tratado com respeito e discrição. As informações compartilhadas serão utilizadas exclusivamente para que nossa liderança e equipe autorizada possam interceder por você. Seu relato pessoal não será divulgado nem exposto à congregação. Nosso propósito é orar por você, não expor sua vida.</p>
+          <div className="form-field">
+            <label>Quem poderá receber seu pedido para interceder em oração?</label>
+            <div className="check-grid" role="radiogroup" aria-label="Quem poderá receber seu pedido">
+              {SHARE_OPTIONS.map(option => (
+                <label key={option.value} className={`check-option${shareWith === option.value ? ' is-checked' : ''}`}>
+                  <input type="radio" name="share_with" value={option.value} checked={shareWith === option.value} onChange={() => setShareWith(option.value)} />
+                  <span>{option.label}</span>
+                </label>
+              ))}
+            </div>
           </div>
+          <p className="prayer-privacy-note"><ShieldCheck size={14} />Independentemente da opção escolhida, seu relato pessoal não será divulgado. O objetivo é exclusivamente apresentar sua necessidade a Deus em oração.</p>
         </div>
 
         <div className="honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>

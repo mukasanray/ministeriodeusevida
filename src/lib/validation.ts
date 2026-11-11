@@ -15,7 +15,7 @@ export const requestSchema = z.object({
   prayer_names: z.string().trim().max(500).default(''),
   request_for: z.array(z.string().trim().min(1).max(60)).max(10).default([]),
   request_types: z.array(z.string().trim().min(1).max(60)).max(10).default([]),
-  share_with: z.enum(['pastor','equipe','congregacao']).default('pastor'),
+  share_with: z.enum(['pastor','equipe']).default('pastor'),
 }).superRefine((data, ctx) => {
   if (!data.anonymous && !data.name) ctx.addIssue({ code: 'custom', path: ['name'], message: 'Informe seu nome ou escolha envio anônimo.' });
   if (data.kind !== 'oracao' && !data.contact) ctx.addIssue({ code: 'custom', path: ['contact'], message: 'Informe um telefone ou e-mail para receber o contato.' });
