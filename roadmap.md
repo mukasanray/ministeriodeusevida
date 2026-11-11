@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Quiz Bíblico — 11/11/2026
+- [x] Três corações dourados, avisos imediatos, bloqueio após três erros e reinício de vidas, pontos e progresso sem registrar a tentativa interrompida.
+- [x] Sons curtos distintos somente após respostas, com controle acessível mantido durante a sessão; áudio independente do Espaço Kids.
+- [x] Navegador em 1280, 768 e 360px: três erros, bloqueio, nenhuma gravação no ranking, reinício, acerto sem perda de vida e silêncio ao desativar; sem erros ou rolagem horizontal. 34 testes aprovados; aparelhos físicos não testados.
+
 ## Armadura de Deus — 11/11/2026
 - [x] Composição completa original e seis camadas extraídas da mesma arte; guerreiro sério com túnica antiga e início descalço, couraça no tórax e escudo original inspirado na referência.
 - [x] Seis encaixes, conclusão, reinício, imagens carregadas e dimensões estáveis verificados no navegador em 1280, 768 e 360px, incluindo toque; sem erros ou transbordamento. Demais jogos preservados; aparelhos físicos não testados.

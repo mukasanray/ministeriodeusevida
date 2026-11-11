@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Sparkles, Baby, Trophy, RotateCcw, Share2, Gift, CheckCircle2, XCircle, Flag, PartyPopper } from 'lucide-react';
+import { Sparkles, Baby, Trophy, RotateCcw, Share2, Gift, CheckCircle2, XCircle, Flag, PartyPopper, Heart, Volume2, VolumeX } from 'lucide-react';
+import { newQuizAttempt, quizAttemptReducer } from '@/lib/quiz-attempt';
+import { createQuizSounds } from '@/lib/quiz-sounds';
 import { Button } from './ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import {
@@ -13,6 +15,7 @@ type Tab = 'quiz' | 'kids';
 
 export function BibleFun() {
   const [tab, setTab] = useState<Tab>('quiz');
+  const [quizSoundEnabled, setQuizSoundEnabled] = useState(true);
   return (
     <section className="bible-fun" aria-label="Entretenimento bíblico">
       <div className="container-site">
@@ -25,7 +28,7 @@ export function BibleFun() {
           <button role="tab" aria-selected={tab === 'quiz'} className="bible-fun-tab" data-active={tab === 'quiz'} onClick={() => setTab('quiz')}><Sparkles />Quiz Bíblico</button>
           <button role="tab" aria-selected={tab === 'kids'} className="bible-fun-tab" data-active={tab === 'kids'} onClick={() => setTab('kids')}><Baby />Espaço Kids</button>
         </div>
-        {tab === 'quiz' ? <QuizGame /> : <KidsZone />}
+        {tab === 'quiz' ? <QuizGame soundEnabled={quizSoundEnabled} setSoundEnabled={setQuizSoundEnabled} /> : <KidsZone />}
       </div>
     </section>
   );
@@ -76,15 +79,17 @@ function useRanking() {
   });
 }
 
-function QuizGame() {
+function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; setSoundEnabled: (enabled: boolean) => void }) {
   const [stage, setStage] = useState<QuizStage>('form');
   const [participant, setParticipant] = useState<Participant>({ name: '', ageGroup: 'adulto', showInRanking: true });
   const [seed, setSeed] = useState(() => Date.now());
   const questions = useMemo(() => questionsByLevel(QUIZ_QUESTIONS, seed), [seed]);
-  const [current, setCurrent] = useState(0);
-  const [score, setScore] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
+  const [attempt, dispatch] = useReducer(quizAttemptReducer, undefined, newQuizAttempt);
+  const { current, score, correctCount, picked, lives, exhausted } = attempt;
+  const answerLocked = useRef(false);
+  const audio = useMemo(createQuizSounds, []);
+  useEffect(() => () => audio.dispose(), [audio]);
+  useEffect(() => { if (!soundEnabled) audio.stop(); }, [soundEnabled, audio]);
   const [startedAt, setStartedAt] = useState(0);
   const [celebrated, setCelebrated] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
@@ -99,19 +104,20 @@ function QuizGame() {
   const start = () => {
     if (!participant.name.trim()) return;
     setSeed(Date.now());
-    setCurrent(0); setScore(0); setCorrectCount(0); setPicked(null);
+    dispatch({ type: 'restart' });
+    answerLocked.current = false;
     setCelebrated(false); setShowCelebration(false); setSaved(false);
     setStartedAt(Date.now());
     setStage('playing');
   };
 
   const pick = (i: number) => {
-    if (answered || !question) return;
-    setPicked(i);
+    if (stage !== 'playing' || answered || exhausted || answerLocked.current || showCelebration || !question) return;
+    answerLocked.current = true;
     const isCorrect = i === question.answer;
     const newScore = score + scoreForAnswer(question, isCorrect);
-    setScore(newScore);
-    if (isCorrect) setCorrectCount(c => c + 1);
+    dispatch({ type: 'answer', option: i, correct: isCorrect, points: scoreForAnswer(question, isCorrect) });
+    if (soundEnabled) audio.play(isCorrect);
     if (!celebrated && newScore >= PRIZE_SCORE) {
       setCelebrated(true);
       setShowCelebration(true);
@@ -119,6 +125,7 @@ function QuizGame() {
   };
 
   const finish = async (finalScore: number, finalCorrect: number) => {
+    if (exhausted || stage !== 'playing') return;
     setStage('result');
     if (saved) return;
     setSaved(true);
@@ -135,11 +142,12 @@ function QuizGame() {
   };
 
   const next = () => {
+    if (exhausted || !answered || stage !== 'playing') return;
     if (current + 1 >= total) {
       void finish(score, correctCount);
     } else {
-      setCurrent(c => c + 1);
-      setPicked(null);
+      dispatch({ type: 'next' });
+      answerLocked.current = false;
     }
   };
 
@@ -150,6 +158,13 @@ function QuizGame() {
       else { await navigator.clipboard.writeText(text); alert('Resultado copiado! Cole onde quiser compartilhar.'); }
     } catch { /* compartilhamento cancelado */ }
   };
+
+  const soundControl = (
+    <Button variant="outline" size="lg" aria-pressed={soundEnabled}
+      aria-label="Efeitos sonoros" onClick={() => setSoundEnabled(!soundEnabled)}>
+      {soundEnabled ? <Volume2 /> : <VolumeX />}Som {soundEnabled ? 'ligado' : 'desligado'}
+    </Button>
+  );
 
   if (stage === 'form') {
     return (
@@ -171,6 +186,7 @@ function QuizGame() {
           </label>
           <p className="quiz-hint">São {total} perguntas em quatro níveis: Fácil, Comum, Médio e Difícil. Com {PRIZE_SCORE} pontos você ganha um presente!</p>
           <Button variant="ink" size="lg" onClick={start} disabled={!participant.name.trim()}><Sparkles />Começar o quiz</Button>
+          <div className="quiz-sound-setting">{soundControl}</div>
         </div>
         <Ranking />
       </div>
@@ -225,24 +241,41 @@ function QuizGame() {
         <span className="quiz-medal-inline" title={medal.description}><span aria-hidden="true">{medal.icon}</span> {medal.name}</span>
         <span className="quiz-score"><Trophy size={16} />{formatScore(score)} pontos</span>
       </div>
+      <div className="quiz-life-notice" role="status" aria-live="polite" aria-atomic="true">
+        {answered && !correct && (lives > 0
+          ? `Atenção: você tem ${lives} ${lives === 1 ? 'vida restante' : 'vidas restantes'}`
+          : 'Atenção: você tem 0 vidas restantes')}
+      </div>
+      <div className="quiz-life-toolbar">
+        <div className="quiz-lives" role="img" aria-label={`${lives} de 3 vidas restantes`}>
+          {[0, 1, 2].map(index => <Heart key={index} aria-hidden="true" data-filled={index < lives} />)}
+        </div>
+        {soundControl}
+      </div>
       <div className="quiz-progress" aria-hidden="true"><div style={{ width: `${(current / total) * 100}%` }} /></div>
       <h3 className="quiz-question">{question.question}</h3>
       <div className="quiz-options">
         {question.options.map((opt, i) => (
-          <button key={i} className="quiz-option" disabled={answered}
+          <Button variant="outline" key={i} className="quiz-option" disabled={answered || exhausted || showCelebration}
             data-state={!answered ? 'idle' : i === question.answer ? 'correct' : i === picked ? 'wrong' : 'idle'}
             onClick={() => pick(i)}>
             {opt}
             {answered && i === question.answer && <CheckCircle2 />}
             {answered && i === picked && i !== question.answer && <XCircle />}
-          </button>
+          </Button>
         ))}
       </div>
       {answered && (
         <div className="quiz-feedback" data-correct={correct}>
           <strong>{correct ? 'Resposta certa!' : 'Não foi dessa vez.'}</strong>
           <p>{question.explanation}</p>
-          <Button variant="ink" onClick={next}>{current + 1 >= total ? 'Ver resultado' : 'Próxima pergunta'}</Button>
+          {!exhausted && <Button variant="ink" onClick={next}>{current + 1 >= total ? 'Ver resultado' : 'Próxima pergunta'}</Button>}
+        </div>
+      )}
+      {exhausted && (
+        <div className="quiz-exhausted">
+          <p role="alert">Suas vidas acabaram. Tente novamente, você está indo muito bem!</p>
+          <Button variant="default" size="lg" onClick={start}><RotateCcw />Recomeçar quiz</Button>
         </div>
       )}
     </div>
