@@ -11,15 +11,23 @@ Por tudo o que vivemos, declaramos com gratidão: “Até aqui nos ajudou o Senh
 
 Seguimos avançando, confiando que Deus continuará conduzindo este ministério e escrevendo novos capítulos dessa história.`;
 const publicUrl = z.union([z.literal(''), z.string().url().refine(v => v.startsWith('https://'), 'Use um endereço https://.')]);
+export const spotifyPlaylistSchema = z.string().trim().max(500).refine(value => {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === 'open.spotify.com' && !url.port && !url.username && !url.password && /^\/(?:intl-[a-z]{2}\/)?playlist\/[A-Za-z0-9]{22}\/?$/.test(url.pathname);
+  } catch { return false; }
+}, 'Use o endereço https://open.spotify.com/playlist/ da playlist confirmada.');
 export const institutionalSchema = z.object({
   history: z.string().trim().max(16000), history_provisional: z.boolean(),
   address: z.string().trim().min(5).max(250), thursday: z.string().max(30), sunday: z.string().max(30),
   whatsapp: publicUrl, instagram: publicUrl, youtube: publicUrl, facebook: publicUrl, tiktok: publicUrl,
+  spotify: spotifyPlaylistSchema.default(''),
   email: z.union([z.literal(''), z.string().email()]),
 });
 export type Institution = z.infer<typeof institutionalSchema>;
 export function readInstitution(value: unknown): Institution {
-  const defaults: Institution = { history: historyDefault, history_provisional: true, address: official.address, thursday: '19h30', sunday: official.sundayTime, whatsapp: official.whatsapp, instagram: official.instagram, youtube: official.youtube, facebook: '', tiktok: official.tiktok, email: '' };
+  const defaults: Institution = { history: historyDefault, history_provisional: true, address: official.address, thursday: '19h30', sunday: official.sundayTime, whatsapp: official.whatsapp, instagram: official.instagram, youtube: official.youtube, facebook: '', tiktok: official.tiktok, spotify: '', email: '' };
   if (!value || typeof value !== 'object' || Array.isArray(value)) return defaults;
   const parsed = institutionalSchema.safeParse({ ...defaults, ...value });
   return parsed.success ? parsed.data : defaults;

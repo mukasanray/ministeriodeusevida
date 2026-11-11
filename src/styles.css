@@ -380,6 +380,9 @@
 .connection-status { display:flex; justify-content:center; align-items:center; gap:12px; padding:14px 20px; background:var(--accent); color:var(--accent-foreground); font-size:13px; }
 .header-contacts a { width:30px; height:30px; display:grid; place-items:center; color:var(--on-ink); }
 .header-contacts a:hover { color:var(--primary); }
+.header-contacts .header-spotify { width:30px; height:30px; flex-shrink:0; display:grid; place-items:center; color:var(--on-ink); }
+.header-contacts .header-spotify:focus-visible { outline:2px solid var(--primary); outline-offset:2px; border-radius:4px; }
+.header-contacts a.header-spotify:hover { color:var(--primary); }
 .highlights-hero { min-height: min(620px,65vh); }
 .highlights-hero .hero-content { padding-top:64px; padding-bottom:100px; }
 .highlights-hero h1 { font-size:58px; max-width:680px; }
@@ -447,6 +450,7 @@
  .site-topline .topline-inner > .topline-location { display:none; }
  .header-contacts { gap:12px; }
  .header-contacts a { width:36px; height:32px; }
+ .header-contacts .header-spotify { width:36px; height:32px; }
  .highlights-hero { min-height:440px; }
  .highlights-hero .hero-content { padding-top:40px; padding-bottom:90px; }
  .highlights-hero h1 { font-size:42px; }

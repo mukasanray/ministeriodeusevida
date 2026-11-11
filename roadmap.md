@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Spotify — 11/11/2026
+- [x] Preparar ícone no topo e campo de playlist nos contatos oficiais, reaproveitando a gravação pastoral e validação no servidor.
+- [x] Ícone e foco conferidos em 1280, 977, 768, 390 e 360px, sem transbordamento ou erros; 16 testes aprovados.
+- [ ] Confirmar destino real da playlist — aguarda URL oficial fornecida pela liderança; nenhum link inventado.
+
 ## Participação semanal — 11/11/2026
 - [x] Votação acima do banner: três temas, voto único persistente, prazos e gestão pastoral; exemplo público sem votos fictícios.
 - [x] Escala automática de quatro semanas na programação e na página inicial; data-base demonstrativa 09/11/2026 ajustável pela liderança.

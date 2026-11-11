@@ -5,6 +5,7 @@ import { readInstitution } from '@/lib/institutional';
 import { InstallApp } from './install-app';
 import {ConnectionStatus} from './connection-status';
 import {TikTokIcon} from './tiktok-icon';
+import {SpotifyIcon} from './spotify-icon';
 import { Link, useHydrated, useRouterState } from '@tanstack/react-router';
 import { ArrowUpRight, Instagram, MapPin, Menu, MessageCircle, UserRound, X, Youtube, Facebook, Mail } from 'lucide-react';
 import { Button } from './ui/button';
@@ -16,7 +17,7 @@ import { official } from '@/lib/ministry';
 export function Brand() {
   return <Link to="/" className="brand" aria-label="Ministério Deus é Vida — início"><img src={logo} alt="Logotipo oficial Ministério Deus é Vida" width={515} height={111} /></Link>;
 }
-export function HeaderContacts(){const {data}=useSuspenseQuery(publicMinistryOptions);const s=readInstitution(data.settings.find(x=>x.key==='institution')?.value);return <div className="header-contacts">{[{icon:MessageCircle,url:s.whatsapp,name:'WhatsApp oficial'},{icon:Instagram,url:s.instagram,name:'Instagram oficial'},{icon:Youtube,url:s.youtube,name:'YouTube oficial'},{icon:TikTokIcon,url:s.tiktok,name:'TikTok — Ministério Deus é Vida'},{icon:Facebook,url:s.facebook,name:'Facebook oficial'},{icon:Mail,url:s.email?`mailto:${s.email}`:'',name:'E-mail institucional'}].filter(x=>x.url).map(x=><a href={x.url} key={x.name} aria-label={x.name} title={x.name} target="_blank" rel="noreferrer"><x.icon size={15}/></a>)}<MapButton variant="ghost" size="icon" className="header-map-button"><MapPin size={15}/><span className="sr-only">Localização da igreja</span></MapButton></div>;}
+export function HeaderContacts(){const {data}=useSuspenseQuery(publicMinistryOptions);const s=readInstitution(data.settings.find(x=>x.key==='institution')?.value);return <div className="header-contacts">{[{icon:MessageCircle,url:s.whatsapp,name:'WhatsApp oficial'},{icon:Instagram,url:s.instagram,name:'Instagram oficial'},{icon:Youtube,url:s.youtube,name:'YouTube oficial'},{icon:TikTokIcon,url:s.tiktok,name:'TikTok — Ministério Deus é Vida'},{icon:Facebook,url:s.facebook,name:'Facebook oficial'},{icon:Mail,url:s.email?`mailto:${s.email}`:'',name:'E-mail institucional'}].filter(x=>x.url).map(x=><a href={x.url} key={x.name} aria-label={x.name} title={x.name} target="_blank" rel="noreferrer"><x.icon size={15}/></a>)}{s.spotify ? <a className="header-spotify" href={s.spotify} aria-label="Ouça a playlist Gospel no Spotify" title="Ouça a playlist Gospel no Spotify" target="_blank" rel="noopener noreferrer"><SpotifyIcon/></a> : <span className="header-spotify" role="img" tabIndex={0} aria-label="Spotify — playlist Gospel aguardando link oficial" title="Spotify — playlist Gospel aguardando link oficial"><SpotifyIcon/></span>}<MapButton variant="ghost" size="icon" className="header-map-button"><MapPin size={15}/><span className="sr-only">Localização da igreja</span></MapButton></div>;}
 export function SiteShell({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   const hasMemberSession = useRouterState({ select: state => state.matches.some(match => match.routeId === '/_authenticated' && 'user' in match.context) });
