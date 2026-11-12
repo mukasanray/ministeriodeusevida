@@ -836,6 +836,9 @@
 .weekly-voting .section-title { font-size: 28px; max-width: 850px; }
 .weekly-theme-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 20px 0; }
 .weekly-theme { display: block; border: 1px solid var(--border); border-radius: 6px; padding: 18px; }
+.weekly-theme:has(input:not(:disabled)) { cursor:pointer; }
+.weekly-theme:has(input:disabled) { cursor:default; }
+.weekly-theme:focus-within { outline:2px solid var(--gold-deep); outline-offset:2px; }
 .weekly-theme:has(input:checked) { border-color: var(--gold-deep); background: var(--accent); }
 .weekly-theme input { flex-shrink: 0; width: 22px; height: 22px; accent-color: var(--gold-deep); }
 .weekly-theme progress { width: 100%; height: 8px; accent-color: var(--gold-deep); }
