@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Revalidação de banner, votação e Spotify — 12/11/2026
+- [x] Manter bloqueado um voto já confirmado mesmo sem resultados atualizados; priorizar votação aberta agora sobre abertura futura. 19 testes passaram, incluindo seleção única e votações programadas/encerradas.
+- [x] Banner em movimento e estados indisponíveis conferidos em 1280, 768 e 390px, preservando artes e ordem, sem erros nem rolagem horizontal; compilação aprovada.
+- [ ] Validar destino real do Spotify e voto oficial — dependem da URL oficial e de uma votação aberta pela liderança.
+
 ## Correção de banner, votação e Spotify — 11/11/2026
 - [x] Reaproximar o banner do topo, preservando votação acima e oração imediatamente abaixo; Dicas para Mulheres após oração.
 - [x] Corrigir seleção única por votação, prioridade do voto salvo e bloqueio imediato de envio repetido; área inteira da opção clicável e foco visível.

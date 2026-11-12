@@ -13,6 +13,35 @@ vi.mock('@tanstack/react-router', () => ({ Link: () => null }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); state.rows = []; });
 const poll = () => ({ id: 'poll-one', title: 'Tema da semana', options: ['Fé em tempos difíceis', 'Família nas mãos de Deus', 'O poder da oração'], status: 'open', opens_at: new Date(Date.now() - 60000).toISOString(), closes_at: new Date(Date.now() + 60000).toISOString(), results_mode: 'after_vote', vote: null });
 describe('Seleção da votação existente', () => {
+  it.each(['closed', 'scheduled'])('não registra votos em votação %s', async status => {
+    state.rows = [{ ...poll(), status: status === 'closed' ? 'closed' : 'open', opens_at: status === 'scheduled' ? new Date(Date.now() + 30000).toISOString() : poll().opens_at }];
+    await act(async () => { render(<SermonVoting />); });
+    for (const radio of screen.getAllByRole('radio')) expect((radio as HTMLInputElement).disabled).toBe(true);
+    expect(state.vote).not.toHaveBeenCalled();
+  });
+  it('prioriza a votação aberta agora em vez de uma abertura futura', async () => {
+    state.rows = [{ ...poll(), id: 'future', opens_at: new Date(Date.now() + 30000).toISOString() }, poll()];
+    render(<SermonVoting />);
+    const radio = screen.getAllByRole('radio')[0] as HTMLInputElement;
+    await waitFor(() => expect(radio.disabled).toBe(false));
+    fireEvent.click(radio);
+    state.vote.mockResolvedValue({ success: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar meu voto' }));
+    await waitFor(() => expect(state.vote).toHaveBeenCalledWith({ data: { poll_id: 'poll-one', option_index: 0 } }));
+  });
+  it('mantém o voto confirmado bloqueado mesmo sem resultados atualizados', async () => {
+    state.rows = [poll()];
+    state.vote.mockResolvedValue({ success: true });
+    render(<SermonVoting />);
+    const radio = screen.getAllByRole('radio')[0] as HTMLInputElement;
+    await waitFor(() => expect(radio.disabled).toBe(false));
+    fireEvent.click(radio);
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar meu voto' }));
+    await waitFor(() => expect(radio.disabled).toBe(true));
+    expect(radio.checked).toBe(true);
+    expect(screen.queryByRole('button', { name: 'Confirmar meu voto' })).toBeNull();
+    expect(state.vote).toHaveBeenCalledTimes(1);
+  });
   it('bloqueia as três opções e não envia votos sem votação aberta', async () => {
     await act(async () => { render(<SermonVoting />); });
     for (const radio of screen.getAllByRole('radio')) expect((radio as HTMLInputElement).disabled).toBe(true);
