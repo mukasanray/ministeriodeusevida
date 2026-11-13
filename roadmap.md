@@ -1,5 +1,9 @@
 # Ministério Deus é Vida
 
+## Louvores no Spotify — 13/11/2026
+- [x] URL oficial salva nos contatos existentes; seção pública após vídeos, player oficial em tema neutro e alternativa externa permanente.
+- [x] Player carregou a playlist “Playlist Deus é Vida #1”; link externo confirmado em nova aba e telas de 1280, 768 e 390px sem transbordamento ou erros. Reprodução sujeita às limitações do Spotify.
+
 ## Abertura da votação oficial — 13/11/2026
 - [x] Votação oficial autorizada aberta com os três temas da imagem, encerramento em 14/11/2026 às 20h de São Paulo e resultados após votar; configuração confirmada no banco, sem votos artificiais.
 - [x] Conta do solicitante em 1280, 768 e 390px: clique na borda, toque e teclado selecionam um único tema dourado e habilitam Confirmar meu voto, sem erros ou rolagem horizontal. 16 testes aprovados.
@@ -8,19 +12,19 @@
 ## Revalidação de banner, votação e Spotify — 12/11/2026
 - [x] Manter bloqueado um voto já confirmado mesmo sem resultados atualizados; priorizar votação aberta agora sobre abertura futura. 19 testes passaram, incluindo seleção única e votações programadas/encerradas.
 - [x] Banner em movimento e estados indisponíveis conferidos em 1280, 768 e 390px, preservando artes e ordem, sem erros nem rolagem horizontal; compilação aprovada.
-- [ ] Validar destino real do Spotify — depende da URL oficial; votação oficial autorizada aberta e controles conferidos em 13/11.
+- [x] Destino real do Spotify fornecido e conferido em 13/11; votação oficial autorizada aberta e controles conferidos.
 
 ## Correção de banner, votação e Spotify — 11/11/2026
 - [x] Reaproximar o banner do topo, preservando votação acima e oração imediatamente abaixo; Dicas para Mulheres após oração.
 - [x] Corrigir seleção única por votação, prioridade do voto salvo e bloqueio imediato de envio repetido; área inteira da opção clicável e foco visível.
 - [x] Verificar carrossel com nove artes e movimento reduzido em 1280, 768 e 390px; navegação manual funcional e sem erros.
 - [x] Votação oficial autorizada aberta em 13/11: toque, clique e teclado conferidos com conta real; confirmação coberta por testes isolados. Envio real aguarda participação voluntária do titular.
-- [ ] Verificar destino do Spotify — nenhuma URL oficial cadastrada; campo administrativo já disponível.
+- [x] Destino oficial do Spotify cadastrado e conferido em 13/11.
 
 ## Spotify — 11/11/2026
 - [x] Preparar ícone no topo e campo de playlist nos contatos oficiais, reaproveitando a gravação pastoral e validação no servidor.
 - [x] Ícone e foco conferidos em 1280, 977, 768, 390 e 360px, sem transbordamento ou erros; 16 testes aprovados.
-- [ ] Confirmar destino real da playlist — aguarda URL oficial fornecida pela liderança; nenhum link inventado.
+- [x] Playlist oficial fornecida e confirmada em 13/11, sem links inventados.
 
 ## Participação semanal — 11/11/2026
 - [x] Votação acima do banner: três temas, voto único persistente, prazos e gestão pastoral; exemplo público sem votos fictícios.
