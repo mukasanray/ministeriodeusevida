@@ -1,15 +1,20 @@
 # Ministério Deus é Vida
 
+## Abertura da votação oficial — 13/11/2026
+- [x] Votação oficial autorizada aberta com os três temas da imagem, encerramento em 14/11/2026 às 20h de São Paulo e resultados após votar; configuração confirmada no banco, sem votos artificiais.
+- [x] Conta do solicitante em 1280, 768 e 390px: clique na borda, toque e teclado selecionam um único tema dourado e habilitam Confirmar meu voto, sem erros ou rolagem horizontal. 16 testes aprovados.
+- [ ] Conferir envio e leitura de um voto oficial — depende de participação voluntária do titular; não enviar voto na conta dele nem contaminar resultados com testes.
+
 ## Revalidação de banner, votação e Spotify — 12/11/2026
 - [x] Manter bloqueado um voto já confirmado mesmo sem resultados atualizados; priorizar votação aberta agora sobre abertura futura. 19 testes passaram, incluindo seleção única e votações programadas/encerradas.
 - [x] Banner em movimento e estados indisponíveis conferidos em 1280, 768 e 390px, preservando artes e ordem, sem erros nem rolagem horizontal; compilação aprovada.
-- [ ] Validar destino real do Spotify e voto oficial — dependem da URL oficial e de uma votação aberta pela liderança.
+- [ ] Validar destino real do Spotify — depende da URL oficial; votação oficial autorizada aberta e controles conferidos em 13/11.
 
 ## Correção de banner, votação e Spotify — 11/11/2026
 - [x] Reaproximar o banner do topo, preservando votação acima e oração imediatamente abaixo; Dicas para Mulheres após oração.
 - [x] Corrigir seleção única por votação, prioridade do voto salvo e bloqueio imediato de envio repetido; área inteira da opção clicável e foco visível.
 - [x] Verificar carrossel com nove artes e movimento reduzido em 1280, 768 e 390px; navegação manual funcional e sem erros.
-- [ ] Validar voto persistente, toque e teclado em votação oficial aberta — nenhuma votação aberta encontrada; seleção e envio cobertos por testes isolados, estado fechado conferido com conta real. Não abrir votação em nome da liderança.
+- [x] Votação oficial autorizada aberta em 13/11: toque, clique e teclado conferidos com conta real; confirmação coberta por testes isolados. Envio real aguarda participação voluntária do titular.
 - [ ] Verificar destino do Spotify — nenhuma URL oficial cadastrada; campo administrativo já disponível.
 
 ## Spotify — 11/11/2026

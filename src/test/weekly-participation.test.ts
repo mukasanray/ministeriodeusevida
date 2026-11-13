@@ -1,6 +1,11 @@
 import { describe,it,expect } from 'vitest';
 import {pollIsOpen,pollPercentages,pollSchema,rotationDefault,rotationWeeks,rotationSchema} from '@/lib/weekly-participation';
 describe('Votação semanal',()=>{
+ it('encerra a votação oficial sábado às 20h de São Paulo',()=>{
+  const official={status:'open',opens_at:'2026-11-13T01:37:46Z',closes_at:'2026-11-14T23:00:00Z'};
+  expect(pollIsOpen(official,Date.parse('2026-11-14T22:59:59Z'))).toBe(true);
+  expect(pollIsOpen(official,Date.parse('2026-11-14T23:00:00Z'))).toBe(false);
+ });
  const p={title:'Tema da semana',options:['Família','Oração','Esperança'],status:'open',results_mode:'after_vote',opens_at:'2026-11-11T00:00:00Z',closes_at:'2026-11-12T00:00:00Z'};
  it('exige exatamente três temas',()=>{expect(pollSchema.safeParse({...p,options:['Família','Oração']}).success).toBe(false);expect(pollSchema.safeParse(p).success).toBe(true);});
  it('bloqueia no instante de encerramento',()=>{expect(pollIsOpen(p,Date.parse(p.closes_at))).toBe(false);expect(pollIsOpen(p,Date.parse(p.opens_at))).toBe(true);});
