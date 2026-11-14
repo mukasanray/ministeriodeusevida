@@ -27,7 +27,7 @@ import { contributionState, type ContributionData } from '@/lib/contribution';
 import { publicMinistryOptions } from '@/lib/ministry.queries';
 import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
-import messagePhoto from '@/assets/sermon-message.asset.json';
+import sundayService from '@/assets/sunday-service-2026-11-08.jpg.asset.json';
 import bible from '@/assets/bible-study.jpg';
 import type { getPublicMinistry } from '@/lib/ministry.functions';
 
@@ -41,7 +41,7 @@ export function OfficialHomeVideos() {
   return <section className="section video-band"><div className="container-site"><div className="eyebrow">VÍDEOS DO MINISTÉRIO</div><h2 className="section-title">Uma palavra para sua caminhada.</h2><div className="official-video-grid">{[{asset:sermonVideo,title:'Mensagem no culto'},{asset:reflection1,title:'Reflexão pastoral'},{asset:reflection2,title:'Palavra de fé'}].map((x,i)=><article className="official-video-item" key={x.asset.asset_id}><PastoralVideo src={x.asset.url} title={`${x.title} ${i+1}`}/><h3 className="official-video-title">{x.title}</h3></article>)}</div></div></section>;
 }
 export function Sermons() {
-  return <div className="sermon-grid">{[{ title: 'Culto de Domingo · Santa Ceia', category: 'CULTO · CANAL OFICIAL', image: ceia.url, id: 'iJNGh47efag', description: 'Uma mensagem de fé para sua caminhada.' },{ title: 'Decidi me Levantar', category: 'LOUVOR · SAMUEL RAMOS', image: messagePhoto.url, id: '-43nUkThabQ', description: 'Louvor do canal Ministério Deus é Vida.' },{ title: 'A Palavra que transforma vidas', category: 'PREGAÇÕES · MINISTÉRIO DEUS É VIDA', image: photo.url, id: null, description: 'Conheça as mensagens do nosso canal.' }].map(x => <article className="sermon-card" key={x.title}><a href={x.id ? `https://www.youtube.com/watch?v=${x.id}` : official.youtube} target="_blank" rel="noreferrer" aria-label={`Assistir: ${x.title}`}><div className="sermon-image"><img src={x.image} alt={x.title} width={480} height={270} loading="lazy" /><span className="play-symbol"><Play /></span></div><div className="sermon-meta">{x.category}</div><h3>{x.title}</h3></a><p>{x.description}</p></article>)}</div>;
+  return <div className="sermon-grid">{[{ title: 'Culto de Domingo · Santa Ceia', category: 'CULTO · CANAL OFICIAL', image: ceia.url, id: 'iJNGh47efag', description: 'Uma mensagem de fé para sua caminhada.' },{ title: 'Culto de Domingo · 08/11/2026', category: 'CULTO · CANAL OFICIAL', image: sundayService.url, id: 'vhdiaLBAa6o', description: 'Culto de Santa Ceia do Ministério Deus é Vida.' },{ title: 'A Palavra que transforma vidas', category: 'PREGAÇÕES · MINISTÉRIO DEUS É VIDA', image: photo.url, id: null, description: 'Conheça as mensagens do nosso canal.' }].map(x => <article className="sermon-card" key={x.title}><a href={x.id ? `https://www.youtube.com/watch?v=${x.id}` : official.youtube} target="_blank" rel="noreferrer" aria-label={`Assistir: ${x.title}`}><div className="sermon-image"><img src={x.image} alt={x.title} width={480} height={270} loading="lazy" /><span className="play-symbol"><Play /></span></div><div className="sermon-meta">{x.category}</div><h3>{x.title}</h3></a><p>{x.description}</p></article>)}</div>;
 }
 export function HomePage() {
   const { data } = useSuspenseQuery(publicMinistryOptions);
