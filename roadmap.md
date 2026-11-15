@@ -1,6 +1,8 @@
 # Ministério Deus é Vida
 
 ## Botão Baixar aplicativo — 14/11/2026
+- [x] Revisão transversal: instalação/retorno após entrada e impressão seguem a regra; relatórios CSV revogavam a URL imediatamente. Prévia de foto e mídias não são downloads; resumos e notificações automáticos não entregam arquivos. Auditoria e autorização de relatórios preservadas.
+- [ ] Validar correção transversal do CSV: entrega compartilhada, limpeza tardia, bloqueio e mensagens; fluxo pastoral real depende de autorização com duas etapas.
 - [x] Diagnóstico: botão de instalação, não arquivo; consulta de entrada antecedia prompt nativo, com risco de perda da ativação do toque e sem bloqueio/feedback.
 - [x] Verificar entrada antes do clique, bloquear repetição, tratar cancelamento/falha e confirmar instalação somente pelo dispositivo; manter manifesto sem cache e entrada obrigatória.
 - [x] Nove testes aprovados; manifesto acessível, clique autenticado e orientações em 1280/768/390px sem erros ou transbordamento.

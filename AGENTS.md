@@ -36,6 +36,7 @@
 - Published notice banners share a consent-aware selector and duplicated CSS track; empty data must not create fictional notices.
 - Confirmed ministries, performed baptisms and attendance use separate pastoral-only tables and audited server mutations; self-declarations and registrations never count as confirmations.
 - Pastoral report exports require AAL2 authorization and a database audit record before returning data; CSV formulas are neutralized and printed reports exclude surrounding page content.
+- Deliver generated files through a shared click-time helper with delayed blob URL cleanup and optional mobile file sharing; browser requests are not proof that a file was saved.
 
 - Pastoral authorization requires a separately provisioned protected pastoral identity matching the verified email in addition to the admin role and AAL2; absence fails closed.
 - Profile photos live in an owner-scoped private bucket with short-lived signed URLs; provider metadata supplies display names, never authority.
