@@ -39,7 +39,7 @@
 
 - Pastoral authorization requires a separately provisioned protected pastoral identity matching the verified email in addition to the admin role and AAL2; absence fails closed.
 - Profile photos live in an owner-scoped private bucket with short-lived signed URLs; provider metadata supplies display names, never authority.
-- Install controls reuse manifest, native prompts and pure device guidance; only system events or standalone mode confirm installation. No cache or fake links.
+- Install controls reuse manifest, native prompts and pure device guidance; resolve auth before clicks to preserve native user activation, serialize prompts, and confirm installation only via system events or standalone mode. No cache or fake links.
 - Auth intent uses a private-path allowlist, never an access grant; keep the managed gate, one root session subscriber and a public recovery page.
 - New passwords (signup, reset) go through server functions that re-run the shared passwordSchema before calling Auth; login never applies length rules so existing accounts keep working.
 - Home media preserves assets, ratios and dates; videos never autoplay. HomeHighlights repositions the first image to loop without clones; keep pause and reduced motion.

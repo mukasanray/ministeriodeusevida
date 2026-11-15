@@ -1,5 +1,11 @@
 # Ministério Deus é Vida
 
+## Botão Baixar aplicativo — 14/11/2026
+- [x] Diagnóstico: botão de instalação, não arquivo; consulta de entrada antecedia prompt nativo, com risco de perda da ativação do toque e sem bloqueio/feedback.
+- [x] Verificar entrada antes do clique, bloquear repetição, tratar cancelamento/falha e confirmar instalação somente pelo dispositivo; manter manifesto sem cache e entrada obrigatória.
+- [x] Nove testes aprovados; manifesto acessível, clique autenticado e orientações em 1280/768/390px sem erros ou transbordamento.
+- [ ] Confirmar instalação real em iPhone/Android/Edge — depende de aparelho e navegador fora da prévia; não existe arquivo APK nem link de loja configurado.
+
 ## Louvores no Spotify — 13/11/2026
 - [x] URL oficial salva nos contatos existentes; seção pública após vídeos, player oficial em tema neutro e alternativa externa permanente.
 - [x] Player carregou a playlist “Playlist Deus é Vida #1”; link externo confirmado em nova aba e telas de 1280, 768 e 390px sem transbordamento ou erros. Reprodução sujeita às limitações do Spotify.
