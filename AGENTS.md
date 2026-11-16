@@ -48,3 +48,4 @@
 - Seven Errors uses one proportional scene coordinate system for art and hit targets; Coloring renders landscape before props and supports scrollable enlargement so small regions remain reachable without changing drawings.
 - Armor of God has 8 interactive elements: pixel-exact layers cut from one equipped master (each boot separate) over a base clipped to the master silhouette, plus a prayer element (prayer flag) with no armor layer; touch targets stay at least 44px.
 - Quiz result inserts are service-only through a public server function that validates answer transcripts and computes scores; visitors retain account-free play without arbitrary database writes.
+- Daily scripture uses a source-verified immutable collection and a date-seeded shuffle with a seven-day exclusion window; recalculate on local midnight/focus so all visitors share the day's passage without storage or AI-generated scripture.

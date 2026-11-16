@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Versículo do Dia — 16/11/2026
+- [x] Quatorze passagens NTLH conferidas na YouVersion/SBB com fontes registradas e reflexões separadas do texto bíblico.
+- [x] Seção existente atualizada diariamente em São Paulo, com ordem aleatória estável e sem repetir sete dias recentes; conteúdo editorial antigo preservado sem bloquear a troca diária.
+- [x] Nove testes passaram: mudança de dia com página aberta, retorno após suspensão, recarga estável e exclusão recente ao longo de 800 dias. Leitura e compartilhamento em 1280/768/390px sem erros ou transbordamento; compilação aprovada.
+
 ## Botão Baixar aplicativo — 14/11/2026
 - [x] Revisão transversal: instalação/retorno após entrada e impressão seguem a regra; relatórios CSV revogavam a URL imediatamente. Prévia de foto e mídias não são downloads; resumos e notificações automáticos não entregam arquivos. Auditoria e autorização de relatórios preservadas.
 - [x] Vinte testes aprovados: entrega compartilhada, limpeza tardia, bloqueio e mensagens; arquivo CSV recebido e aberto em 1280/390px com nome/extensão preservados, usando só conteúdo de teste em memória.
