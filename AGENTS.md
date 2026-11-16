@@ -12,7 +12,7 @@
 - Keep public leaf routes, SiteShell and CSS tokens; recursive shared navigation uses accessible desktop menus and mobile groups without duplicating destinations.
 - Use Lovable Cloud for all member data, requests and editable content, with owner-scoped RLS; browser storage is not a database.
 - Pastoral operations require the separately assigned admin role and an aal2 session at both server and database boundaries; public registration never grants authority.
-- Only configured public institutional values belong in site_settings; sensitive requests use a validated, rate-limited server function and are never publicly selectable.
+- Only configured public institutional values belong in site_settings; its public SELECT policy allowlists supported keys so future settings fail closed; sensitive requests use a validated, rate-limited server function and are never publicly selectable.
 - Home-screen installability stays manifest-only; a separate push-only messaging worker never caches pages or private data.
 - Read all metric-source pages under the pastoral user's RLS before calculating totals; API row caps must not silently distort membership or finance indicators.
 - Translate stored enum and audit values through a shared display-label module; presentation changes must not alter stored values or permissions.
@@ -47,3 +47,4 @@
 - Weekly AI summaries use service-only aggregate RPCs behind managed cron auth, durable leases and circuit breakers; reads/resume require pastoral AAL2, and no personal records reach AI.
 - Seven Errors uses one proportional scene coordinate system for art and hit targets; Coloring renders landscape before props and supports scrollable enlargement so small regions remain reachable without changing drawings.
 - Armor of God has 8 interactive elements: pixel-exact layers cut from one equipped master (each boot separate) over a base clipped to the master silhouette, plus a prayer element (prayer flag) with no armor layer; touch targets stay at least 44px.
+- Quiz result inserts are service-only through a public server function that validates answer transcripts and computes scores; visitors retain account-free play without arbitrary database writes.

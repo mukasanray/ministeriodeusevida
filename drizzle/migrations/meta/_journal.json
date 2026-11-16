@@ -155,6 +155,13 @@
       "when": 1794371421991,
       "tag": "0021_weekly_content_integrity",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1794789836215,
+      "tag": "0022_restrict_quiz_writes_and_public_settings",
+      "breakpoints": true
     }
   ]
 }

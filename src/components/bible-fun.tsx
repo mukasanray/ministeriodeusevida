@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { submitQuizResult } from '@/lib/quiz-submission.functions';
 import { Sparkles, Baby, Trophy, RotateCcw, Share2, Gift, CheckCircle2, XCircle, Flag, PartyPopper, Heart, Volume2, VolumeX } from 'lucide-react';
 import { newQuizAttempt, quizAttemptReducer } from '@/lib/quiz-attempt';
 import { createQuizSounds } from '@/lib/quiz-sounds';
@@ -81,6 +83,8 @@ function useRanking() {
 }
 
 function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; setSoundEnabled: (enabled: boolean) => void }) {
+  const submitResult = useServerFn(submitQuizResult);
+  const submittedAnswers = useRef<number[]>([]);
   const [stage, setStage] = useState<QuizStage>('form');
   const [participant, setParticipant] = useState<Participant>({ name: '', ageGroup: 'adulto', showInRanking: true });
   const [seed, setSeed] = useState(() => Date.now());
@@ -132,6 +136,7 @@ function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; se
 
   const start = () => {
     if (!participant.name.trim()) return;
+    submittedAnswers.current = [];
     setSeed(Date.now());
     dispatch({ type: 'restart' });
     answerLocked.current = false;
@@ -143,6 +148,7 @@ function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; se
   const pick = (i: number) => {
     if (stage !== 'playing' || answered || exhausted || answerLocked.current || showCelebration || !question) return;
     answerLocked.current = true;
+    submittedAnswers.current.push(i);
     const isCorrect = i === question.answer;
     const newScore = score + scoreForAnswer(question, isCorrect);
     dispatch({ type: 'answer', option: i, correct: isCorrect, points: scoreForAnswer(question, isCorrect) });
@@ -153,27 +159,29 @@ function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; se
     }
   };
 
-  const finish = async (finalScore: number, finalCorrect: number) => {
+  const finish = async () => {
     if (exhausted || stage !== 'playing') return;
     setStage('result');
     if (saved) return;
     setSaved(true);
     const duration = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-    const { error } = await supabase.from('quiz_results').insert({
-      nickname: participant.name.trim().slice(0, 40),
-      age_group: participant.ageGroup,
-      score: finalScore,
-      correct_count: finalCorrect,
-      duration_seconds: duration,
-      is_public: participant.showInRanking,
-    });
-    if (!error) void queryClient.invalidateQueries({ queryKey: ['quiz-ranking'] });
+    try {
+      await submitResult({ data: {
+        nickname: participant.name.trim().slice(0, 40),
+        age_group: participant.ageGroup,
+        seed,
+        answers: submittedAnswers.current,
+        duration_seconds: duration,
+        is_public: participant.showInRanking,
+      } });
+      void queryClient.invalidateQueries({ queryKey: ['quiz-ranking'] });
+    } catch { /* Local result remains visible; no successful save is claimed. */ }
   };
 
   const next = () => {
     if (exhausted || !answered || stage !== 'playing') return;
     if (current + 1 >= total) {
-      void finish(score, correctCount);
+      void finish();
     } else {
       dispatch({ type: 'next' });
       answerLocked.current = false;
@@ -320,7 +328,7 @@ function QuizGame({ soundEnabled, setSoundEnabled }: { soundEnabled: boolean; se
           <p>Retire o seu presente na igreja com o pastor.</p>
           <div className="quiz-result-actions">
             <Button variant="ink" onClick={() => setShowCelebration(false)}>Continuar jogando</Button>
-            <Button variant="outline" onClick={() => { setShowCelebration(false); void finish(score, correctCount); }}>Concluir partida</Button>
+            <Button variant="outline" onClick={() => { setShowCelebration(false); void finish(); }}>Concluir partida</Button>
           </div>
         </div>
       )}
