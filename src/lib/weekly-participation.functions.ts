@@ -11,12 +11,14 @@ export const getPublicPolls=createServerFn({method:'GET'}).handler(async()=>{
   if(!key||!url)throw new Error('Votações temporariamente indisponíveis.');
   setResponseHeader('Cache-Control','no-store');
   const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const h=new Headers(init?.headers);if(key.startsWith('sb_'))h.delete('Authorization');h.set('apikey',key);return fetch(input,{...init,headers:h});}}});
+  await client.rpc('ensure_weekly_sermon_poll');
   const r=await client.from('sermon_polls').select('*').order('opens_at',{ascending:false}).limit(30);
   if(r.error)throw new Error('Não foi possível carregar as votações.');
   return Promise.all(r.data.map(async p=>{const c=await client.rpc('sermon_poll_results',{p_id:p.id});if(c.error)throw new Error('Não foi possível consultar resultados.');return {...p,counts:Array.isArray(c.data)?c.data.map(Number):null};}));
 });
 export const getMyPolls=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
   setResponseHeader('Cache-Control','no-store');
+  await context.supabase.rpc('ensure_weekly_sermon_poll');
   const r=await context.supabase.from('sermon_polls').select('*').order('opens_at',{ascending:false}).limit(100);
   if(r.error)throw new Error('Não foi possível carregar as votações.');
   return Promise.all(r.data.map(async p=>{
@@ -44,4 +46,31 @@ export const deleteSermonPoll=createServerFn({method:'POST'}).middleware([requir
 export const saveServiceRotation=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>rotationSchema.parse(v)).handler(async({context,data})=>{
   setResponseHeader('Cache-Control','no-store');const a=await context.supabase.rpc('is_pastor');if(a.error||!a.data)throw new Error('Acesso pastoral necessário.');
   const r=await context.supabase.from('site_settings').upsert({key:'service_rotation',value:data});if(r.error)throw new Error('Não foi possível salvar a escala.');return {success:true};
+});
+const pastorGuard=async(supabase:{rpc:(n:'is_pastor')=>PromiseLike<{data:unknown;error:unknown}>})=>{const a=await supabase.rpc('is_pastor');if(a.error||!a.data)throw new Error('Acesso pastoral com autenticador necessário.');};
+const themeText=z.string().trim().min(3,'O tema precisa de ao menos 3 caracteres.').max(180);
+export const getSermonThemeAdmin=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+  setResponseHeader('Cache-Control','no-store');
+  const a=await context.supabase.rpc('is_pastor');if(a.error||!a.data)return {isPastor:false,themes:[]};
+  const r=await context.supabase.from('sermon_themes').select('id,theme,active,last_used_at').order('theme');
+  if(r.error)throw new Error('Não foi possível carregar os temas.');return {isPastor:true,themes:r.data};
+});
+export const saveSermonTheme=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid().optional(),theme:themeText,active:z.boolean()}).parse(v)).handler(async({context,data})=>{
+  setResponseHeader('Cache-Control','no-store');await pastorGuard(context.supabase);
+  const r=data.id?await context.supabase.from('sermon_themes').update({theme:data.theme,active:data.active}).eq('id',data.id).select('id').single():await context.supabase.from('sermon_themes').insert({theme:data.theme,active:data.active}).select('id').single();
+  if(r.error)throw new Error(r.error.code==='23505'?'Este tema já está na lista.':'Não foi possível salvar o tema.');return {id:r.data.id};
+});
+export const deleteSermonTheme=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid()}).parse(v)).handler(async({context,data})=>{
+  setResponseHeader('Cache-Control','no-store');await pastorGuard(context.supabase);
+  const r=await context.supabase.from('sermon_themes').delete().eq('id',data.id).select('id').single();if(r.error)throw new Error('Não foi possível excluir o tema.');return {success:true};
+});
+export const replaceSermonPollOption=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({poll_id:z.string().uuid(),index:z.number().int().min(0).max(2),theme:themeText}).parse(v)).handler(async({context,data})=>{
+  setResponseHeader('Cache-Control','no-store');await pastorGuard(context.supabase);
+  const r=await context.supabase.rpc('replace_sermon_poll_option',{p_poll:data.poll_id,p_index:data.index,p_theme:data.theme});
+  if(r.error)throw new Error(/distintos/.test(r.error.message)?'Este tema já está na votação.':'Não foi possível trocar o tema. Votações encerradas não podem ser alteradas.');return {success:true};
+});
+export const updateSermonPollPeriod=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({poll_id:z.string().uuid(),opens_at:z.string().datetime(),closes_at:z.string().datetime()}).refine(v=>v.closes_at>v.opens_at,'O encerramento deve ser posterior à abertura.').parse(v)).handler(async({context,data})=>{
+  setResponseHeader('Cache-Control','no-store');await pastorGuard(context.supabase);
+  const r=await context.supabase.from('sermon_polls').update({opens_at:data.opens_at,closes_at:data.closes_at}).eq('id',data.poll_id).select('id').single();
+  if(r.error)throw new Error('Não foi possível alterar o período. Votações encerradas não podem ser alteradas.');return {success:true};
 });

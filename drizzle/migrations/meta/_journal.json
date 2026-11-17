@@ -162,6 +162,13 @@
       "when": 1794789836215,
       "tag": "0022_restrict_quiz_writes_and_public_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1794875550844,
+      "tag": "0023_weekly_sermon_theme_bank",
+      "breakpoints": true
     }
   ]
 }

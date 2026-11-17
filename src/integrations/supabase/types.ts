@@ -806,6 +806,7 @@ export type Database = {
           results_mode: string
           status: string
           title: string
+          week_start: string | null
         }
         Insert: {
           closes_at: string
@@ -816,6 +817,7 @@ export type Database = {
           results_mode?: string
           status?: string
           title?: string
+          week_start?: string | null
         }
         Update: {
           closes_at?: string
@@ -826,6 +828,31 @@ export type Database = {
           results_mode?: string
           status?: string
           title?: string
+          week_start?: string | null
+        }
+        Relationships: []
+      }
+      sermon_themes: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          last_used_at: string | null
+          theme: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          last_used_at?: string | null
+          theme: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          last_used_at?: string | null
+          theme?: string
         }
         Relationships: []
       }
@@ -1027,6 +1054,7 @@ export type Database = {
         Returns: boolean
       }
       claim_weekly_pastoral_job: { Args: { p_week: string }; Returns: string }
+      ensure_weekly_sermon_poll: { Args: never; Returns: string }
       finish_weekly_pastoral_job: {
         Args: {
           p_completed: boolean
@@ -1049,6 +1077,10 @@ export type Database = {
       is_pastor: { Args: never; Returns: boolean }
       is_pastoral_identity: { Args: never; Returns: boolean }
       record_page_visit: { Args: { _path: string }; Returns: undefined }
+      replace_sermon_poll_option: {
+        Args: { p_index: number; p_poll: string; p_theme: string }
+        Returns: undefined
+      }
       reserve_submission: { Args: { _fingerprint: string }; Returns: boolean }
       resume_weekly_pastoral_job: { Args: never; Returns: undefined }
       sermon_poll_results: { Args: { p_id: string }; Returns: Json }

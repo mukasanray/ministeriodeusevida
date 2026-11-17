@@ -9,6 +9,7 @@ vi.mock('@/lib/weekly-participation.functions', () => ({ getPublicPolls: vi.fn()
 vi.mock('@/lib/ministry.queries', () => ({ publicMinistryOptions: {} }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getUser: async () => ({ data: { user: { id: 'member' } } }) } } }));
 vi.mock('@tanstack/react-router', () => ({ Link: () => null }));
+vi.mock('@/components/sermon-theme-editor', () => ({ SermonThemeEditor: () => null }));
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); state.rows = []; });
 const poll = () => ({ id: 'poll-one', title: 'Tema da semana', options: ['Fé em tempos difíceis', 'Família nas mãos de Deus', 'O poder da oração'], status: 'open', opens_at: new Date(Date.now() - 60000).toISOString(), closes_at: new Date(Date.now() + 60000).toISOString(), results_mode: 'after_vote', vote: null });
