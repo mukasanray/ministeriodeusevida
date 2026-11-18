@@ -38,10 +38,15 @@ export function InstallApp() {
     }).catch(() => {
       if (active) setMessage('Não foi possível verificar sua entrada. Tente novamente.');
     }).finally(() => { if (active) setChecking(false); });
-    const ready = (e: Event) => { e.preventDefault(); setPrompt(e as InstallEvent); };
-    const done = () => { setInstalled(true); setPrompt(null); setMessage('Aplicativo instalado!'); };
-    window.addEventListener('beforeinstallprompt', ready); window.addEventListener('appinstalled', done);
-    return () => { active = false; window.removeEventListener('beforeinstallprompt', ready); window.removeEventListener('appinstalled', done); };
+    const w = window as Window & { __dvInstallPrompt?: InstallEvent | null; __dvInstalled?: boolean };
+    // The native event usually fires before hydration; read the copy captured in the document head.
+    if (w.__dvInstallPrompt) setPrompt(w.__dvInstallPrompt);
+    if (w.__dvInstalled) setInstalled(true);
+    const ready = (e: Event) => { e.preventDefault(); w.__dvInstallPrompt = e as InstallEvent; setPrompt(e as InstallEvent); };
+    const captured = () => { if (w.__dvInstallPrompt) setPrompt(w.__dvInstallPrompt); };
+    const done = () => { w.__dvInstallPrompt = null; setInstalled(true); setPrompt(null); setMessage('Aplicativo instalado!'); };
+    window.addEventListener('beforeinstallprompt', ready); window.addEventListener('dv-install-ready', captured); window.addEventListener('appinstalled', done);
+    return () => { active = false; window.removeEventListener('beforeinstallprompt', ready); window.removeEventListener('dv-install-ready', captured); window.removeEventListener('appinstalled', done); };
   }, [pathname]);
   async function install() {
     if (processing.current || checking) return;
@@ -56,6 +61,7 @@ export function InstallApp() {
       if (installed || !prompt || preview) { setOpen(true); return; }
       const nativePrompt = prompt;
       setPrompt(null);
+      (window as Window & { __dvInstallPrompt?: InstallEvent | null }).__dvInstallPrompt = null;
       // Must be called synchronously in the user's click, before any await.
       await nativePrompt.prompt();
       const choice = await nativePrompt.userChoice;

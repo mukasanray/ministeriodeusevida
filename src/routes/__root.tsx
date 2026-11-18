@@ -113,6 +113,8 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
+        {/* Capture the one-time native install event before React hydrates; otherwise it is lost. */}
+        <script dangerouslySetInnerHTML={{ __html: "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__dvInstallPrompt=e;window.dispatchEvent(new Event('dv-install-ready'));});window.addEventListener('appinstalled',function(){window.__dvInstallPrompt=null;window.__dvInstalled=true;});" }} />
       </head>
       <body>
         {children}

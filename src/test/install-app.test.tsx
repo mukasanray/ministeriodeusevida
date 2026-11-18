@@ -20,6 +20,15 @@ function offer(prompt: () => Promise<void>, userChoice: Promise<{ outcome: strin
   act(() => { window.dispatchEvent(event); });
 }
 describe('Instalação do aplicativo existente', () => {
+  it('usa o convite nativo capturado antes de a página ficar interativa', async () => {
+    const prompt = vi.fn().mockResolvedValue(undefined);
+    (window as unknown as { __dvInstallPrompt: unknown }).__dvInstallPrompt = { prompt, userChoice: Promise.resolve({ outcome: 'dismissed' }) };
+    const button = await ready();
+    fireEvent.click(button);
+    expect(prompt).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Instalação cancelada'));
+    expect((window as unknown as { __dvInstallPrompt: unknown }).__dvInstallPrompt).toBeNull();
+  });
   it('chama o prompt no clique sem aguardar uma nova consulta de entrada e bloqueia repetições', async () => {
     const button = await ready();
     const prompt = vi.fn().mockResolvedValue(undefined);
