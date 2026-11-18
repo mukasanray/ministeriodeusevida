@@ -14,7 +14,7 @@ const fromLocal=(v:string)=>new Date(`${v}:00-03:00`).toISOString();
 
 type Poll={id:string;options:unknown;opens_at:string;closes_at:string;status:string;counts?:number[]|null};
 
-export function SermonThemeEditor({poll,open:pollOpen}:{poll?:Poll;open:boolean}){
+export function SermonThemeEditor({poll,open:pollOpen}:{poll?:Poll|undefined;open:boolean}){
  const [signed,setSigned]=useState(false);
  useEffect(()=>{void supabase.auth.getUser().then(r=>setSigned(Boolean(r.data.user)));},[]);
  const admin=useServerFn(getSermonThemeAdmin),save=useServerFn(saveSermonTheme),remove=useServerFn(deleteSermonTheme),replace=useServerFn(replaceSermonPollOption),period=useServerFn(updateSermonPollPeriod),qc=useQueryClient();
