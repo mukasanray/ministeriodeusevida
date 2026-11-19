@@ -169,6 +169,13 @@
       "when": 1794875550844,
       "tag": "0023_weekly_sermon_theme_bank",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795108409729,
+      "tag": "0024_permanent_service_rotation_revisions",
+      "breakpoints": true
     }
   ]
 }

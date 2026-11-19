@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Escala permanente — 19/11/2026
+- [ ] Persistir revisões imutáveis da escala, sequência inicial e exceções futuras com autorização pastoral.
+- [ ] Próximo culto automático, semanas atuais/futuras e histórico recolhível; edição individual, temas, ciclo e prévia.
+- [ ] Testar datas, continuidade, preservação histórica, permissões e telas; edição real depende de sessão pastoral AAL2.
+
 ## Versículo do Dia — 16/11/2026
 - [x] Quatorze passagens NTLH conferidas na YouVersion/SBB com fontes registradas e reflexões separadas do texto bíblico.
 - [x] Seção existente atualizada diariamente em São Paulo, com ordem aleatória estável e sem repetir sete dias recentes; conteúdo editorial antigo preservado sem bloquear a troca diária.

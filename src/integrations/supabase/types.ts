@@ -885,6 +885,27 @@ export type Database = {
           },
         ]
       }
+      service_rotation_revisions: {
+        Row: {
+          config: Json
+          created_at: string
+          effective_at: string
+          id: string
+        }
+        Insert: {
+          config: Json
+          created_at?: string
+          effective_at?: string
+          id?: string
+        }
+        Update: {
+          config?: Json
+          created_at?: string
+          effective_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           key: string
@@ -1083,6 +1104,10 @@ export type Database = {
       }
       reserve_submission: { Args: { _fingerprint: string }; Returns: boolean }
       resume_weekly_pastoral_job: { Args: never; Returns: undefined }
+      save_rotation_revision: {
+        Args: { p_config: Json; p_expected: string }
+        Returns: string
+      }
       sermon_poll_results: { Args: { p_id: string }; Returns: Json }
       weekly_pastoral_aggregates: { Args: { p_week: string }; Returns: Json }
     }
