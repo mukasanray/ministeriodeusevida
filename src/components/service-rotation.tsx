@@ -12,7 +12,7 @@ function Service({service,now}:{service:ScheduledService;now:Date}){
 }
 export function ServiceRotation(){
  const query=useQuery(serviceRotationOptions),[now,setNow]=useState<Date|null>(null),[historyWeeks,setHistoryWeeks]=useState(8);
- useEffect(()=>{const update=()=>setNow(new Date());update();const t=setInterval(update,1000);window.addEventListener('focus',update);return()=>{clearInterval(t);window.removeEventListener('focus',update);};},[]);
+ useEffect(()=>{const update=()=>setNow(new Date());update();const t=setInterval(update,1000);globalThis.window.addEventListener('focus',update);return()=>{clearInterval(t);globalThis.window.removeEventListener('focus',update);};},[]);
  const revisions=query.data??[],latest=revisions.at(-1),window=now&&latest?rotationWindow(revisions,now,historyWeeks):null;
  const groups=window?Array.from(new Set(window.upcoming.map(s=>s.weekStart))).slice(0,4).map(start=>({start,services:window.upcoming.filter(s=>s.weekStart===start)})):[];
  return <section className="service-rotation" aria-label="Escala de Rotatividade dos Cultos"><div className="eyebrow">PROGRAMAÇÃO ROTATIVA · MODELO INICIAL</div><h2 className="section-title">Escala de Rotatividade dos Cultos</h2>

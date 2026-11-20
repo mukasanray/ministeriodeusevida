@@ -18,7 +18,8 @@ export function ServiceRotationEditor({revisions}:{revisions:RotationRevision[]}
  const latest=revisions.at(-1);
  if(!permission.data?.allowed||!latest)return null;
  const change=(fn:(c:ServiceRotationConfig)=>void)=>{if(!draft)return;const c=structuredClone(draft);fn(c);setDraft(c);setPreview(false);};
- const rows=draft?rotationWindow([{...latest,effective_at:new Date().toISOString(),config:draft}],new Date()).upcoming:[];
+ const validDraft=serviceRotationSchema.safeParse(draft);
+ const rows=validDraft.success?rotationWindow([{...latest,effective_at:new Date().toISOString(),config:validDraft.data}],new Date()).upcoming:[];
  const individual=(s:ScheduledService,field:'at'|'name'|'theme',v:string)=>change(c=>{let o=c.overrides.find(o=>o.key===s.key);if(!o){o={key:s.key,originalAt:s.originalAt,at:s.at,name:s.name,theme:s.theme};c.overrides.push(o);}o[field]=v;});
  return <><Button variant="outline" className="mt-4" onClick={()=>{setDraft(futureRotation(readServiceRotation(latest.config),new Date()));setOpen(true);setPreview(false);setMessage('');}}><Pencil/>EDITAR PROGRAMAÇÃO</Button>
  <Dialog open={open} onOpenChange={v=>{if(!busy)setOpen(v);}}><DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl"><DialogHeader><DialogTitle>Editar programação dos cultos</DialogTitle><DialogDescription>As alterações valem somente para cultos futuros. O histórico permanece preservado.</DialogDescription></DialogHeader>

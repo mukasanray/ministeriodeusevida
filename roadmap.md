@@ -1,9 +1,10 @@
 # Ministério Deus é Vida
 
 ## Escala permanente — 19/11/2026
-- [ ] Persistir revisões imutáveis da escala, sequência inicial e exceções futuras com autorização pastoral.
-- [ ] Próximo culto automático, semanas atuais/futuras e histórico recolhível; edição individual, temas, ciclo e prévia.
-- [ ] Testar datas, continuidade, preservação histórica, permissões e telas; edição real depende de sessão pastoral AAL2.
+- [x] Revisões imutáveis e sequência oficial iniciada em 18/11 persistidas; ajustes futuros, validação pastoral e proteção contra gravação desatualizada.
+- [x] Próximo culto automático, semanas atuais/futuras e histórico recolhível; edição individual, temas, ciclo e prévia conectados às páginas existentes.
+- [x] 20 testes aprovados: oito datas iniciais, continuidade em 2027, preservação histórica, prévia/confirmação/cancelamento/falha e bloqueio comum. Página real em 1280/390px, histórico e conta de membro conferidos sem erros ou transbordamento; compilação aprovada.
+- [ ] Validar gravação e releitura pela conta pastoral real — depende da sessão pastoral com autenticador; não foram concedidas permissões para testar.
 
 ## Versículo do Dia — 16/11/2026
 - [x] Quatorze passagens NTLH conferidas na YouVersion/SBB com fontes registradas e reflexões separadas do texto bíblico.
