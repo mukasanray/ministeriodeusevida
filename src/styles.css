@@ -652,6 +652,8 @@
 .coloring-region:focus-visible { outline:none; filter:drop-shadow(0 0 3px var(--primary)); }
 .coloring-frame { overflow:auto; max-width:100%; margin:12px 0 16px; border-radius:8px; }
 .coloring-frame[data-zoomed="true"] .coloring-sheet { width:800px; max-width:none; }
+.coloring-canvas { height:auto; cursor:crosshair; touch-action:manipulation; }
+.coloring-canvas:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
 .coloring-actions { gap:12px; }
 .coloring-actions button { white-space:normal; height:auto; min-height:48px; padding:12px 16px; }
 .coloring-card .scene-chip { white-space:normal; height:auto; min-height:44px; }

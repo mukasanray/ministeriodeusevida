@@ -3,8 +3,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SermonVoting } from '@/components/weekly-participation';
 
 const state = vi.hoisted(() => ({ rows: [] as Record<string, unknown>[], vote: vi.fn(), invalidate: vi.fn() }));
-vi.mock('@tanstack/react-query', () => ({ useQuery: () => ({ data: state.rows, isPending: false, error: null }), useQueryClient: () => ({ invalidateQueries: state.invalidate }), useSuspenseQuery: () => ({ data: { settings: [] } }) }));
-vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock('@tanstack/react-query', () => ({ useQuery: () => ({ data: state.rows, isPending: false, error: null }), useQueryClient: () => ({ invalidateQueries: state.invalidate }), useSuspenseQuery: () => ({ data: { settings: [] } }), queryOptions: (options: unknown) => options }));
+vi.mock('@tanstack/react-start', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@tanstack/react-start')>();
+  return { ...actual, useServerFn: (fn: unknown) => fn };
+});
 vi.mock('@/lib/weekly-participation.functions', () => ({ getPublicPolls: vi.fn(), getMyPolls: vi.fn(), castSermonVote: state.vote }));
 vi.mock('@/lib/ministry.queries', () => ({ publicMinistryOptions: {} }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getUser: async () => ({ data: { user: { id: 'member' } } }) } } }));

@@ -10,6 +10,7 @@ export type ImagePaintMode = 'toque' | 'pincel' | 'borracha';
 export interface ImageColoringHandle {
   undo: () => void;
   clear: () => void;
+  reset: () => void;
 }
 
 interface ImageColoringProps {
@@ -209,6 +210,16 @@ export const ImageColoring = forwardRef<ImageColoringHandle, ImageColoringProps>
         const ctx = layerCtx();
         if (!layer || !ctx) return;
         pushHistory();
+        ctx.clearRect(0, 0, layer.width, layer.height);
+        setHint(null);
+        redraw();
+      },
+      reset: () => {
+        const layer = layerRef.current;
+        const ctx = layerCtx();
+        if (!layer || !ctx) return;
+        historyRef.current = [];
+        historyCbRef.current(false);
         ctx.clearRect(0, 0, layer.width, layer.height);
         setHint(null);
         redraw();

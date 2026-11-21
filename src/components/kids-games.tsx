@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Puzzle, Palette, Search, Flag, Brain, Ship, Shield, Layers, Music, Play, Pause, Volume2, VolumeX,
   RotateCcw, Undo2, Sparkles, Shapes,
-  Eraser,
+  Eraser, Hand, Paintbrush,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import {
@@ -13,6 +13,8 @@ import {
   dealMemory, dealNoah, NOAH_PAIR_OPTIONS,
   ARMOR_PIECES, ARMOR_ZONES,
 } from '@/lib/bible-fun';
+import { COLORING_IMAGES, type ColoringImage } from '@/lib/coloring-image';
+import { ImageColoring, type ImageColoringHandle, type ImagePaintMode } from './image-coloring';
 import {
   dealGame, drawFromStock, moveCards, isWin, autoFoundation,
   rankLabel, suitColor, SUIT_SYMBOLS, SUIT_NAMES,
@@ -264,12 +266,18 @@ function BiblePuzzle() {
 
 function BibleColoring() {
   const [sheetId, setSheetId] = useState(COLORING_SHEETS[0]?.id ?? 'arca');
+  const [imageId, setImageId] = useState<string | null>(null);
+  const [paintMode, setPaintMode] = useState<ImagePaintMode>('toque');
+  const [imgCanUndo, setImgCanUndo] = useState(false);
+  const imgRef = useRef<ImageColoringHandle>(null);
   const [zoomed, setZoomed] = useState(false);
   const [mode, setMode] = useState<'livre' | 'numeros'>('livre');
   const [color, setColor] = useState(FREE_COLORS[0] ?? '');
   const [fills, setFills] = useState<Record<string, string>>({});
   const [history, setHistory] = useState<Record<string, string>[]>([]);
   const sheet: ColoringSheet | undefined = COLORING_SHEETS.find(s => s.id === sheetId) ?? COLORING_SHEETS[0];
+  const activeImage: ColoringImage | undefined = COLORING_IMAGES.find(i => i.id === imageId);
+  const title = activeImage ? activeImage.title : sheet?.title ?? '';
 
   if (!sheet) return null;
 
@@ -298,23 +306,35 @@ function BibleColoring() {
   };
 
   const clear = () => { setHistory(h => [...h, fills]); setFills({}); };
-  const pickSheet = (id: string) => { setSheetId(id); setFills({}); setHistory([]); };
+  const pickSheet = (id: string) => { setSheetId(id); setImageId(null); setImgCanUndo(false); setFills({}); setHistory([]); };
+  const pickImage = (id: string) => { setImageId(id); setImgCanUndo(false); };
 
   const done = mode === 'numeros' && sheet.regions.every(r => fills[r.id] === PAINT_BY_NUMBER.find(p => p.n === r.number)?.color);
 
   return (
     <div className="kid-card coloring-card">
-      <h3><Palette />Colorir — {sheet.title}</h3>
+      <h3><Palette />Colorir — {title}</h3>
       <p className="quiz-hint">1. Escolha um desenho. 2. Toque numa cor. 3. Toque numa parte do desenho para pintar.</p>
       <div className="scene-picker" role="group" aria-label="Escolha o desenho">
         {COLORING_SHEETS.map(s => (
-          <Button variant="outline" key={s.id} className="scene-chip" data-active={sheetId === s.id} onClick={() => pickSheet(s.id)}>{s.title}</Button>
+          <Button variant="outline" key={s.id} className="scene-chip" data-active={!activeImage && sheetId === s.id} onClick={() => pickSheet(s.id)}>{s.title}</Button>
+        ))}
+        {COLORING_IMAGES.map(i => (
+          <Button variant="outline" key={i.id} className="scene-chip" data-active={imageId === i.id} onClick={() => pickImage(i.id)}>{i.title}</Button>
         ))}
       </div>
-      <div className="puzzle-levels">
-        <Button variant={mode === 'livre' ? 'ink' : 'outline'} size="sm" onClick={() => setMode('livre')}>Pintura livre</Button>
-        <Button variant={mode === 'numeros' ? 'ink' : 'outline'} size="sm" onClick={() => { setMode('numeros'); setColor(PAINT_BY_NUMBER[0]?.color ?? ''); }}>Pintura por números</Button>
-      </div>
+      {activeImage ? (
+        <div className="puzzle-levels" role="group" aria-label="Modo de pintura">
+          <Button variant={paintMode === 'toque' ? 'ink' : 'outline'} size="sm" onClick={() => setPaintMode('toque')}><Hand />Pintar com toque</Button>
+          <Button variant={paintMode === 'pincel' ? 'ink' : 'outline'} size="sm" onClick={() => setPaintMode('pincel')}><Paintbrush />Pincel</Button>
+          <Button variant={paintMode === 'borracha' ? 'ink' : 'outline'} size="sm" onClick={() => setPaintMode('borracha')}><Eraser />Borracha</Button>
+        </div>
+      ) : (
+        <div className="puzzle-levels">
+          <Button variant={mode === 'livre' ? 'ink' : 'outline'} size="sm" onClick={() => setMode('livre')}>Pintura livre</Button>
+          <Button variant={mode === 'numeros' ? 'ink' : 'outline'} size="sm" onClick={() => { setMode('numeros'); setColor(PAINT_BY_NUMBER[0]?.color ?? ''); }}>Pintura por números</Button>
+        </div>
+      )}
       <div className="color-current" aria-live="polite">
         <span className="color-current-swatch" style={{ background: color }} />Cor escolhida: <strong>{colorName(color)}</strong>
       </div>
@@ -345,6 +365,16 @@ function BibleColoring() {
       )}
       <Button variant="outline" className="color-zoom" aria-pressed={zoomed} onClick={() => setZoomed(v => !v)}><Search />{zoomed ? 'Ver desenho inteiro' : 'Ampliar para pintar'}</Button>
       <div className="coloring-frame" data-zoomed={zoomed} tabIndex={zoomed ? 0 : undefined} aria-label="Área do desenho">
+      {activeImage ? (
+        <ImageColoring
+          ref={imgRef}
+          image={activeImage}
+          color={color}
+          mode={paintMode}
+          onSound={kind => gameSounds.play('colorir', kind)}
+          onHistoryChange={setImgCanUndo}
+        />
+      ) : (
       <svg viewBox="-2 -2 404 264" className="coloring-sheet" role="group" aria-label={`Desenho para colorir: ${sheet.title}`}>
         {sheet.regions.map(r => (
           <g key={r.id} className="coloring-region" data-region={r.id} role="button" tabIndex={0} aria-label={`Pintar ${r.label}`} onClick={() => paint(r.id, r.number)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); paint(r.id, r.number); } }}>
@@ -363,12 +393,13 @@ function BibleColoring() {
           </text>
         ))}
       </svg>
+      )}
       </div>
       {done && <p className="kid-win">🎉 Ficou lindo! Você completou a pintura por números!</p>}
       <div className="puzzle-levels coloring-actions">
-        <Button variant="outline" size="lg" onClick={undo} disabled={history.length === 0}><Undo2 />Desfazer</Button>
-        <Button variant="outline" size="lg" onClick={clear}><Eraser />Limpar desenho</Button>
-        <Button variant="outline" size="lg" onClick={() => { setFills({}); setHistory([]); }}><RotateCcw />Recomeçar</Button>
+        <Button variant="outline" size="lg" onClick={activeImage ? () => imgRef.current?.undo() : undo} disabled={activeImage ? !imgCanUndo : history.length === 0}><Undo2 />Desfazer</Button>
+        <Button variant="outline" size="lg" onClick={activeImage ? () => imgRef.current?.clear() : clear}><Eraser />Limpar desenho</Button>
+        <Button variant="outline" size="lg" onClick={() => { if (activeImage) { imgRef.current?.reset(); return; } setFills({}); setHistory([]); }}><RotateCcw />Recomeçar</Button>
       </div>
     </div>
   );
