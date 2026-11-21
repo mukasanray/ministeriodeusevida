@@ -7,6 +7,7 @@
  */
 import jesusCriancas from "@/assets/colorir-jesus-criancas.png.asset.json";
 import danielLeoes from "@/assets/colorir-daniel-leoes.jpg.asset.json";
+import daviGolias from "@/assets/colorir-davi-golias.png.asset.json";
 
 export interface ColoringImage {
   id: string;
@@ -33,6 +34,13 @@ export const COLORING_IMAGES: ColoringImage[] = [
     alt: 'Daniel sentado em paz entre quatro leões dentro da cova, em desenho de linhas pretas para colorir.',
     url: danielLeoes.url,
     reference: 'Daniel 6:22',
+  },
+  {
+    id: 'davi-golias',
+    title: 'Davi enfrenta Golias',
+    alt: 'Davi jovem com funda e pedra pronta diante do gigante Golias armado com lança e escudo, com ovelhas, pedras, árvores, colinas e soldados ao fundo, em desenho de linhas pretas para colorir.',
+    url: daviGolias.url,
+    reference: '1 Samuel 17:45',
   },
 ];
 
