@@ -16,7 +16,7 @@ export function MiniDonation({ payment }: { payment: ContributionData }) {
     }
   };
 
-  return <aside className="mini-donation" aria-labelledby="mini-donation-title">
+  return <section className="mini-donation-section" aria-labelledby="mini-donation-title"><div className="container-site"><aside className="mini-donation">
     <div className="mini-donation-heading"><Heart aria-hidden="true" /><h3 id="mini-donation-title">Dízimos e ofertas</h3></div>
     <strong>Contribua com segurança.</strong>
     {payment.recipient && <p>Confira o favorecido no seu banco antes de confirmar: <b>{payment.recipient}</b></p>}
@@ -26,5 +26,5 @@ export function MiniDonation({ payment }: { payment: ContributionData }) {
       {copyState === 'copied' ? 'Chave PIX copiada' : 'Copiar chave PIX'}
     </Button>
     {copyState === 'error' && <span role="alert">Não foi possível copiar. Selecione a chave acima.</span>}
-  </aside>;
+  </aside></div></section>;
 }
