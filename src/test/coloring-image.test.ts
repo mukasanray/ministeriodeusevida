@@ -34,12 +34,15 @@ function greyRow(values: number[]): Uint8ClampedArray {
 }
 
 describe('Fichas de colorir em imagem', () => {
-  it('traz as três artes enviadas, com endereço publicado e referência bíblica', () => {
+  it('traz as quatro artes enviadas, com endereço publicado e referência bíblica', () => {
     const ids = COLORING_IMAGES.map(i => i.id);
     expect(ids).toContain('jesus-criancas');
     expect(ids).toContain('daniel-leoes');
     expect(ids).toContain('davi-golias');
     expect(COLORING_IMAGES.find(i => i.id === 'davi-golias')?.title).toBe('Davi enfrenta Golias');
+    expect(ids).toContain('milagre-paes-peixes');
+    expect(COLORING_IMAGES.find(i => i.id === 'milagre-paes-peixes')?.title).toBe('Milagre dos cinco pães e dois peixes');
+    expect(COLORING_IMAGES.find(i => i.id === 'milagre-paes-peixes')?.reference).toBe('João 6:9');
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(COLORING_IMAGES.map(i => i.title)).size).toBe(ids.length);
     for (const image of COLORING_IMAGES) {

@@ -8,6 +8,7 @@
 import jesusCriancas from "@/assets/colorir-jesus-criancas.png.asset.json";
 import danielLeoes from "@/assets/colorir-daniel-leoes.jpg.asset.json";
 import daviGolias from "@/assets/colorir-davi-golias.png.asset.json";
+import milagrePaesPeixes from "@/assets/colorir-milagre-paes-peixes.png.asset.json";
 
 export interface ColoringImage {
   id: string;
@@ -41,6 +42,13 @@ export const COLORING_IMAGES: ColoringImage[] = [
     alt: 'Davi jovem com funda e pedra pronta diante do gigante Golias armado com lança e escudo, com ovelhas, pedras, árvores, colinas e soldados ao fundo, em desenho de linhas pretas para colorir.',
     url: daviGolias.url,
     reference: '1 Samuel 17:45',
+  },
+  {
+    id: 'milagre-paes-peixes',
+    title: 'Milagre dos cinco pães e dois peixes',
+    alt: 'Jesus sorrindo com um pão em uma mão e um peixe na outra, cercado de três crianças sentadas na grama, com duas cestas à frente — uma cheia de pães e outra com dois peixes — e uma multidão ao fundo nas colinas, em desenho de linhas pretas para colorir.',
+    url: milagrePaesPeixes.url,
+    reference: 'João 6:9',
   },
 ];
 
