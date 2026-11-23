@@ -16,16 +16,36 @@ vi.mock('@/components/sermon-theme-editor', () => ({ SermonThemeEditor: () => nu
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); state.rows = []; });
 const poll = () => ({ id: 'poll-one', title: 'Tema da semana', options: ['Fé em tempos difíceis', 'Família nas mãos de Deus', 'O poder da oração'], status: 'open', opens_at: new Date(Date.now() - 60000).toISOString(), closes_at: new Date(Date.now() + 60000).toISOString(), results_mode: 'after_vote', vote: null });
+const expandVoting = () => fireEvent.click(screen.getByRole('button', { name: 'Ver temas e votação' }));
+
 describe('Seleção da votação existente', () => {
+  it('expande e recolhe as opções e as informações da votação', async () => {
+    state.rows = [poll()];
+    await act(async () => { render(<SermonVoting />); });
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+    expect(screen.queryByText(/Votação aberta/)).toBeNull();
+
+    expandVoting();
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
+    expect(screen.getByText(/Votação aberta/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Recolher votação' }));
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+    expect(screen.queryByText(/Votação aberta/)).toBeNull();
+  });
+
   it.each(['closed', 'scheduled'])('não registra votos em votação %s', async status => {
     state.rows = [{ ...poll(), status: status === 'closed' ? 'closed' : 'open', opens_at: status === 'scheduled' ? new Date(Date.now() + 30000).toISOString() : poll().opens_at }];
     await act(async () => { render(<SermonVoting />); });
+    expandVoting();
     for (const radio of screen.getAllByRole('radio')) expect((radio as HTMLInputElement).disabled).toBe(true);
     expect(state.vote).not.toHaveBeenCalled();
   });
+
   it('prioriza a votação aberta agora em vez de uma abertura futura', async () => {
     state.rows = [{ ...poll(), id: 'future', opens_at: new Date(Date.now() + 30000).toISOString() }, poll()];
     render(<SermonVoting />);
+    expandVoting();
     const radio = screen.getAllByRole('radio')[0] as HTMLInputElement;
     await waitFor(() => expect(radio.disabled).toBe(false));
     fireEvent.click(radio);
@@ -33,10 +53,12 @@ describe('Seleção da votação existente', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar meu voto' }));
     await waitFor(() => expect(state.vote).toHaveBeenCalledWith({ data: { poll_id: 'poll-one', option_index: 0 } }));
   });
+
   it('mantém o voto confirmado bloqueado mesmo sem resultados atualizados', async () => {
     state.rows = [poll()];
     state.vote.mockResolvedValue({ success: true });
     render(<SermonVoting />);
+    expandVoting();
     const radio = screen.getAllByRole('radio')[0] as HTMLInputElement;
     await waitFor(() => expect(radio.disabled).toBe(false));
     fireEvent.click(radio);
@@ -46,17 +68,21 @@ describe('Seleção da votação existente', () => {
     expect(screen.queryByRole('button', { name: 'Confirmar meu voto' })).toBeNull();
     expect(state.vote).toHaveBeenCalledTimes(1);
   });
+
   it('bloqueia as três opções e não envia votos sem votação aberta', async () => {
     await act(async () => { render(<SermonVoting />); });
+    expandVoting();
     for (const radio of screen.getAllByRole('radio')) expect((radio as HTMLInputElement).disabled).toBe(true);
     expect(screen.queryByRole('button', { name: 'Confirmar meu voto' })).toBeNull();
     expect(state.vote).not.toHaveBeenCalled();
   });
+
   it('permite somente um tema e impede envio duplo durante a confirmação', async () => {
     state.rows = [poll()];
     let finish: (() => void) | undefined;
     state.vote.mockImplementation(() => new Promise<void>(resolve => { finish = resolve; }));
     render(<SermonVoting />);
+    expandVoting();
     const radios = screen.getAllByRole('radio') as HTMLInputElement[];
     await waitFor(() => expect(radios[0]?.disabled).toBe(false));
     const first = radios[0], second = radios[1];
@@ -73,9 +99,11 @@ describe('Seleção da votação existente', () => {
     await act(async () => { finish?.(); });
     expect(state.invalidate).toHaveBeenCalledWith({ queryKey: ['sermon-polls'] });
   });
+
   it('mostra apenas o voto salvo mesmo se uma seleção anterior ficou na tela', async () => {
     state.rows = [poll()];
     const view = render(<SermonVoting />);
+    expandVoting();
     const radios = screen.getAllByRole('radio') as HTMLInputElement[];
     await waitFor(() => expect(radios[0]?.disabled).toBe(false));
     const first = radios[0];
@@ -86,9 +114,11 @@ describe('Seleção da votação existente', () => {
     expect(radios.map(r => r.checked)).toEqual([false, false, true]);
     expect(radios.every(r => r.disabled)).toBe(true);
   });
+
   it('não transfere uma seleção para a votação da semana seguinte', async () => {
     state.rows = [poll()];
     const view = render(<SermonVoting />);
+    expandVoting();
     const first = screen.getAllByRole('radio')[0] as HTMLInputElement | undefined;
     if (!first) throw new Error('Opção ausente');
     await waitFor(() => expect(first.disabled).toBe(false));

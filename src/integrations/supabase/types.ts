@@ -836,6 +836,7 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
+          display_order: number
           id: string
           last_used_at: string | null
           theme: string
@@ -843,6 +844,7 @@ export type Database = {
         Insert: {
           active?: boolean
           created_at?: string
+          display_order?: number
           id?: string
           last_used_at?: string | null
           theme: string
@@ -850,6 +852,7 @@ export type Database = {
         Update: {
           active?: boolean
           created_at?: string
+          display_order?: number
           id?: string
           last_used_at?: string | null
           theme?: string

@@ -52,12 +52,13 @@ const themeText=z.string().trim().min(3,'O tema precisa de ao menos 3 caracteres
 export const getSermonThemeAdmin=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
   setResponseHeader('Cache-Control','no-store');
   const a=await context.supabase.rpc('is_pastor');if(a.error||!a.data)return {isPastor:false,themes:[]};
-  const r=await context.supabase.from('sermon_themes').select('id,theme,active,last_used_at').order('theme');
+  const r=await context.supabase.from('sermon_themes').select('id,theme,active,last_used_at,display_order').order('display_order').order('theme');
   if(r.error)throw new Error('Não foi possível carregar os temas.');return {isPastor:true,themes:r.data};
 });
-export const saveSermonTheme=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid().optional(),theme:themeText,active:z.boolean()}).parse(v)).handler(async({context,data})=>{
+export const saveSermonTheme=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid().optional(),theme:themeText,active:z.boolean(),display_order:z.number().int().min(0).max(100000).optional()}).parse(v)).handler(async({context,data})=>{
   setResponseHeader('Cache-Control','no-store');await pastorGuard(context.supabase);
-  const r=data.id?await context.supabase.from('sermon_themes').update({theme:data.theme,active:data.active}).eq('id',data.id).select('id').single():await context.supabase.from('sermon_themes').insert({theme:data.theme,active:data.active}).select('id').single();
+  const values={theme:data.theme,active:data.active,...(data.display_order===undefined?{}:{display_order:data.display_order})};
+  const r=data.id?await context.supabase.from('sermon_themes').update(values).eq('id',data.id).select('id').single():await context.supabase.from('sermon_themes').insert(values).select('id').single();
   if(r.error)throw new Error(r.error.code==='23505'?'Este tema já está na lista.':'Não foi possível salvar o tema.');return {id:r.data.id};
 });
 export const deleteSermonTheme=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid()}).parse(v)).handler(async({context,data})=>{

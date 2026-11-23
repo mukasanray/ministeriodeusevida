@@ -1,5 +1,12 @@
 # Ministério Deus é Vida
 
+## Painéis de votação e ofertas — 23/11/2026
+- [x] Agrupar período, opções, votos e administração da Pregação da Semana em painel recolhível e acessível.
+- [x] Substituir o cartão estático de ofertas por uma única cestinha flutuante dourada com janela, cópia da chave e fechamento acessível.
+- [x] Adicionar ordenação persistente à lista pastoral, com setas e sem alterar a votação em andamento, o sorteio ou os votos.
+- [x] Quinze testes aprovados para painéis, cópia, permissões e ordenação; navegador em 1280/390px confirmou rolagem fixa, teclado, retorno de foco e ausência de transbordamento ou erros.
+- [ ] Validar gravação e releitura da ordem com a conta pastoral real — depende de sessão pastoral com autenticador; nenhuma permissão foi alterada para testar.
+
 ## Escala permanente — 19/11/2026
 - [x] Revisões imutáveis e sequência oficial iniciada em 18/11 persistidas; ajustes futuros, validação pastoral e proteção contra gravação desatualizada.
 - [x] Próximo culto automático, semanas atuais/futuras e histórico recolhível; edição individual, temas, ciclo e prévia conectados às páginas existentes.
