@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Décima imagem do banner — 23/11/2026
+- [x] Incluir a arte "Rosh Hashaná 5787 — O Ano da Espada e da Coroa" como décima imagem do banner interativo, na última posição da sequência.
+- [x] Navegação conferida no navegador: contador 1/10, ida à décima imagem pela seta anterior, retorno à primeira pela seta seguinte, pausa, arte carregada sem cortes nem rolagem horizontal em 1280 e 390px. Duzentos e setenta e quatro testes e compilação aprovados.
+
+
 ## Painéis de votação e ofertas — 23/11/2026
 - [x] Reposicionar a cestinha no espaço superior direito indicado, dentro da faixa da Pregação da Semana.
 - [x] Recolher a pergunta e o botão da votação sob o título Pregação da Semana, mantendo o segundo nível de abertura.
