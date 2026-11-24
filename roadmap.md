@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## Décima primeira imagem do banner — 24/11/2026
+- [x] Incluir a arte "Campanha da Semente — 365 dias de semear" como décima primeira imagem do banner interativo, na última posição da sequência.
+- [x] Navegação conferida no navegador: contador 11 de 11 pela seta anterior, arte carregada por inteiro (1599×583 exibida a 1200×439, proporção preservada, sem cortes nem barras), sem rolagem horizontal em 1280 e 390px. Duzentos e setenta e quatro testes e compilação aprovados.
+
+
 ## Décima imagem do banner — 23/11/2026
 - [x] Incluir a arte "Rosh Hashaná 5787 — O Ano da Espada e da Coroa" como décima imagem do banner interativo, na última posição da sequência.
 - [x] Navegação conferida no navegador: contador 1/10, ida à décima imagem pela seta anterior, retorno à primeira pela seta seguinte, pausa, arte carregada sem cortes nem rolagem horizontal em 1280 e 390px. Duzentos e setenta e quatro testes e compilação aprovados.
