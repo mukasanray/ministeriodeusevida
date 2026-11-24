@@ -16,15 +16,25 @@ vi.mock('@/components/sermon-theme-editor', () => ({ SermonThemeEditor: () => nu
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); state.rows = []; });
 const poll = () => ({ id: 'poll-one', title: 'Tema da semana', options: ['Fé em tempos difíceis', 'Família nas mãos de Deus', 'O poder da oração'], status: 'open', opens_at: new Date(Date.now() - 60000).toISOString(), closes_at: new Date(Date.now() + 60000).toISOString(), results_mode: 'after_vote', vote: null });
-const expandVoting = () => fireEvent.click(screen.getByRole('button', { name: 'Ver temas e votação' }));
+const expandSection = () => {
+  const toggle = screen.getByRole('button', { name: /Pregação da Semana/i });
+  if (toggle.getAttribute('aria-expanded') === 'false') fireEvent.click(toggle);
+};
+const expandVoting = () => {
+  expandSection();
+  fireEvent.click(screen.getByRole('button', { name: 'Ver temas e votação' }));
+};
 
 describe('Seleção da votação existente', () => {
   it('expande e recolhe as opções e as informações da votação', async () => {
     state.rows = [poll()];
     await act(async () => { render(<SermonVoting />); });
     expect(screen.queryAllByRole('radio')).toHaveLength(0);
-    expect(screen.queryByText(/Votação aberta/)).toBeNull();
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ver temas e votação' })).toBeNull();
 
+    expandSection();
+    expect(screen.getByRole('heading', { level: 2 })).toBeTruthy();
     expandVoting();
     expect(screen.getAllByRole('radio')).toHaveLength(3);
     expect(screen.getByText(/Votação aberta/)).toBeTruthy();
@@ -32,6 +42,10 @@ describe('Seleção da votação existente', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Recolher votação' }));
     expect(screen.queryAllByRole('radio')).toHaveLength(0);
     expect(screen.queryByText(/Votação aberta/)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Pregação da Semana/i }));
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ver temas e votação' })).toBeNull();
   });
 
   it.each(['closed', 'scheduled'])('não registra votos em votação %s', async status => {

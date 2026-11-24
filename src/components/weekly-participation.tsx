@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Link } from '@tanstack/react-router';
@@ -9,7 +9,7 @@ import { pollIsOpen, pollPercentages } from '@/lib/weekly-participation';
 import { Button } from './ui/button';
 import { SermonThemeEditor } from './sermon-theme-editor';
 
-export function SermonVoting() {
+export function SermonVoting({ action = null }: { action?: ReactNode } = {}) {
   const get = useServerFn(getPublicPolls);
   const mine = useServerFn(getMyPolls);
   const vote = useServerFn(castSermonVote);
@@ -21,6 +21,7 @@ export function SermonVoting() {
   const [message, setMessage] = useState('');
   const [history, setHistory] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [sectionExpanded, setSectionExpanded] = useState(false);
   const submitting = useRef(false);
   const [confirmed, setConfirmed] = useState<{ pollId: string; index: number } | null>(null);
 
@@ -50,28 +51,51 @@ export function SermonVoting() {
   const percent = counts ? pollPercentages(counts) : [];
 
   return (
-    <section className="weekly-voting" aria-labelledby="sermon-vote-title">
+    <section className="weekly-voting" aria-labelledby="sermon-voting-heading">
       <div className="container-site">
-        <div className="weekly-voting-intro">
-          <div className="eyebrow flex items-center gap-2">
-            <Vote size={18} />PREGAÇÃO DA SEMANA {demo && '· MODELO DE EXEMPLO'}
-          </div>
-          <h2 id="sermon-vote-title" className="section-title">
-            Qual tema você gostaria de ouvir na próxima pregação?
-          </h2>
+        <div className="weekly-voting-bar">
+          <button
+            type="button"
+            id="sermon-voting-heading"
+            className="weekly-voting-section-toggle"
+            aria-expanded={sectionExpanded}
+            aria-controls="sermon-voting-content"
+            onClick={() => {
+              const next = !sectionExpanded;
+              setSectionExpanded(next);
+              if (!next) {
+                setExpanded(false);
+                setHistory(false);
+              }
+            }}
+          >
+            <span className="eyebrow">
+              <Vote size={18} aria-hidden="true" />
+              <span>PREGAÇÃO DA SEMANA{demo && ' · MODELO DE EXEMPLO'}</span>
+            </span>
+            <ChevronDown className={sectionExpanded ? 'rotate-180' : ''} aria-hidden="true" />
+          </button>
+          {action}
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          className="weekly-voting-toggle"
-          aria-expanded={expanded}
-          aria-controls="sermon-voting-panel"
-          onClick={() => setExpanded(value => !value)}
-        >
-          {expanded ? 'Recolher votação' : 'Ver temas e votação'}
-          <ChevronDown className={expanded ? 'rotate-180' : ''} aria-hidden="true" />
-        </Button>
-        {expanded && (
+        {sectionExpanded && (
+          <div id="sermon-voting-content" className="weekly-voting-content">
+            <div className="weekly-voting-intro">
+              <h2 id="sermon-vote-title" className="section-title">
+                Qual tema você gostaria de ouvir na próxima pregação?
+              </h2>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              className="weekly-voting-toggle"
+              aria-expanded={expanded}
+              aria-controls="sermon-voting-panel"
+              onClick={() => setExpanded(value => !value)}
+            >
+              {expanded ? 'Recolher votação' : 'Ver temas e votação'}
+              <ChevronDown className={expanded ? 'rotate-180' : ''} aria-hidden="true" />
+            </Button>
+            {expanded && (
           <div id="sermon-voting-panel" className="weekly-voting-details">
             {active && (
               <p className="text-sm text-muted-foreground">
@@ -191,6 +215,8 @@ export function SermonVoting() {
                   </>
                 )}
               </>
+            )}
+          </div>
             )}
           </div>
         )}

@@ -1,6 +1,9 @@
 # Ministério Deus é Vida
 
 ## Painéis de votação e ofertas — 23/11/2026
+- [x] Reposicionar a cestinha no espaço superior direito indicado, dentro da faixa da Pregação da Semana.
+- [x] Recolher a pergunta e o botão da votação sob o título Pregação da Semana, mantendo o segundo nível de abertura.
+- [x] Doze testes aprovados; computador e celular confirmaram posição, abertura em dois níveis, recolhimento total, janela de ofertas, retorno de foco e ausência de rolagem horizontal ou erros.
 - [x] Agrupar período, opções, votos e administração da Pregação da Semana em painel recolhível e acessível.
 - [x] Substituir o cartão estático de ofertas por uma única cestinha flutuante dourada com janela, cópia da chave e fechamento acessível.
 - [x] Adicionar ordenação persistente à lista pastoral, com setas e sem alterar a votação em andamento, o sorteio ou os votos.
