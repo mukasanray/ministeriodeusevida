@@ -796,6 +796,213 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_show_answers: {
+        Row: {
+          created_at: string
+          id: string
+          is_correct: boolean
+          match_id: string
+          participant_id: string
+          points: number
+          question_id: string
+          response_ms: number
+          selected_index: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_correct: boolean
+          match_id: string
+          participant_id: string
+          points: number
+          question_id: string
+          response_ms: number
+          selected_index: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_correct?: boolean
+          match_id?: string
+          participant_id?: string
+          points?: number
+          question_id?: string
+          response_ms?: number
+          selected_index?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_show_answers_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_show_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_show_answers_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_show_participants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_show_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_show_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_show_matches: {
+        Row: {
+          category: string
+          created_at: string
+          current_question_index: number
+          difficulty: string
+          finished_at: string | null
+          host_id: string | null
+          id: string
+          mode: string
+          pin: string | null
+          question_ids: string[]
+          question_started_at: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          current_question_index?: number
+          difficulty: string
+          finished_at?: string | null
+          host_id?: string | null
+          id?: string
+          mode: string
+          pin?: string | null
+          question_ids: string[]
+          question_started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          current_question_index?: number
+          difficulty?: string
+          finished_at?: string | null
+          host_id?: string | null
+          id?: string
+          mode?: string
+          pin?: string | null
+          question_ids?: string[]
+          question_started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      quiz_show_participants: {
+        Row: {
+          best_streak: number
+          correct_answers: number
+          finished_at: string | null
+          id: string
+          joined_at: string
+          match_id: string
+          nickname: string
+          nickname_key: string
+          score: number
+          streak: number
+          token_hash: string
+        }
+        Insert: {
+          best_streak?: number
+          correct_answers?: number
+          finished_at?: string | null
+          id?: string
+          joined_at?: string
+          match_id: string
+          nickname: string
+          nickname_key: string
+          score?: number
+          streak?: number
+          token_hash: string
+        }
+        Update: {
+          best_streak?: number
+          correct_answers?: number
+          finished_at?: string | null
+          id?: string
+          joined_at?: string
+          match_id?: string
+          nickname?: string
+          nickname_key?: string
+          score?: number
+          streak?: number
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_show_participants_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_show_matches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_show_questions: {
+        Row: {
+          active: boolean
+          category: string
+          correct_index: number
+          created_at: string
+          created_by: string | null
+          difficulty: string
+          explanation: string
+          id: string
+          image_url: string | null
+          options: string[]
+          prompt: string
+          reference: string
+          time_limit: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          category: string
+          correct_index: number
+          created_at?: string
+          created_by?: string | null
+          difficulty: string
+          explanation: string
+          id?: string
+          image_url?: string | null
+          options: string[]
+          prompt: string
+          reference: string
+          time_limit?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          category?: string
+          correct_index?: number
+          created_at?: string
+          created_by?: string | null
+          difficulty?: string
+          explanation?: string
+          id?: string
+          image_url?: string | null
+          options?: string[]
+          prompt?: string
+          reference?: string
+          time_limit?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       sermon_polls: {
         Row: {
           closes_at: string
@@ -1100,6 +1307,15 @@ export type Database = {
       }
       is_pastor: { Args: never; Returns: boolean }
       is_pastoral_identity: { Args: never; Returns: boolean }
+      quiz_show_advance_match: { Args: { p_match_id: string }; Returns: Json }
+      quiz_show_submit_answer: {
+        Args: {
+          p_participant_id: string
+          p_selected_index: number
+          p_token_hash: string
+        }
+        Returns: Json
+      }
       record_page_visit: { Args: { _path: string }; Returns: undefined }
       replace_sermon_poll_option: {
         Args: { p_index: number; p_poll: string; p_theme: string }

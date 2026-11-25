@@ -36,6 +36,7 @@ import { Route as PlanosBiblicosRouteImport } from './routes/planos-biblicos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProgramacaoRouteImport } from './routes/programacao'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
+import { Route as QuizShowRouteImport } from './routes/quiz-show'
 import { Route as RecadosRouteImport } from './routes/recados'
 import { Route as RedesSociaisRouteImport } from './routes/redes-sociais'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -185,6 +186,11 @@ const QuemSomosRoute = QuemSomosRouteImport.update({
   path: '/quem-somos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizShowRoute = QuizShowRouteImport.update({
+  id: '/quiz-show',
+  path: '/quiz-show',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecadosRoute = RecadosRouteImport.update({
   id: '/recados',
   path: '/recados',
@@ -287,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
+  '/quiz-show': typeof QuizShowRoute
   '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -329,6 +336,7 @@ export interface FileRoutesByTo {
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
+  '/quiz-show': typeof QuizShowRoute
   '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -373,6 +381,7 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/programacao': typeof ProgramacaoRoute
   '/quem-somos': typeof QuemSomosRoute
+  '/quiz-show': typeof QuizShowRoute
   '/recados': typeof RecadosRoute
   '/redes-sociais': typeof RedesSociaisRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -417,6 +426,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
+    | '/quiz-show'
     | '/recados'
     | '/redes-sociais'
     | '/reset-password'
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
+    | '/quiz-show'
     | '/recados'
     | '/redes-sociais'
     | '/reset-password'
@@ -502,6 +513,7 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/programacao'
     | '/quem-somos'
+    | '/quiz-show'
     | '/recados'
     | '/redes-sociais'
     | '/reset-password'
@@ -546,6 +558,7 @@ export interface RootRouteChildren {
   PrivacidadeRoute: typeof PrivacidadeRoute
   ProgramacaoRoute: typeof ProgramacaoRoute
   QuemSomosRoute: typeof QuemSomosRoute
+  QuizShowRoute: typeof QuizShowRoute
   RecadosRoute: typeof RecadosRoute
   RedesSociaisRoute: typeof RedesSociaisRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -750,6 +763,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuemSomosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz-show': {
+      id: '/quiz-show'
+      path: '/quiz-show'
+      fullPath: '/quiz-show'
+      preLoaderRoute: typeof QuizShowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recados': {
       id: '/recados'
       path: '/recados'
@@ -894,6 +914,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacidadeRoute: PrivacidadeRoute,
   ProgramacaoRoute: ProgramacaoRoute,
   QuemSomosRoute: QuemSomosRoute,
+  QuizShowRoute: QuizShowRoute,
   RecadosRoute: RecadosRoute,
   RedesSociaisRoute: RedesSociaisRoute,
   ResetPasswordRoute: ResetPasswordRoute,

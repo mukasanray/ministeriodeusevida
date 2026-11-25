@@ -1,5 +1,13 @@
 # Ministério Deus é Vida
 
+## Quiz Show — Desafio Bíblico — 25/11/2026
+- [ ] Acrescentar a terceira opção independente sem modificar o Quiz Bíblico nem o Espaço Kids existentes.
+- [ ] Implementar partida individual com categorias, dificuldades, cronômetro, pontos, explicações, medalhas, histórico e ranking.
+- [ ] Implementar salas multiplayer por PIN, participação por apelido, sincronização, pontuação validada no servidor e pódio.
+- [ ] Acrescentar gestão pastoral própria de perguntas, categorias e partidas, preservando permissões e painéis existentes.
+- [ ] Testar regressões, persistência, permissões, PIN, tempo real e apresentação em computador, tablet e celular.
+- [x] Confirmado: todas as novas implementações e cores, inclusive o vermelho das alternativas, ficam somente na nova seção Quiz Show.
+
 ## Décima primeira imagem do banner — 24/11/2026
 - [x] Incluir a arte "Campanha da Semente — 365 dias de semear" como décima primeira imagem do banner interativo, na última posição da sequência.
 - [x] Navegação conferida no navegador: contador 11 de 11 pela seta anterior, arte carregada por inteiro (1599×583 exibida a 1200×439, proporção preservada, sem cortes nem barras), sem rolagem horizontal em 1280 e 390px. Duzentos e setenta e quatro testes e compilação aprovados.
