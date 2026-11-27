@@ -2,6 +2,8 @@ import { createServerFn } from '@tanstack/react-start';
 import { setResponseHeader } from '@tanstack/react-start/server';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '@/integrations/supabase/types';
 import {
   quizShowAnswerSchema,
   quizShowCredentialSchema,
@@ -12,7 +14,7 @@ import {
 } from './quiz-show';
 
 function noStore() { setResponseHeader('Cache-Control', 'no-store'); }
-async function assertPastor(supabase: { rpc: (fn: string) => Promise<{ data: unknown; error: unknown }> }) {
+async function assertPastor(supabase: SupabaseClient<Database>) {
   const access = await supabase.rpc('is_pastor');
   if (access.error || !access.data) throw new Error('Acesso pastoral exige autorização e verificação em duas etapas.');
 }

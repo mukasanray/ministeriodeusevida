@@ -13,6 +13,8 @@ import {
   questionsByLevel, scoreForAnswer, wonPrize, formatScore, medalForScore,
 } from '@/lib/bible-fun';
 import { KidsZone } from './kids-games';
+import { Link } from '@tanstack/react-router';
+import { Gamepad2 } from 'lucide-react';
 
 type Tab = 'quiz' | 'kids';
 
@@ -30,6 +32,7 @@ export function BibleFun() {
         <div className="bible-fun-tabs" role="tablist" aria-label="Atividades">
           <button role="tab" aria-selected={tab === 'quiz'} className="bible-fun-tab" data-active={tab === 'quiz'} onClick={() => setTab('quiz')}><Sparkles />Quiz Bíblico</button>
           <button role="tab" aria-selected={tab === 'kids'} className="bible-fun-tab" data-active={tab === 'kids'} onClick={() => setTab('kids')}><Baby />Espaço Kids</button>
+          <Link to="/quiz-show" className="qs-entry"><Gamepad2 />Quiz Show — Desafio Bíblico</Link>
         </div>
         {tab === 'quiz' ? <QuizGame soundEnabled={quizSoundEnabled} setSoundEnabled={setQuizSoundEnabled} /> : <KidsZone />}
       </div>
