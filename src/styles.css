@@ -861,6 +861,8 @@ section.weekly-voting .container-site { width: min(980px, calc(100% - 80px)); }
 .mini-donation p { margin:0; font-size:13px; line-height:1.55; color:var(--muted-foreground); }
 .mini-donation p b { color:var(--foreground); }
 .mini-donation code { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:4px; background:var(--accent); color:var(--foreground); font-size:14px; overflow-wrap:anywhere; }
+.mini-donation code b { color:var(--gold-deep); }
+.contribution-key b { color:var(--gold-deep); }
 .mini-donation > span { font-size:12px; line-height:1.5; }
 @media(max-width:800px) { .mini-donation-launcher { width:50px; height:50px; } .weekly-voting-bar { gap:12px; } }
 .weekly-theme-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 20px 0; }

@@ -17,7 +17,7 @@ describe('Mini dízimos e ofertas', () => {
 
     expect(screen.getByRole('dialog')).toBeTruthy();
     expect(screen.getByText('MINISTERIO DEUS E VIDA')).toBeTruthy();
-    expect(screen.getByLabelText('Chave PIX').textContent).toBe('12664732000165');
+    expect(screen.getByLabelText('Chave PIX').textContent).toBe('CNPJ: 12664732000165');
     fireEvent.click(screen.getByRole('button', { name: 'Copiar chave PIX' }));
 
     await waitFor(() => expect(writeText).toHaveBeenCalledWith('12664732000165'));

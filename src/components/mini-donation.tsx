@@ -55,7 +55,9 @@ export function MiniDonation({ payment }: { payment: ContributionData }) {
               Confira o favorecido no seu banco antes de confirmar: <b>{payment.recipient}</b>
             </p>
           )}
-          <code aria-label="Chave PIX">{payment.pix}</code>
+          <code aria-label="Chave PIX">
+            <b>CNPJ:</b> {payment.pix}
+          </code>
           <Button type="button" size="sm" onClick={copyPix}>
             {copyState === 'copied' ? <Check /> : <Copy />}
             {copyState === 'copied' ? 'Chave PIX copiada' : 'Copiar chave PIX'}
