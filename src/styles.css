@@ -933,7 +933,7 @@ section.weekly-voting .container-site { width: min(980px, calc(100% - 80px)); }
 .qs-cat { font-size:12px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--qs-purple); margin:0; }
 .qs-question { font-size:clamp(20px,3.5vw,28px)!important; line-height:1.25; margin:8px 0 18px; }
 .qs-image { max-height:240px; margin:0 auto 16px; border-radius:14px; }
-.qs-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.qs-options { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; } @media (max-width:560px){ .qs-options { grid-template-columns:1fr; } }
 .qs-option { display:flex; gap:12px; align-items:center; text-align:left; min-height:72px; padding:16px; border:0; border-radius:16px; color:var(--qs-on); font-weight:700; font-size:17px; cursor:pointer; box-shadow:0 6px 0 var(--qs-ink); transition:transform .12s, opacity .2s; }
 .qs-option span { font-size:22px; }
 .qs-option:not(:disabled):hover { transform:translateY(-2px); }

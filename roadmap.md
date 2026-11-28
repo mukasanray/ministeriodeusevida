@@ -1,11 +1,12 @@
 # Ministério Deus é Vida
 
 ## Quiz Show — Desafio Bíblico — 25/11/2026
-- [ ] Acrescentar a terceira opção independente sem modificar o Quiz Bíblico nem o Espaço Kids existentes.
-- [ ] Implementar partida individual com categorias, dificuldades, cronômetro, pontos, explicações, medalhas, histórico e ranking.
-- [ ] Implementar salas multiplayer por PIN, participação por apelido, sincronização, pontuação validada no servidor e pódio.
-- [ ] Acrescentar gestão pastoral própria de perguntas, categorias e partidas, preservando permissões e painéis existentes.
-- [ ] Testar regressões, persistência, permissões, PIN, tempo real e apresentação em computador, tablet e celular.
+- [x] Acrescentar a terceira opção independente sem modificar o Quiz Bíblico nem o Espaço Kids existentes.
+- [x] Implementar partida individual com categorias, dificuldades, cronômetro, pontos, explicações, medalhas, histórico e ranking.
+- [x] Implementar salas multiplayer por PIN, participação por apelido, sincronização, pontuação validada no servidor e pódio.
+- [x] Acrescentar gestão pastoral própria de perguntas, categorias e partidas, preservando permissões e painéis existentes.
+- [x] Partida individual testada no navegador (1280/390px): resposta validada no servidor, pontos, explicação, sem rolagem lateral nem erros.
+- [ ] Testar sala por PIN ao vivo e gestão de perguntas — depende de sessão pastoral com autenticador.
 - [x] Confirmado: todas as novas implementações e cores, inclusive o vermelho das alternativas, ficam somente na nova seção Quiz Show.
 
 ## Décima primeira imagem do banner — 24/11/2026
