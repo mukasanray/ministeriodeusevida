@@ -18,7 +18,7 @@ import bencaos from '@/assets/banner-bencaos-abundancia.jpg.asset.json';
 import doacaoPix from '@/assets/banner-doacao-pix-qr.jpg.asset.json';
 import possoOrar from '@/assets/banner-posso-orar-voce.jpg.asset.json';
 import roshHashana from '@/assets/rosh-hashana-5787.jpg.asset.json';
-import campanhaSemente from '@/assets/banner-campanha-semente-365.jpg.asset.json';
+import isaqueDeserto from '@/assets/isaque-prosperou-deserto.jpeg.asset.json';
 export function HomeHighlights(){
  const {data}=useSuspenseQuery(publicMinistryOptions);
  const principal=data.content.find(x=>x.kind==='campanha'&&x.image_url);
@@ -38,7 +38,7 @@ export function HomeHighlights(){
   {image:doacaoPix.url,title:'Faça sua doação — QR Code e chave PIX oficiais da Igreja'},
   {image:possoOrar.url,title:'Posso orar por você? — Orai uns pelos outros, Tiago 5:16'},
   {image:roshHashana.url,title:'Rosh Hashaná 5787 — O Ano da Espada e da Coroa'},
-  {image:campanhaSemente.url,title:'Campanha da Semente — 365 dias de semear: Isaque semeou na pior terra e no pior período e colheu cem vezes mais'},
+  {image:isaqueDeserto.url,title:'Como Isaque prosperou no deserto — Eu vou prosperar. Isaque semeou na pior terra e no pior período e colheu cem vezes mais'},
  ];
  useEffect(()=>{
   if(paused||interacting||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
