@@ -52,3 +52,4 @@
 - Weekly sermon polls are created once per São Paulo week by the idempotent ensure_weekly_sermon_poll RPC from pastor-approved active themes (least recently used first); live option swaps go through the pastoral replace RPC, which discards that option's votes, and finished polls stay immutable history.
 - Service rotation uses immutable Cloud revisions and date-based occurrence identities; resolve each occurrence against its effective revision so future edits never rewrite past schedules. Pastoral saves are serialized and reject stale revisions.
 - The donation launcher retains a sized layout anchor and follows the viewport after passing the sticky header; this preserves its initial position without constraining scrolling to the voting section.
+- Quiz Show room codes use an unchanged text access_code with a digest-based active-room unique index; this supports long custom codes without B-tree text-size limits while retaining legacy pin constraints for compatibility.

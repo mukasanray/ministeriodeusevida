@@ -9,7 +9,7 @@ import {
   startQuizShowIndividual, submitQuizShowAnswer,
 } from '@/lib/quiz-show.functions';
 import {
-  QUIZ_SHOW_CATEGORIES, QUIZ_SHOW_DIFFICULTY_LABELS, quizShowAchievements, quizShowMedal,
+  QUIZ_SHOW_CATEGORIES, QUIZ_SHOW_DIFFICULTY_LABELS, quizShowAchievements, quizShowMedal, quizShowJoinSchema,
   quizShowRemainingSeconds, type QuizShowAnswerResult, type QuizShowCredential, type QuizShowState,
 } from '@/lib/quiz-show';
 
@@ -68,7 +68,7 @@ export function QuizShow() {
     const f = new FormData(e.currentTarget); setBusy(true); setError('');
     try {
       const r = mode === 'pin'
-        ? await join({ data: { pin: String(f.get('pin') ?? ''), nickname: String(f.get('nickname') ?? '') } })
+        ? await join({ data: quizShowJoinSchema.parse({ pin: String(f.get('pin') ?? ''), nickname: String(f.get('nickname') ?? '') }) })
         : await start({ data: { nickname: String(f.get('nickname') ?? ''), category: String(f.get('category')) as never, difficulty: String(f.get('difficulty')) as never } });
       lastIndex.current = r.state.currentQuestionIndex; setCredential(r.credential); setState(r.state); setResult(null);
     } catch (err) { setError(err instanceof Error ? err.message : 'Não foi possível começar.'); }
@@ -108,7 +108,7 @@ export function QuizShow() {
           ) : (
             <form className="qs-card" onSubmit={begin}>
               <h2>{mode === 'pin' ? 'Entrar em uma partida' : 'Desafio individual'}</h2>
-              {mode === 'pin' && <label className="qs-field">PIN da partida<input name="pin" inputMode="numeric" pattern="\d{6}" maxLength={6} required placeholder="000000" /></label>}
+              {mode === 'pin' && <label className="qs-field">PIN da partida<input name="pin" type="text" required autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Código da partida" /></label>}
               <label className="qs-field">Apelido<input name="nickname" required minLength={2} maxLength={24} placeholder="Como quer aparecer?" /></label>
               <p className="qs-hint">Use apenas um apelido. Não informe nome completo, telefone ou outros dados pessoais.</p>
               {mode === 'individual' && <>

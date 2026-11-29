@@ -16,7 +16,7 @@ export const QUIZ_SHOW_DIFFICULTIES = ['facil', 'medio', 'dificil'] as const;
 export const quizShowCategorySchema = z.enum([...QUIZ_SHOW_CATEGORIES, 'todas']);
 export const quizShowDifficultySchema = z.enum(['todas', ...QUIZ_SHOW_DIFFICULTIES]);
 export const quizShowNicknameSchema = z.string().trim().min(2, 'Use pelo menos 2 caracteres.').max(24, 'Use até 24 caracteres.').regex(/^[\p{L}\p{N} ._'-]+$/u, 'Use somente letras, números, espaços e sinais simples.');
-export const quizShowPinSchema = z.string().trim().regex(/^\d{6}$/, 'O PIN tem 6 números.');
+export const quizShowPinSchema = z.string().refine(value => value.length > 0, 'Informe o PIN da partida.');
 export const quizShowTokenSchema = z.string().min(32).max(128);
 export const quizShowCredentialSchema = z.object({
   matchId: z.string().uuid(),
@@ -32,6 +32,7 @@ export const quizShowIndividualSchema = z.object({
 export const quizShowJoinSchema = z.object({ pin: quizShowPinSchema, nickname: quizShowNicknameSchema });
 export const quizShowAnswerSchema = quizShowCredentialSchema.extend({ selectedIndex: z.number().int().min(0).max(3) });
 export const quizShowMatchSchema = z.object({
+  pin: quizShowPinSchema,
   category: quizShowCategorySchema,
   difficulty: quizShowDifficultySchema,
   questionCount: z.number().int().min(1).max(20).default(8),

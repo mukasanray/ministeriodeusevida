@@ -5,7 +5,7 @@ import {
   createQuizShowMatch, deleteQuizShowQuestion, getQuizShowHostState, listQuizShowMatches,
   listQuizShowQuestions, mutateQuizShowMatch, saveQuizShowQuestion,
 } from '@/lib/quiz-show.functions';
-import { QUIZ_SHOW_CATEGORIES, QUIZ_SHOW_DIFFICULTIES, QUIZ_SHOW_DIFFICULTY_LABELS, type QuizShowState } from '@/lib/quiz-show';
+import { QUIZ_SHOW_CATEGORIES, QUIZ_SHOW_DIFFICULTIES, QUIZ_SHOW_DIFFICULTY_LABELS, quizShowMatchSchema, type QuizShowState } from '@/lib/quiz-show';
 import { Players, Podium, useQuizShowRealtime } from './quiz-show';
 import { Button } from './ui/button';
 
@@ -61,13 +61,14 @@ function MatchHost({ report }: { report: (s: string) => void }) {
   useQuizShowRealtime(state && state.status !== 'finished' ? state.matchId : null, () => { void reload(); });
   async function run(fn: () => Promise<QuizShowState>) { if (busy) return; setBusy(true); try { setState(await fn()); void history.refetch(); } catch (err) { report(err instanceof Error ? err.message : 'Falha na partida.'); } finally { setBusy(false); } }
   return <section className="form-panel max-w-2xl"><h2>Partidas ao vivo com PIN</h2>
-    {!state ? <form onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); void run(() => create({ data: { category: String(f.get('category')) as never, difficulty: String(f.get('difficulty')) as never, questionCount: Number(f.get('count')) } })); }}>
+    {!state ? <form onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); const parsed = quizShowMatchSchema.safeParse({ pin: String(f.get('pin') ?? ''), category: String(f.get('category')), difficulty: String(f.get('difficulty')), questionCount: Number(f.get('count')) }); if (!parsed.success) { report(parsed.error.issues[0]?.message ?? 'Confira os dados da partida.'); return; } void run(() => create({ data: parsed.data })); }}>
+      <div className="form-field"><label htmlFor="quiz-show-host-pin">PIN da partida</label><input id="quiz-show-host-pin" name="pin" type="text" className="field-input" required autoCapitalize="none" autoCorrect="off" spellCheck={false} /></div>
       <div className="form-field"><label>Categoria</label><select name="category" className="field-input"><option value="todas">Todas</option>{QUIZ_SHOW_CATEGORIES.map(c => <option key={c}>{c}</option>)}</select></div>
       <div className="form-field"><label>Dificuldade</label><select name="difficulty" className="field-input">{Object.entries(QUIZ_SHOW_DIFFICULTY_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
       <div className="form-field"><label>Número de perguntas</label><input name="count" type="number" min={1} max={20} defaultValue={8} className="field-input" /></div>
       <Button type="submit" className="mt-5" disabled={busy}>Criar partida</Button>
     </form> : <div>
-      <p className="text-3xl font-bold tracking-widest">PIN: {state.pin}</p>
+      <p className="text-3xl font-bold break-all whitespace-pre-wrap">PIN: {state.pin}</p>
       <p>Situação: {state.status === 'waiting' ? 'Aguardando participantes' : state.status === 'active' ? `Pergunta ${state.currentQuestionIndex + 1} de ${state.totalQuestions}` : 'Encerrada'}</p>
       {state.question && state.status === 'active' && <p className="mt-2"><strong>{state.question.prompt}</strong></p>}
       <div className="flex flex-wrap gap-3 my-4">

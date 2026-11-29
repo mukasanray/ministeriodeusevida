@@ -65,7 +65,7 @@ async function buildState(match: Match, participant: Participant | null): Promis
     matchId: match.id,
     participantId: participant?.id ?? null,
     mode: match.mode as 'individual' | 'multiplayer',
-    pin: match.pin,
+    pin: match.access_code,
     status: match.status as QuizShowState['status'],
     category: match.category,
     difficulty: match.difficulty,
@@ -122,7 +122,7 @@ export async function createIndividual(input: QuizShowIndividualInput) {
 }
 
 export async function joinMultiplayer(input: { pin: string; nickname: string }) {
-  const { data: match, error } = await supabaseAdmin.from('quiz_show_matches').select('*').eq('pin', input.pin).eq('mode', 'multiplayer').eq('status', 'waiting').maybeSingle();
+  const { data: match, error } = await supabaseAdmin.from('quiz_show_matches').select('*').eq('access_code', input.pin).eq('mode', 'multiplayer').eq('status', 'waiting').maybeSingle();
   if (error || !match) throw new Error('PIN não encontrado ou partida já iniciada.');
   const token = newToken();
   const { data: participant, error: participantError } = await supabaseAdmin.from('quiz_show_participants').insert({
@@ -211,10 +211,11 @@ export async function createMultiplayer(userId: string, input: QuizShowMatchInpu
   for (let attempt = 0; attempt < 6 && !match; attempt += 1) {
     const pin = String(randomInt(100000, 1000000));
     const { data, error } = await supabaseAdmin.from('quiz_show_matches').insert({
-      mode: 'multiplayer', pin, host_id: userId, category: input.category, difficulty: input.difficulty,
+      mode: 'multiplayer', pin, access_code: input.pin, host_id: userId, category: input.category, difficulty: input.difficulty,
       question_ids: questionIds, status: 'waiting', current_question_index: 0,
     }).select('*').single();
     if (!error) match = data;
+    else if (error.code === '23505' && error.message.includes('quiz_show_active_access_code_unique')) throw new Error('Esse PIN já está em uso em uma partida não encerrada. Escolha outro código.');
     else if (error.code !== '23505') throw new Error('Não foi possível criar a sala.');
   }
   if (!match) throw new Error('Não foi possível reservar um PIN. Tente novamente.');
@@ -230,9 +231,9 @@ export async function getHostState(userId: string, matchId: string) {
   return buildState(await ownedMatch(userId, matchId), null);
 }
 export async function listMultiplayer(userId: string) {
-  const { data, error } = await supabaseAdmin.from('quiz_show_matches').select('id,pin,status,category,difficulty,created_at,question_ids').eq('host_id', userId).eq('mode', 'multiplayer').order('created_at', { ascending: false }).limit(30);
+  const { data, error } = await supabaseAdmin.from('quiz_show_matches').select('id,access_code,status,category,difficulty,created_at,question_ids').eq('host_id', userId).eq('mode', 'multiplayer').order('created_at', { ascending: false }).limit(30);
   if (error) throw new Error('Não foi possível carregar as partidas.');
-  return data;
+  return (data ?? []).map(({ access_code, ...match }) => ({ ...match, pin: access_code }));
 }
 export async function mutateMultiplayer(userId: string, matchId: string, action: 'start' | 'advance' | 'finish') {
   await ownedMatch(userId, matchId);

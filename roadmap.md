@@ -1,5 +1,10 @@
 # Ministério Deus é Vida
 
+## PIN personalizado do Quiz Show — 29/11/2026
+- [x] Permitir códigos personalizados idênticos na criação, armazenamento e entrada, sem máscaras ou limites de digitação.
+- [x] Verificar exemplos e preservação exata em 15 testes; unicidade confirmada no banco; mensagem de código inexistente testada no navegador em computador e celular.
+- [ ] Validar criação e entrada de sala real com código personalizado — depende de sessão pastoral autorizada com autenticador; a sessão disponível não corresponde à identidade pastoral protegida.
+
 ## Quiz Show — Desafio Bíblico — 25/11/2026
 - [x] Acrescentar a terceira opção independente sem modificar o Quiz Bíblico nem o Espaço Kids existentes.
 - [x] Implementar partida individual com categorias, dificuldades, cronômetro, pontos, explicações, medalhas, histórico e ranking.

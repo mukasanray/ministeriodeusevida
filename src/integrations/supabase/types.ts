@@ -856,6 +856,7 @@ export type Database = {
       }
       quiz_show_matches: {
         Row: {
+          access_code: string | null
           category: string
           created_at: string
           current_question_index: number
@@ -871,6 +872,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          access_code?: string | null
           category: string
           created_at?: string
           current_question_index?: number
@@ -886,6 +888,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          access_code?: string | null
           category?: string
           created_at?: string
           current_question_index?: number
@@ -1307,6 +1310,7 @@ export type Database = {
       }
       is_pastor: { Args: never; Returns: boolean }
       is_pastoral_identity: { Args: never; Returns: boolean }
+      quiz_show_access_code_hash: { Args: { code: string }; Returns: string }
       quiz_show_advance_match: { Args: { p_match_id: string }; Returns: Json }
       quiz_show_submit_answer: {
         Args: {

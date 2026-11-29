@@ -190,6 +190,13 @@
       "when": 1795566857399,
       "tag": "0026_create_quiz_show_module",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795919971899,
+      "tag": "0027_quiz_show_custom_access_codes",
+      "breakpoints": true
     }
   ]
 }
