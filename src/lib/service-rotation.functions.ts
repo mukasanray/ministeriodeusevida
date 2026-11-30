@@ -9,7 +9,7 @@ export const getRotationEditorAccess=createServerFn({method:'GET'}).middleware([
  const a=await context.supabase.rpc('is_pastor');return {allowed:!a.error&&a.data===true};
 });
 export const savePermanentRotation=createServerFn({method:'POST'}).middleware([requireSupabaseAuth])
- .inputValidator((v:unknown)=>z.object({expected:z.string().uuid(),config:serviceRotationSchema}).parse(v))
+ .inputValidator((v:unknown)=>z.object({expected:z.string().uuid().nullable(),config:serviceRotationSchema}).parse(v))
  .handler(async({context,data})=>{
   setResponseHeader('Cache-Control','no-store');
   const a=await context.supabase.rpc('is_pastor');if(a.error||!a.data)throw new Error('Acesso pastoral com autenticador necessário.');

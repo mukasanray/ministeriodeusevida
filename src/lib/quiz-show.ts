@@ -16,7 +16,7 @@ export const QUIZ_SHOW_DIFFICULTIES = ['facil', 'medio', 'dificil'] as const;
 export const quizShowCategorySchema = z.enum([...QUIZ_SHOW_CATEGORIES, 'todas']);
 export const quizShowDifficultySchema = z.enum(['todas', ...QUIZ_SHOW_DIFFICULTIES]);
 export const quizShowNicknameSchema = z.string().trim().min(2, 'Use pelo menos 2 caracteres.').max(24, 'Use até 24 caracteres.').regex(/^[\p{L}\p{N} ._'-]+$/u, 'Use somente letras, números, espaços e sinais simples.');
-export const quizShowPinSchema = z.string().refine(value => value.length > 0, 'Informe o PIN da partida.');
+export const quizShowPinSchema = z.string().min(1, 'Informe o PIN da partida.').max(256, 'O PIN aceita até 256 caracteres.');
 export const quizShowTokenSchema = z.string().min(32).max(128);
 export const quizShowCredentialSchema = z.object({
   matchId: z.string().uuid(),
@@ -32,11 +32,28 @@ export const quizShowIndividualSchema = z.object({
 export const quizShowJoinSchema = z.object({ pin: quizShowPinSchema, nickname: quizShowNicknameSchema });
 export const quizShowAnswerSchema = quizShowCredentialSchema.extend({ selectedIndex: z.number().int().min(0).max(3) });
 export const quizShowMatchSchema = z.object({
+  id: z.string().uuid().optional(),
   pin: quizShowPinSchema,
   category: quizShowCategorySchema,
   difficulty: quizShowDifficultySchema,
   questionCount: z.number().int().min(1).max(20).default(8),
-});
+  questionIds: z.array(z.string().uuid()).max(20).default([]),
+  responseSeconds: z.number().int().min(5).max(120).default(20),
+  allowLateJoin: z.boolean().default(false),
+}).refine(v => new Set(v.questionIds).size === v.questionIds.length, 'Não repita perguntas na rodada.');
+export const quizShowActionSchema = z.enum(['open', 'start', 'advance', 'pause', 'resume', 'finish', 'remove']);
+export type QuizShowAction = z.infer<typeof quizShowActionSchema>;
+export const QUIZ_SHOW_STATUS_LABELS: Record<QuizShowState['status'], string> = {
+  draft: 'Rodada em configuração', waiting: 'Aguardando participantes', active: 'Partida em andamento', paused: 'Partida pausada', finished: 'Partida finalizada',
+};
+
+export function quizShowEntryError(status: string, allowLateJoin: boolean) {
+  if (status === 'draft') return 'Sala ainda não aberta pela liderança.';
+  if (status === 'paused') return 'Sala pausada. Aguarde a liderança retomar a partida.';
+  if (status === 'finished') return 'Partida finalizada. Novas entradas não são permitidas.';
+  if (status === 'active' && !allowLateJoin) return 'Partida em andamento sem novas entradas permitidas.';
+  return null;
+}
 export const quizShowQuestionSchema = z.object({
   id: z.string().uuid().optional(),
   category: z.enum(QUIZ_SHOW_CATEGORIES),
@@ -86,12 +103,17 @@ export interface QuizShowState {
   participantId: string | null;
   mode: 'individual' | 'multiplayer';
   pin: string | null;
-  status: 'waiting' | 'active' | 'finished';
+  status: 'draft' | 'waiting' | 'active' | 'paused' | 'finished';
   category: string;
   difficulty: string;
   currentQuestionIndex: number;
   totalQuestions: number;
   questionStartedAt: string | null;
+  pausedAt?: string | null;
+  responseSeconds?: number | null;
+  allowLateJoin?: boolean;
+  questionIds?: string[];
+  roundQuestions?: {id:string;prompt:string;category:string}[];
   serverTime: string;
   question: QuizShowPublicQuestion | null;
   answered: boolean;

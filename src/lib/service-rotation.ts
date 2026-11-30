@@ -43,3 +43,8 @@ export function rotationWindow(revisions:RotationRevision[],now:Date,historyWeek
  return {current,next:rows.find(s=>Date.parse(s.at)>now.getTime()),upcoming:rows.filter(s=>s.weekStart>=current),history:rows.filter(s=>Date.parse(s.at)<=now.getTime())};
 }
 export function futureRotation(config:ServiceRotationConfig,now:Date){return {...config,overrides:config.overrides.filter(o=>Date.parse(o.originalAt)>now.getTime()&&Date.parse(o.at)>now.getTime())};}
+
+// The fallback is a preview, not a pastor-published revision.
+export function rotationForDisplay(revisions:RotationRevision[]){
+ return revisions.length?revisions:[{id:'unpublished-preview',effective_at:`${initialServiceRotation.anchor}T00:00:00-03:00`,config:initialServiceRotation}];
+}

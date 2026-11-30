@@ -857,6 +857,7 @@ export type Database = {
       quiz_show_matches: {
         Row: {
           access_code: string | null
+          allow_late_join: boolean
           category: string
           created_at: string
           current_question_index: number
@@ -865,14 +866,18 @@ export type Database = {
           host_id: string | null
           id: string
           mode: string
+          paused_at: string | null
           pin: string | null
           question_ids: string[]
+          question_snapshots: Json | null
           question_started_at: string | null
+          response_seconds: number | null
           status: string
           updated_at: string
         }
         Insert: {
           access_code?: string | null
+          allow_late_join?: boolean
           category: string
           created_at?: string
           current_question_index?: number
@@ -881,14 +886,18 @@ export type Database = {
           host_id?: string | null
           id?: string
           mode: string
+          paused_at?: string | null
           pin?: string | null
           question_ids: string[]
+          question_snapshots?: Json | null
           question_started_at?: string | null
+          response_seconds?: number | null
           status?: string
           updated_at?: string
         }
         Update: {
           access_code?: string | null
+          allow_late_join?: boolean
           category?: string
           created_at?: string
           current_question_index?: number
@@ -897,9 +906,12 @@ export type Database = {
           host_id?: string | null
           id?: string
           mode?: string
+          paused_at?: string | null
           pin?: string | null
           question_ids?: string[]
+          question_snapshots?: Json | null
           question_started_at?: string | null
+          response_seconds?: number | null
           status?: string
           updated_at?: string
         }
@@ -910,40 +922,55 @@ export type Database = {
           best_streak: number
           correct_answers: number
           finished_at: string | null
+          guest_key: string | null
           id: string
           joined_at: string
+          last_seen_at: string
+          left_at: string | null
           match_id: string
           nickname: string
           nickname_key: string
+          removed_at: string | null
           score: number
           streak: number
           token_hash: string
+          user_id: string | null
         }
         Insert: {
           best_streak?: number
           correct_answers?: number
           finished_at?: string | null
+          guest_key?: string | null
           id?: string
           joined_at?: string
+          last_seen_at?: string
+          left_at?: string | null
           match_id: string
           nickname: string
           nickname_key: string
+          removed_at?: string | null
           score?: number
           streak?: number
           token_hash: string
+          user_id?: string | null
         }
         Update: {
           best_streak?: number
           correct_answers?: number
           finished_at?: string | null
+          guest_key?: string | null
           id?: string
           joined_at?: string
+          last_seen_at?: string
+          left_at?: string | null
           match_id?: string
           nickname?: string
           nickname_key?: string
+          removed_at?: string | null
           score?: number
           streak?: number
           token_hash?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -1312,6 +1339,33 @@ export type Database = {
       is_pastoral_identity: { Args: never; Returns: boolean }
       quiz_show_access_code_hash: { Args: { code: string }; Returns: string }
       quiz_show_advance_match: { Args: { p_match_id: string }; Returns: Json }
+      quiz_show_control: {
+        Args: {
+          p_action: string
+          p_match_id: string
+          p_participant_id?: string
+        }
+        Returns: undefined
+      }
+      quiz_show_join: {
+        Args: {
+          p_guest_key: string
+          p_match_id: string
+          p_nickname: string
+          p_nickname_key: string
+          p_token_hash: string
+          p_user_id: string
+        }
+        Returns: string
+      }
+      quiz_show_leave: {
+        Args: { p_participant_id: string; p_token_hash: string }
+        Returns: undefined
+      }
+      quiz_show_save_round: {
+        Args: { p_config: Json; p_id: string }
+        Returns: string
+      }
       quiz_show_submit_answer: {
         Args: {
           p_participant_id: string

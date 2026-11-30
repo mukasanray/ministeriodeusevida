@@ -6,7 +6,7 @@ import { pollPercentages, type PollInput } from '@/lib/weekly-participation';
 import { Button } from './ui/button';
 import { Plus,Pencil,Trash2,Save } from 'lucide-react';
 import { LiveNotificationAdmin } from './live-notifications';
-import { ServiceRotation } from './weekly-participation';
+import { ServiceRotation } from './service-rotation';
 export function WeeklyAdmin(){
  const get=useServerFn(getMyPolls),save=useServerFn(saveSermonPoll),remove=useServerFn(deleteSermonPoll),qc=useQueryClient();
  const rows=useQuery({queryKey:['pastor-polls'],queryFn:()=>get()});

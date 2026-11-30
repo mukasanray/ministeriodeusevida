@@ -1,8 +1,10 @@
 import { createHash, randomBytes, randomInt } from 'node:crypto';
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import {
   normalizeQuizShowNickname,
+  type QuizShowAction,
   type QuizShowAnswerResult,
   type QuizShowCredential,
   type QuizShowIndividualInput,
@@ -23,7 +25,8 @@ function shuffle<T>(items: T[]) {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index -= 1) {
     const other = randomInt(index + 1);
-    [result[index], result[other]] = [result[other]!, result[index]!];
+    const a=result[index], b=result[other];
+    if(a!==undefined && b!==undefined){result[index]=b;result[other]=a;}
   }
   return result;
 }
@@ -46,20 +49,30 @@ async function chooseQuestions(category: string, difficulty: string, limit = 8) 
   return ids;
 }
 async function buildState(match: Match, participant: Participant | null): Promise<QuizShowState> {
-  const [{ data: participantRows, error: participantsError }, answerResult, questionResult] = await Promise.all([
-    supabaseAdmin.from('quiz_show_participants').select('*').eq('match_id', match.id).order('score', { ascending: false }).order('joined_at', { ascending: true }).limit(100),
-    participant && match.status !== 'waiting'
-      ? supabaseAdmin.from('quiz_show_answers').select('selected_index,points').eq('participant_id', participant.id).eq('question_id', match.question_ids[match.current_question_index] ?? '').maybeSingle()
+  const participantRows: Participant[]=[];
+  for(let offset=0;;offset+=500){
+    const r=await supabaseAdmin.from('quiz_show_participants').select('*').eq('match_id',match.id).is('removed_at',null).is('left_at',null).order('score',{ascending:false}).order('joined_at').order('id').range(offset,offset+499);
+    if(r.error)throw new Error('Não foi possível carregar os participantes.');
+    participantRows.push(...r.data);if(r.data.length<500)break;
+  }
+  const currentId=match.question_ids[match.current_question_index];
+  const snapshots=Array.isArray(match.question_snapshots)?match.question_snapshots as unknown as Question[]:null;
+  const frozen=snapshots?.[match.current_question_index];
+  const showQuestion=match.status!=='waiting' && match.status!=='draft';
+  const [answerResult, questionResult] = await Promise.all([
+    participant && showQuestion && currentId
+      ? supabaseAdmin.from('quiz_show_answers').select('selected_index,points').eq('participant_id', participant.id).eq('question_id', currentId).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
-    match.status !== 'waiting' && match.question_ids[match.current_question_index]
-      ? supabaseAdmin.from('quiz_show_questions').select('*').eq('id', match.question_ids[match.current_question_index]!).maybeSingle()
+    showQuestion && frozen ? Promise.resolve({data:frozen,error:null}) : showQuestion && currentId
+      ? supabaseAdmin.from('quiz_show_questions').select('*').eq('id',currentId).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
   ]);
-  if (participantsError) throw new Error('Não foi possível carregar os participantes.');
   if (answerResult.error || questionResult.error) throw new Error('Não foi possível carregar a pergunta.');
   const question = questionResult.data as Question | null;
+  const timeLimit=match.response_seconds??question?.time_limit??20;
+  const clock=match.status==='paused'&&match.paused_at?Date.parse(match.paused_at):Date.now();
   const answered = Boolean(answerResult.data);
-  const expired = Boolean(question && match.question_started_at && Date.now() >= new Date(match.question_started_at).getTime() + question.time_limit * 1000);
+  const expired = Boolean(question && match.question_started_at && clock >= new Date(match.question_started_at).getTime() + timeLimit * 1000);
   const reveal = Boolean(question && (answered || expired || match.status === 'finished'));
   return {
     matchId: match.id,
@@ -72,6 +85,8 @@ async function buildState(match: Match, participant: Participant | null): Promis
     currentQuestionIndex: match.current_question_index,
     totalQuestions: match.question_ids.length,
     questionStartedAt: match.question_started_at,
+    pausedAt:match.paused_at, responseSeconds:match.response_seconds, allowLateJoin:match.allow_late_join,
+    ...(participant?{}:{questionIds:match.question_ids,roundQuestions:(snapshots??[]).map(q=>({id:q.id,prompt:q.prompt,category:q.category}))}),
     serverTime: new Date().toISOString(),
     answered,
     selectedIndex: answerResult.data?.selected_index ?? null,
@@ -84,7 +99,7 @@ async function buildState(match: Match, participant: Participant | null): Promis
       prompt: question.prompt,
       options: question.options,
       image_url: question.image_url,
-      time_limit: question.time_limit,
+      time_limit: timeLimit,
       correct_index: reveal ? question.correct_index : null,
       explanation: reveal ? question.explanation : null,
       reference: reveal ? question.reference : null,
@@ -94,6 +109,8 @@ async function buildState(match: Match, participant: Participant | null): Promis
 async function participantCredential(credential: QuizShowCredential) {
   const { data, error } = await supabaseAdmin.from('quiz_show_participants').select('*').eq('id', credential.participantId).eq('match_id', credential.matchId).eq('token_hash', tokenHash(credential.token)).maybeSingle();
   if (error || !data) throw new Error('Participação não encontrada. Entre novamente na partida.');
+  if(data.removed_at)throw new Error('Participação removida pela liderança nesta partida.');
+  if(data.left_at)throw new Error('Participação encerrada. Entre novamente na partida.');
   return data;
 }
 async function participantResult(credential: QuizShowCredential) {
@@ -121,20 +138,28 @@ export async function createIndividual(input: QuizShowIndividualInput) {
   return { credential: { matchId: match.id, participantId: participant.id, token }, state: await buildState(match, participant) };
 }
 
-export async function joinMultiplayer(input: { pin: string; nickname: string }) {
-  const { data: match, error } = await supabaseAdmin.from('quiz_show_matches').select('*').eq('access_code', input.pin).eq('mode', 'multiplayer').eq('status', 'waiting').maybeSingle();
-  if (error || !match) throw new Error('PIN não encontrado ou partida já iniciada.');
-  const token = newToken();
-  const { data: participant, error: participantError } = await supabaseAdmin.from('quiz_show_participants').insert({
-    match_id: match.id, nickname: input.nickname.trim(), nickname_key: normalizeQuizShowNickname(input.nickname), token_hash: tokenHash(token),
-  }).select('*').single();
-  if (participantError) {
-    if (participantError.code === '23505') throw new Error('Esse apelido já está sendo usado nesta sala. Escolha outro.');
-    throw new Error('Não foi possível registrar o apelido.');
-  }
-  return { credential: { matchId: match.id, participantId: participant.id, token }, state: await buildState(match, participant) };
+export async function verifiedAccount(authorization: string | null) {
+  if(!authorization?.startsWith('Bearer '))return null;
+  const {data,error}=await supabaseAdmin.auth.getUser(authorization.slice(7));
+  return !error?data.user?.id??null:null;
 }
-
+export async function joinMultiplayer(input: { pin: string; nickname: string }, identity: {guestKey:string;userId:string|null;token:string}) {
+  const {data:matches,error}=await supabaseAdmin.from('quiz_show_matches').select('*').eq('access_code',input.pin).eq('mode','multiplayer').order('created_at',{ascending:false}).limit(30);
+  if(error)throw new Error('Sala temporariamente indisponível. Tente novamente.');
+  const match=matches?.find(m=>m.status!=='finished')??matches?.[0];
+  if(!match)throw new Error('PIN não localizado. Confira o código da partida.');
+  const {data:participantId,error:joinError}=await supabaseAdmin.rpc('quiz_show_join',{
+    p_match_id:match.id,p_nickname:input.nickname.trim(),p_nickname_key:normalizeQuizShowNickname(input.nickname),
+    p_token_hash:tokenHash(identity.token),p_guest_key:identity.guestKey,p_user_id:identity.userId,
+  });
+  if(joinError){if(joinError.code==='23505')throw new Error('Esse apelido já está sendo usado nesta sala. Escolha outro.');throw new Error(joinError.message);}
+  if(!participantId)throw new Error('Sala temporariamente indisponível. Tente novamente.');
+  return participantResult({matchId:match.id,participantId,token:identity.token});
+}
+export async function leaveParticipant(credential:QuizShowCredential){
+  const r=await supabaseAdmin.rpc('quiz_show_leave',{p_participant_id:credential.participantId,p_token_hash:tokenHash(credential.token)});
+  if(r.error)throw new Error('Não foi possível sair da partida.');return {left:true};
+}
 export async function getParticipantState(credential: QuizShowCredential) {
   return (await participantResult(credential)).state;
 }
@@ -161,11 +186,11 @@ export async function advanceIndividual(credential: QuizShowCredential) {
 export async function getLeaderboard(): Promise<QuizShowLeaderboardRow[]> {
   const { data, error } = await supabaseAdmin.from('quiz_show_participants')
     .select('id,nickname,score,correct_answers,best_streak,finished_at,quiz_show_matches!inner(mode)')
-    .not('finished_at', 'is', null).order('score', { ascending: false }).order('correct_answers', { ascending: false }).order('finished_at', { ascending: true }).limit(10);
+    .is('removed_at',null).is('left_at',null).not('finished_at', 'is', null).order('score', { ascending: false }).order('correct_answers', { ascending: false }).order('finished_at', { ascending: true }).limit(10);
   if (error) return [];
-  return (data ?? []).map(row => ({
+  return (data ?? []).filter(row=>row.finished_at!==null).map(row => ({
     id: row.id, nickname: row.nickname, score: row.score, correct_answers: row.correct_answers,
-    best_streak: row.best_streak, finished_at: row.finished_at!, mode: row.quiz_show_matches.mode as 'individual' | 'multiplayer',
+    best_streak: row.best_streak, finished_at: row.finished_at??'', mode: row.quiz_show_matches.mode as 'individual' | 'multiplayer',
   }));
 }
 
@@ -205,22 +230,12 @@ export async function deleteQuestion(userId: string, id: string) {
   return { archived: false };
 }
 
-export async function createMultiplayer(userId: string, input: QuizShowMatchInput) {
-  const questionIds = await chooseQuestions(input.category, input.difficulty, input.questionCount);
-  let match: Match | null = null;
-  for (let attempt = 0; attempt < 6 && !match; attempt += 1) {
-    const pin = String(randomInt(100000, 1000000));
-    const { data, error } = await supabaseAdmin.from('quiz_show_matches').insert({
-      mode: 'multiplayer', pin, access_code: input.pin, host_id: userId, category: input.category, difficulty: input.difficulty,
-      question_ids: questionIds, status: 'waiting', current_question_index: 0,
-    }).select('*').single();
-    if (!error) match = data;
-    else if (error.code === '23505' && error.message.includes('quiz_show_active_access_code_unique')) throw new Error('Esse PIN já está em uso em uma partida não encerrada. Escolha outro código.');
-    else if (error.code !== '23505') throw new Error('Não foi possível criar a sala.');
-  }
-  if (!match) throw new Error('Não foi possível reservar um PIN. Tente novamente.');
-  await audit(userId, 'INSERT', 'quiz_show_matches', match.id);
-  return buildState(match, null);
+export async function createMultiplayer(userId: string, input: QuizShowMatchInput, db:SupabaseClient<Database>) {
+  const questionIds=input.questionIds.length?input.questionIds:await chooseQuestions(input.category,input.difficulty,input.questionCount);
+  const {data,error}=await db.rpc('quiz_show_save_round',{p_id:input.id??null,p_config:{...input,questionIds}});
+  if(error){if(error.code==='23505')throw new Error('Esse PIN já está em uso em uma partida não encerrada. Escolha outro código.');throw new Error(error.message);}
+  if(!data)throw new Error('Não foi possível salvar a rodada.');
+  return getHostState(userId,data);
 }
 async function ownedMatch(userId: string, matchId: string) {
   const match = await getMatch(matchId);
@@ -235,19 +250,8 @@ export async function listMultiplayer(userId: string) {
   if (error) throw new Error('Não foi possível carregar as partidas.');
   return (data ?? []).map(({ access_code, ...match }) => ({ ...match, pin: access_code }));
 }
-export async function mutateMultiplayer(userId: string, matchId: string, action: 'start' | 'advance' | 'finish') {
-  await ownedMatch(userId, matchId);
-  if (action === 'start') {
-    const { data, error } = await supabaseAdmin.from('quiz_show_matches').update({ status: 'active', current_question_index: 0, question_started_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', matchId).eq('host_id', userId).eq('status', 'waiting').select('id').maybeSingle();
-    if (error || !data) throw new Error('A partida não pôde ser iniciada.');
-  } else if (action === 'advance') {
-    const { error } = await supabaseAdmin.rpc('quiz_show_advance_match', { p_match_id: matchId });
-    if (error) throw new Error(error.message);
-  } else {
-    const { error } = await supabaseAdmin.from('quiz_show_matches').update({ status: 'finished', finished_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', matchId).eq('host_id', userId).neq('status', 'finished');
-    if (error) throw new Error('Não foi possível encerrar a partida.');
-    await supabaseAdmin.from('quiz_show_participants').update({ finished_at: new Date().toISOString() }).eq('match_id', matchId).is('finished_at', null);
-  }
-  await audit(userId, action.toUpperCase(), 'quiz_show_matches', matchId);
-  return getHostState(userId, matchId);
+export async function mutateMultiplayer(userId:string,matchId:string,action:QuizShowAction,db:SupabaseClient<Database>,participantId:string|null=null){
+  const {error}=await db.rpc('quiz_show_control',{p_match_id:matchId,p_action:action,p_participant_id:participantId});
+  if(error)throw new Error(error.message);
+  return getHostState(userId,matchId);
 }
