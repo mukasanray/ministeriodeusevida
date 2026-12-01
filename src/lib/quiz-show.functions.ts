@@ -1,10 +1,11 @@
 import { createServerFn } from '@tanstack/react-start';
-import { setResponseHeader } from '@tanstack/react-start/server';
+import { getCookie, getRequest, getRequestHeader, setCookie, setResponseHeader } from '@tanstack/react-start/server';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import {
+  quizShowActionSchema,
   quizShowAnswerSchema,
   quizShowCredentialSchema,
   quizShowIndividualSchema,
@@ -20,7 +21,7 @@ async function assertPastor(supabase: SupabaseClient<Database>) {
 }
 function safeError(error: unknown, fallback: string) {
   const message = error instanceof Error ? error.message : '';
-  const allowed = ['PIN', 'apelido', 'partida', 'Participação', 'pergunta', 'Pergunta', 'tempo', 'resposta', 'Resposta', 'Alternativa', 'categoria', 'Categoria', 'dificuldade'];
+  const allowed = ['PIN', 'Sala', 'sala', 'removida', 'encerrada', 'apelido', 'partida', 'Participação', 'pergunta', 'Pergunta', 'tempo', 'resposta', 'Resposta', 'Alternativa', 'categoria', 'Categoria', 'dificuldade'];
   return new Error(message && allowed.some(word => message.includes(word)) ? message : fallback);
 }
 
@@ -36,7 +37,17 @@ export const joinQuizShow = createServerFn({ method: 'POST' })
   .inputValidator((input: unknown) => quizShowJoinSchema.parse(input))
   .handler(async ({ data }) => {
     noStore();
-    try { const server = await import('./quiz-show.server'); return await server.joinMultiplayer(data); }
+    try {
+      const server = await import('./quiz-show.server');
+      let guestKey = getCookie('quiz-show-guest');
+      if (!guestKey || !/^[A-Za-z0-9_-]{32,128}$/.test(guestKey)) {
+        guestKey = crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', '');
+        setCookie('quiz-show-guest', guestKey, { httpOnly: true, secure: new URL(getRequest().url).protocol === 'https:', sameSite: 'lax', path: '/', maxAge: 31536000 });
+      }
+      const userId = await server.verifiedAccount(getRequestHeader('authorization') ?? null);
+      const token = crypto.randomUUID() + crypto.randomUUID();
+      return await server.joinMultiplayer(data, { guestKey, userId, token });
+    }
     catch (error) { throw safeError(error, 'Não foi possível entrar na sala. Confira o PIN e tente novamente.'); }
   });
 
@@ -64,6 +75,14 @@ export const advanceQuizShowIndividual = createServerFn({ method: 'POST' })
     catch (error) { throw safeError(error, 'Não foi possível abrir a próxima pergunta.'); }
   });
 
+export const leaveQuizShow = createServerFn({ method: 'POST' })
+  .inputValidator((input: unknown) => quizShowCredentialSchema.parse(input))
+  .handler(async ({ data }) => {
+    noStore();
+    try { const server = await import('./quiz-show.server'); return await server.leaveParticipant(data); }
+    catch (error) { throw safeError(error, 'Não foi possível sair da partida.'); }
+  });
+
 export const getQuizShowLeaderboard = createServerFn({ method: 'GET' }).handler(async () => {
   noStore();
   const server = await import('./quiz-show.server');
@@ -87,7 +106,7 @@ export const deleteQuizShowQuestion = createServerFn({ method: 'POST' }).middlew
 export const createQuizShowMatch = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => quizShowMatchSchema.parse(input)).handler(async ({ context, data }) => {
     noStore(); await assertPastor(context.supabase);
-    const server = await import('./quiz-show.server'); return server.createMultiplayer(context.userId, data);
+    const server = await import('./quiz-show.server'); return server.createMultiplayer(context.userId, data, context.supabase);
   });
 export const listQuizShowMatches = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   noStore(); await assertPastor(context.supabase);
@@ -99,8 +118,8 @@ export const getQuizShowHostState = createServerFn({ method: 'POST' }).middlewar
     const server = await import('./quiz-show.server'); return server.getHostState(context.userId, data.matchId);
   });
 export const mutateQuizShowMatch = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ matchId: z.string().uuid(), action: z.enum(['start', 'advance', 'finish']) }).parse(input))
+  .inputValidator((input: unknown) => z.object({ matchId: z.string().uuid(), action: quizShowActionSchema, participantId: z.string().uuid().nullable().default(null) }).parse(input))
   .handler(async ({ context, data }) => {
     noStore(); await assertPastor(context.supabase);
-    const server = await import('./quiz-show.server'); return server.mutateMultiplayer(context.userId, data.matchId, data.action);
+    const server = await import('./quiz-show.server'); return server.mutateMultiplayer(context.userId, data.matchId, data.action, context.supabase, data.participantId);
   });

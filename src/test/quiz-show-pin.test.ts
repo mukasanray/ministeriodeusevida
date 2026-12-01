@@ -13,9 +13,9 @@ describe('Códigos personalizados do Quiz Show', () => {
   it('aceita códigos de um caractere', () => {
     expect(quizShowPinSchema.parse('J')).toBe('J');
   });
-  it('não impõe limite de comprimento', () => {
-    const pin = 'Samuel@2026'.repeat(2000);
-    expect(quizShowPinSchema.parse(pin)).toBe(pin);
+  it('aceita até 256 caracteres e informa o limite', () => {
+    expect(quizShowPinSchema.parse('a'.repeat(256))).toHaveLength(256);
+    expect(quizShowPinSchema.safeParse('a'.repeat(257)).success).toBe(false);
   });
   it('mantém obrigatório o código sem aceitar valores que não sejam texto', () => {
     expect(quizShowPinSchema.safeParse('').success).toBe(false);

@@ -6,7 +6,7 @@ import { ArrowLeft, Crown, Flame, Gamepad2, Medal, Timer, Trophy, Users } from '
 import { supabase } from '@/integrations/supabase/client';
 import {
   advanceQuizShowIndividual, getQuizShowLeaderboard, getQuizShowState, joinQuizShow,
-  startQuizShowIndividual, submitQuizShowAnswer,
+  startQuizShowIndividual, submitQuizShowAnswer, leaveQuizShow,
 } from '@/lib/quiz-show.functions';
 import {
   QUIZ_SHOW_CATEGORIES, QUIZ_SHOW_DIFFICULTY_LABELS, quizShowAchievements, quizShowMedal, quizShowJoinSchema,
@@ -48,6 +48,7 @@ export function QuizShow() {
   const refresh = useServerFn(getQuizShowState);
   const answer = useServerFn(submitQuizShowAnswer);
   const advance = useServerFn(advanceQuizShowIndividual);
+  const leaveFn = useServerFn(leaveQuizShow);
   const qc = useQueryClient();
   const remaining = useCountdown(state);
   const lastIndex = useRef(-1);
@@ -59,9 +60,9 @@ export function QuizShow() {
       if (next.currentQuestionIndex !== lastIndex.current) { lastIndex.current = next.currentQuestionIndex; setResult(null); }
       setState(next);
       if (next.status === 'finished') void qc.invalidateQueries({ queryKey: ['quiz-show-leaderboard'] });
-    } catch { /* keep last state visible */ }
+    } catch (err) { if (err instanceof Error && /removida|encerrada/.test(err.message)) { setError(err.message); setCredential(null); setState(null); setMode('menu'); } }
   };
-  useQuizShowRealtime(state?.mode === 'multiplayer' && state.status !== 'finished' ? state.matchId : null, () => { void reload(); });
+  useQuizShowRealtime(state?.mode === 'multiplayer' && state.status !== 'finished' && !!credential ? state.matchId : null, () => { void reload(); });
 
   async function begin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (busy) return;
@@ -87,7 +88,7 @@ export function QuizShow() {
     catch (err) { setError(err instanceof Error ? err.message : 'Não foi possível avançar.'); }
     finally { setBusy(false); }
   }
-  const leave = () => { setCredential(null); setState(null); setResult(null); setMode('menu'); setError(''); };
+  const leave = () => { if (credential && state?.mode === 'multiplayer' && state.status !== 'finished') void leaveFn({ data: credential }).catch(() => undefined); setCredential(null); setState(null); setResult(null); setMode('menu'); setError(''); };
 
   return (
     <section className="qs-root" aria-labelledby="qs-title">
@@ -108,7 +109,7 @@ export function QuizShow() {
           ) : (
             <form className="qs-card" onSubmit={begin}>
               <h2>{mode === 'pin' ? 'Entrar em uma partida' : 'Desafio individual'}</h2>
-              {mode === 'pin' && <label className="qs-field">PIN da partida<input name="pin" type="text" required autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Código da partida" /></label>}
+              {mode === 'pin' && <><p className="qs-hint">Para recuperar sua pontuação após atualizar a página, entre novamente com o mesmo PIN neste aparelho ou conta.</p><label className="qs-field">PIN da partida<input name="pin" type="text" required maxLength={256} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Código da partida" /></label></>}
               <label className="qs-field">Apelido<input name="nickname" required minLength={2} maxLength={24} placeholder="Como quer aparecer?" /></label>
               <p className="qs-hint">Use apenas um apelido. Não informe nome completo, telefone ou outros dados pessoais.</p>
               {mode === 'individual' && <>
@@ -119,7 +120,9 @@ export function QuizShow() {
             </form>
           )
         ) : state.status === 'waiting' ? (
-          <div className="qs-card qs-center"><h2>Você está na sala {state.pin}</h2><p>Aguardando a liderança iniciar a partida…</p><Players state={state} /></div>
+          <div className="qs-card qs-center"><h2>Você está na sala {state.pin}</h2><p>Aguardando a liderança iniciar a partida…</p><Players state={state} /><button className="qs-btn ghost" onClick={leave}>Sair da sala</button></div>
+        ) : state.status === 'paused' ? (
+          <div className="qs-card qs-center" role="status"><h2>Partida pausada</h2><p>Aguarde a liderança retomar. Sua pontuação está preservada.</p><Players state={state} /><button className="qs-btn ghost" onClick={leave}>Sair da sala</button></div>
         ) : state.status === 'finished' ? (
           <Finished state={state} onLeave={leave} />
         ) : state.question ? (
