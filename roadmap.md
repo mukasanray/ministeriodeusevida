@@ -1,9 +1,10 @@
 # Ministério Deus é Vida
 
 ## Estabilização do Quiz Show e escala — 30/11/2026
-- [ ] Confirmar rota, recuperar escala inicial e primeira publicação com concorrência.
-- [ ] Corrigir localização do PIN, configuração de rodadas, estados e participantes.
-- [ ] Persistir reconexão segura, pontuação e sincronização; executar testes direcionados.
+- [x] Confirmar rota, recuperar escala inicial e primeira publicação com concorrência.
+- [x] Corrigir localização do PIN, configuração de rodadas, estados e participantes.
+- [x] Persistir reconexão segura, pontuação e sincronização; 29 testes direcionados aprovados.
+- [ ] Teste no navegador — bloqueado: o banco de dados foi pausado durante a verificação.
 - [ ] Verificar criação e controle reais com sessão pastoral autorizada e autenticador.
 
 ## PIN personalizado do Quiz Show — 29/11/2026

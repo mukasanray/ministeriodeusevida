@@ -15,7 +15,7 @@ vi.mock('@/integrations/supabase/client.server', () => ({
 }));
 import { createMultiplayer, joinMultiplayer } from '@/lib/quiz-show.server';
 
-const room = { id: 'room', access_code: '  DEUS É VIDA@2026  ', pin: '123456', mode: 'multiplayer', status: 'waiting', category: 'todas', difficulty: 'todas', question_ids: ['question'], current_question_index: 0, question_started_at: null };
+const room = { id: 'room', access_code: '  DEUS É VIDA@2026  ', pin: '123456', host_id: 'host', mode: 'multiplayer', status: 'waiting', category: 'todas', difficulty: 'todas', question_ids: ['question'], current_question_index: 0, question_started_at: null };
 beforeEach(() => { mock.rpc.length = 0; mock.results.length = 0; mock.inserts.length = 0; mock.filters.length = 0; });
 
 const identity = { guestKey: 'g'.repeat(40), userId: null, token: 't'.repeat(64) };

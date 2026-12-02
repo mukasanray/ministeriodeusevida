@@ -13,7 +13,7 @@ export const savePermanentRotation=createServerFn({method:'POST'}).middleware([r
  .handler(async({context,data})=>{
   setResponseHeader('Cache-Control','no-store');
   const a=await context.supabase.rpc('is_pastor');if(a.error||!a.data)throw new Error('Acesso pastoral com autenticador necessário.');
-  const r=await context.supabase.rpc('save_rotation_revision',{p_config:data.config,p_expected:data.expected});
+  const r=await context.supabase.rpc('save_rotation_revision',{p_config:data.config,p_expected:data.expected as string});
   if(r.error)throw new Error(r.error.message.includes('Atualize')?'A programação mudou. Atualize a página antes de salvar.':'Não foi possível salvar. Ajustes individuais precisam ser futuros.');
   return {id:r.data};
  });

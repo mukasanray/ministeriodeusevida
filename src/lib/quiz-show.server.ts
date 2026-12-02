@@ -150,7 +150,7 @@ export async function joinMultiplayer(input: { pin: string; nickname: string }, 
   if(!match)throw new Error('PIN não localizado. Confira o código da partida.');
   const {data:participantId,error:joinError}=await supabaseAdmin.rpc('quiz_show_join',{
     p_match_id:match.id,p_nickname:input.nickname.trim(),p_nickname_key:normalizeQuizShowNickname(input.nickname),
-    p_token_hash:tokenHash(identity.token),p_guest_key:identity.guestKey,p_user_id:identity.userId,
+    p_token_hash:tokenHash(identity.token),p_guest_key:identity.guestKey,p_user_id:identity.userId as string,
   });
   if(joinError){if(joinError.code==='23505')throw new Error('Esse apelido já está sendo usado nesta sala. Escolha outro.');throw new Error(joinError.message);}
   if(!participantId)throw new Error('Sala temporariamente indisponível. Tente novamente.');
@@ -232,7 +232,7 @@ export async function deleteQuestion(userId: string, id: string) {
 
 export async function createMultiplayer(userId: string, input: QuizShowMatchInput, db:SupabaseClient<Database>) {
   const questionIds=input.questionIds.length?input.questionIds:await chooseQuestions(input.category,input.difficulty,input.questionCount);
-  const {data,error}=await db.rpc('quiz_show_save_round',{p_id:input.id??null,p_config:{...input,questionIds}});
+  const {data,error}=await db.rpc('quiz_show_save_round',{p_id:(input.id??null) as string,p_config:{...input,questionIds}});
   if(error){if(error.code==='23505')throw new Error('Esse PIN já está em uso em uma partida não encerrada. Escolha outro código.');throw new Error(error.message);}
   if(!data)throw new Error('Não foi possível salvar a rodada.');
   return getHostState(userId,data);
@@ -251,7 +251,7 @@ export async function listMultiplayer(userId: string) {
   return (data ?? []).map(({ access_code, ...match }) => ({ ...match, pin: access_code }));
 }
 export async function mutateMultiplayer(userId:string,matchId:string,action:QuizShowAction,db:SupabaseClient<Database>,participantId:string|null=null){
-  const {error}=await db.rpc('quiz_show_control',{p_match_id:matchId,p_action:action,p_participant_id:participantId});
+  const {error}=await db.rpc('quiz_show_control',{p_match_id:matchId,p_action:action,p_participant_id:participantId as string});
   if(error)throw new Error(error.message);
   return getHostState(userId,matchId);
 }
