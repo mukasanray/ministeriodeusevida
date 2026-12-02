@@ -25,12 +25,16 @@ export const getPublicMinistry = createServerFn({ method: 'GET' }).handler(async
     client.from('content_items').select('*').eq('published', true).eq('archived',false).order('display_order').order('created_at', { ascending: false }),
     client.from('published_testimonies').select('*').order('published_at',{ascending:false}).limit(60),
   ]);
-  if (settings.error || content.error || testimonies.error) throw new Error('Não foi possível carregar as informações. Tente novamente.');
+  if (settings.error || content.error || testimonies.error) {
+    // Keep public pages usable while the backend is unavailable instead of blanking the app.
+    console.error('getPublicMinistry unavailable', settings.error?.message ?? content.error?.message ?? testimonies.error?.message);
+    return { settings: [], content: [], testimonies: [], unavailable: true as const };
+  }
   const resolved=await Promise.all((content.data??[]).map(async item=>{
     const resolve=async(value:string)=>{const path=editorialPath(value);if(!path)return value;const signed=await client.storage.from(editorialBucket).createSignedUrl(path,300);if(signed.error)return '';const parsed=new URL(signed.data.signedUrl);const browserOrigin=new URL(value).origin;return browserOrigin+parsed.pathname+parsed.search;};
     return {...item,image_url:await resolve(item.image_url),media_url:await resolve(item.media_url)};
   }));
-  return { settings: settings.data ?? [], content: resolved, testimonies: testimonies.data ?? [] };
+  return { settings: settings.data ?? [], content: resolved, testimonies: testimonies.data ?? [], unavailable: false as const };
 });
 
 export const submitMinistryRequest = createServerFn({ method: 'POST' })

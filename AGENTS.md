@@ -54,3 +54,4 @@
 - The donation launcher retains a sized layout anchor and follows the viewport after passing the sticky header; this preserves its initial position without constraining scrolling to the voting section.
 - Quiz Show uses exact text codes, atomic state RPCs, frozen round questions and HttpOnly reconnection capabilities; this prevents ambiguous entry, duplicate scoring and identity takeover.
 - An empty rotation renders an unpublished preview; nullable first-save revisions retain serialized concurrency.
+- getPublicMinistry returns empty data on backend failure; a paused backend must not blank pages.
