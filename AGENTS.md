@@ -52,6 +52,6 @@
 - Weekly sermon polls are created once per São Paulo week by the idempotent ensure_weekly_sermon_poll RPC from pastor-approved active themes (least recently used first); live option swaps go through the pastoral replace RPC, which discards that option's votes, and finished polls stay immutable history.
 - Service rotation uses immutable Cloud revisions and date-based occurrence identities; resolve each occurrence against its effective revision so future edits never rewrite past schedules. Pastoral saves are serialized and reject stale revisions.
 - The donation launcher retains a sized layout anchor and follows the viewport after passing the sticky header; this preserves its initial position without constraining scrolling to the voting section.
-- Quiz Show uses exact text codes, atomic state RPCs, frozen round questions and HttpOnly reconnection capabilities; this prevents ambiguous entry, duplicate scoring and identity takeover.
-- An empty rotation renders an unpublished preview; nullable first-save revisions retain serialized concurrency.
+- Quiz Show uses exact text codes, atomic state RPCs, frozen round questions and HttpOnly reconnection capabilities; all participations store account/guest key and ranking sums by it, never nickname.
+- Empty rotation = unpublished preview; nullable first-save revisions stay serialized.
 - getPublicMinistry returns empty data on backend failure; a paused backend must not blank pages.

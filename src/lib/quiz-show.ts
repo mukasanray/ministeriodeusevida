@@ -174,3 +174,38 @@ export function quizShowMedal(score: number) {
   if (score >= 4000) return { name: 'Prata', description: 'Uma partida muito boa!' };
   return { name: 'Bronze', description: 'Cada resposta é um novo aprendizado.' };
 }
+
+export interface QuizShowLeaderboardSource {
+  id: string; nickname: string; score: number; correct_answers: number; best_streak: number;
+  finished_at: string | null; user_id: string | null; guest_key: string | null; mode: 'individual' | 'multiplayer';
+}
+
+/** Stable identity: account first, then the device guest key; legacy rows without either stay separate. */
+export function quizShowIdentityKey(row: Pick<QuizShowLeaderboardSource, 'id' | 'user_id' | 'guest_key'>) {
+  if (row.user_id) return `u:${row.user_id}`;
+  if (row.guest_key) return `g:${row.guest_key}`;
+  return `p:${row.id}`;
+}
+
+/** One position per verified identity; nicknames never merge different people. */
+export function aggregateQuizShowLeaderboard(rows: QuizShowLeaderboardSource[], limit = 10): QuizShowLeaderboardRow[] {
+  const groups = new Map<string, QuizShowLeaderboardRow>();
+  for (const row of rows) {
+    if (!row.finished_at) continue;
+    const key = quizShowIdentityKey(row);
+    const current = groups.get(key);
+    if (!current) { groups.set(key, { id: key, nickname: row.nickname, score: row.score, correct_answers: row.correct_answers, best_streak: row.best_streak, finished_at: row.finished_at, mode: row.mode }); continue; }
+    current.score += row.score;
+    current.correct_answers += row.correct_answers;
+    current.best_streak = Math.max(current.best_streak, row.best_streak);
+    if (row.finished_at > current.finished_at) { current.finished_at = row.finished_at; current.nickname = row.nickname; current.mode = row.mode; }
+  }
+  return [...groups.values()].sort((a, b) => b.score - a.score || b.correct_answers - a.correct_answers || a.finished_at.localeCompare(b.finished_at)).slice(0, limit);
+}
+
+const PUBLIC_ERROR_WORDS = ['pin', 'sala', 'removida', 'encerrada', 'apelido', 'partida', 'participação', 'pergunta', 'tempo', 'resposta', 'alternativa', 'categoria', 'dificuldade', 'entradas'];
+/** Keeps the specific server reason (any capitalisation) so a valid PIN is never reported as wrong. */
+export function quizShowPublicMessage(message: string, fallback: string) {
+  const lower = message.toLocaleLowerCase('pt-BR');
+  return message && message.length <= 200 && PUBLIC_ERROR_WORDS.some(word => lower.includes(word)) ? message : fallback;
+}

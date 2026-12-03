@@ -12,6 +12,7 @@ import {
   quizShowJoinSchema,
   quizShowMatchSchema,
   quizShowQuestionSchema,
+  quizShowPublicMessage,
 } from './quiz-show';
 
 function noStore() { setResponseHeader('Cache-Control', 'no-store'); }
@@ -21,15 +22,22 @@ async function assertPastor(supabase: SupabaseClient<Database>) {
 }
 function safeError(error: unknown, fallback: string) {
   const message = error instanceof Error ? error.message : '';
-  const allowed = ['PIN', 'Sala', 'sala', 'removida', 'encerrada', 'apelido', 'partida', 'Participação', 'pergunta', 'Pergunta', 'tempo', 'resposta', 'Resposta', 'Alternativa', 'categoria', 'Categoria', 'dificuldade'];
-  return new Error(message && allowed.some(word => message.includes(word)) ? message : fallback);
+  return new Error(quizShowPublicMessage(message, fallback));
+}
+function guestIdentityKey() {
+  let guestKey = getCookie('quiz-show-guest');
+  if (!guestKey || !/^[A-Za-z0-9_-]{32,128}$/.test(guestKey)) {
+    guestKey = crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', '');
+    setCookie('quiz-show-guest', guestKey, { httpOnly: true, secure: new URL(getRequest().url).protocol === 'https:', sameSite: 'lax', path: '/', maxAge: 31536000 });
+  }
+  return guestKey;
 }
 
 export const startQuizShowIndividual = createServerFn({ method: 'POST' })
   .inputValidator((input: unknown) => quizShowIndividualSchema.parse(input))
   .handler(async ({ data }) => {
     noStore();
-    try { const server = await import('./quiz-show.server'); return await server.createIndividual(data); }
+    try { const server = await import('./quiz-show.server'); const guestKey = guestIdentityKey(); const userId = await server.verifiedAccount(getRequestHeader('authorization') ?? null); return await server.createIndividual(data, { guestKey, userId }); }
     catch (error) { throw safeError(error, 'Não foi possível iniciar o desafio. Tente novamente.'); }
   });
 
@@ -39,11 +47,7 @@ export const joinQuizShow = createServerFn({ method: 'POST' })
     noStore();
     try {
       const server = await import('./quiz-show.server');
-      let guestKey = getCookie('quiz-show-guest');
-      if (!guestKey || !/^[A-Za-z0-9_-]{32,128}$/.test(guestKey)) {
-        guestKey = crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', '');
-        setCookie('quiz-show-guest', guestKey, { httpOnly: true, secure: new URL(getRequest().url).protocol === 'https:', sameSite: 'lax', path: '/', maxAge: 31536000 });
-      }
+      const guestKey = guestIdentityKey();
       const userId = await server.verifiedAccount(getRequestHeader('authorization') ?? null);
       const token = crypto.randomUUID() + crypto.randomUUID();
       return await server.joinMultiplayer(data, { guestKey, userId, token });

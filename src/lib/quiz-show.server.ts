@@ -4,6 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import {
   normalizeQuizShowNickname,
+  aggregateQuizShowLeaderboard,
+  type QuizShowLeaderboardSource,
   type QuizShowAction,
   type QuizShowAnswerResult,
   type QuizShowCredential,
@@ -119,7 +121,7 @@ async function participantResult(credential: QuizShowCredential) {
   return { credential, state: await buildState(match, participant) };
 }
 
-export async function createIndividual(input: QuizShowIndividualInput) {
+export async function createIndividual(input: QuizShowIndividualInput, identity: { guestKey: string; userId: string | null } = { guestKey: '', userId: null }) {
   const questionIds = await chooseQuestions(input.category, input.difficulty, 8);
   const now = new Date().toISOString();
   const { data: match, error } = await supabaseAdmin.from('quiz_show_matches').insert({
@@ -130,6 +132,7 @@ export async function createIndividual(input: QuizShowIndividualInput) {
   const token = newToken();
   const { data: participant, error: participantError } = await supabaseAdmin.from('quiz_show_participants').insert({
     match_id: match.id, nickname: input.nickname.trim(), nickname_key: normalizeQuizShowNickname(input.nickname), token_hash: tokenHash(token),
+    user_id: identity.userId, guest_key: identity.userId ? null : identity.guestKey || null,
   }).select('*').single();
   if (participantError) {
     await supabaseAdmin.from('quiz_show_matches').delete().eq('id', match.id);
@@ -184,14 +187,17 @@ export async function advanceIndividual(credential: QuizShowCredential) {
 }
 
 export async function getLeaderboard(): Promise<QuizShowLeaderboardRow[]> {
-  const { data, error } = await supabaseAdmin.from('quiz_show_participants')
-    .select('id,nickname,score,correct_answers,best_streak,finished_at,quiz_show_matches!inner(mode)')
-    .is('removed_at',null).is('left_at',null).not('finished_at', 'is', null).order('score', { ascending: false }).order('correct_answers', { ascending: false }).order('finished_at', { ascending: true }).limit(10);
-  if (error) return [];
-  return (data ?? []).filter(row=>row.finished_at!==null).map(row => ({
-    id: row.id, nickname: row.nickname, score: row.score, correct_answers: row.correct_answers,
-    best_streak: row.best_streak, finished_at: row.finished_at??'', mode: row.quiz_show_matches.mode as 'individual' | 'multiplayer',
-  }));
+  // Read every finished participation (bounded pages) so totals are consolidated per identity, not per row.
+  const rows: QuizShowLeaderboardSource[] = [];
+  for (let from = 0; from < 10000; from += 1000) {
+    const { data, error } = await supabaseAdmin.from('quiz_show_participants')
+      .select('id,nickname,score,correct_answers,best_streak,finished_at,user_id,guest_key,quiz_show_matches!inner(mode)')
+      .is('removed_at', null).is('left_at', null).not('finished_at', 'is', null).order('id').range(from, from + 999);
+    if (error) return [];
+    for (const row of data ?? []) rows.push({ id: row.id, nickname: row.nickname, score: row.score, correct_answers: row.correct_answers, best_streak: row.best_streak, finished_at: row.finished_at, user_id: row.user_id, guest_key: row.guest_key, mode: row.quiz_show_matches.mode as 'individual' | 'multiplayer' });
+    if ((data ?? []).length < 1000) break;
+  }
+  return aggregateQuizShowLeaderboard(rows);
 }
 
 async function audit(actorId: string, action: string, table: string, recordId: string) {
