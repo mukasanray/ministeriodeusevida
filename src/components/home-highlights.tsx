@@ -8,7 +8,7 @@ import photo from '@/assets/ministry-photo.asset.json';
 import ceia from '@/assets/sermon-ceia.asset.json';
 import {isPublicDestination} from '@/lib/public-paths';
 import {useNavigate} from '@tanstack/react-router';
-import minhaFamilia from '@/assets/banner-minha-familia-1.jpeg.asset.json';
+import santaCeiaArrecadacao from '@/assets/banner-santa-ceia-arrecadacao.jpg.asset.json';
 import santaCeia from '@/assets/banner-canto-de-gratidao.png.asset.json';
 import agenda from '@/assets/banner-agenda-novidades.png.asset.json';
 import alimento from '@/assets/banner-alimento-compartilhe-amor.jpeg.asset.json';
@@ -28,7 +28,7 @@ export function HomeHighlights(){
  const [resetting,setResetting]=useState(false);
   const started=useRef(false);
  const slides=[
-  {image:principal?.image_url??minhaFamilia.url,title:principal?.title??'Minha família nas mãos de Deus — campanha atual'},
+  {image:santaCeiaArrecadacao.url,title:'Domingo é Santa Ceia e Arrecadação de Alimentos — Deus ama quem dá com alegria, 2 Coríntios 9:7'},
   {image:santaCeia.url,title:'Um Canto de Gratidão — apresentação final, domingo 06/12/26 às 9h'},
   {image:agenda.url,title:'Atenção! Temos novidades no ministério — confira nossa agenda e recados'},
   {image:alimento.url,title:'Campanha do Alimento — neste domingo, doe 1 quilo de alimento não perecível'},

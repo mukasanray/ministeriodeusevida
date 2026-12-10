@@ -12,11 +12,13 @@ vi.mock('@tanstack/react-router', () => ({
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-it('starts on the first image and advances every 3 seconds', () => {
+it('starts on the Santa Ceia and food-collection art and advances every 3 seconds', () => {
   vi.useFakeTimers();
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   render(<HomeHighlights />);
   expect(screen.getByRole('group').getAttribute('aria-label')).toBe('1 de 11');
+  const visible = screen.getByAltText(/Santa Ceia e Arrecadação de Alimentos/i);
+  expect(visible.getAttribute('alt')).toMatch(/2 Coríntios 9:7/i);
   act(() => vi.advanceTimersByTime(2999));
   expect(screen.getByRole('group').getAttribute('aria-label')).toBe('1 de 11');
   act(() => vi.advanceTimersByTime(1));
