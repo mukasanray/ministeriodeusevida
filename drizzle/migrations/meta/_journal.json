@@ -204,6 +204,13 @@
       "when": 1796006357232,
       "tag": "0028_stabilize_rotation_and_quiz_show",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796862302758,
+      "tag": "0029_restrict_published_testimonies_read",
+      "breakpoints": true
     }
   ]
 }
