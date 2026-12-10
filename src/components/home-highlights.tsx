@@ -9,7 +9,7 @@ import ceia from '@/assets/sermon-ceia.asset.json';
 import {isPublicDestination} from '@/lib/public-paths';
 import {useNavigate} from '@tanstack/react-router';
 import santaCeiaArrecadacao from '@/assets/banner-santa-ceia-arrecadacao.jpg.asset.json';
-import santaCeia from '@/assets/banner-canto-de-gratidao.png.asset.json';
+import calendarioBiblico from '@/assets/banner-calendario-biblico-5787.jpg.asset.json';
 import agenda from '@/assets/banner-agenda-novidades.png.asset.json';
 import alimento from '@/assets/banner-alimento-compartilhe-amor.jpeg.asset.json';
 import batismo from '@/assets/banner-batismo-2.jpeg.asset.json';
@@ -29,7 +29,7 @@ export function HomeHighlights(){
   const started=useRef(false);
  const slides=[
   {image:santaCeiaArrecadacao.url,title:'Domingo é Santa Ceia e Arrecadação de Alimentos — Deus ama quem dá com alegria, 2 Coríntios 9:7'},
-  {image:santaCeia.url,title:'Um Canto de Gratidão — apresentação final, domingo 06/12/26 às 9h'},
+  {image:calendarioBiblico.url,title:'Calendário Bíblico 2026–2027 · 5787 — Rosh Hashaná, O Ano da Espada e da Coroa'},
   {image:agenda.url,title:'Atenção! Temos novidades no ministério — confira nossa agenda e recados'},
   {image:alimento.url,title:'Campanha do Alimento — neste domingo, doe 1 quilo de alimento não perecível'},
   {image:batismo.url,title:'Batismo nas águas — uma nova vida em Cristo, 2 Coríntios 5:17'},

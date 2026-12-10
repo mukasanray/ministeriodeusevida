@@ -23,6 +23,8 @@ it('starts on the Santa Ceia and food-collection art and advances every 3 second
   expect(screen.getByRole('group').getAttribute('aria-label')).toBe('1 de 11');
   act(() => vi.advanceTimersByTime(1));
   expect(screen.getByRole('group').getAttribute('aria-label')).toBe('2 de 11');
+  const second = screen.getByAltText(/Calendário Bíblico/i);
+  expect(second.getAttribute('alt')).toMatch(/5787/);
   act(() => vi.advanceTimersByTime(3000));
   expect(screen.getByRole('group').getAttribute('aria-label')).toBe('3 de 11');
 });
