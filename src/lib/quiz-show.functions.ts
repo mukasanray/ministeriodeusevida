@@ -22,6 +22,7 @@ async function assertPastor(supabase: SupabaseClient<Database>) {
 }
 function safeError(error: unknown, fallback: string) {
   const message = error instanceof Error ? error.message : '';
+  console.error('[quiz-show]', fallback, message);
   return new Error(quizShowPublicMessage(message, fallback));
 }
 function guestIdentityKey() {
